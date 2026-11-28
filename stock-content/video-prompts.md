@@ -409,3 +409,198 @@ Medium close-up, slow motion, seamless loop. Five Black friends in their late 20
 *Keywords:* New Year's Eve, NYE party, celebration, toast, champagne, sparklers, Black friends, rooftop, slow motion, seamless loop
 
 ---
+
+## Seasonal (research Section 4)
+
+Generate and upload at least 3 months before each date. Tag holiday work as each platform asks (for example, Shutterstock's holiday tag). Per Section 5, item 13, balance seasonal clips with year-round everyday content. They're a supplement, not the main body of work.
+
+| Date | Occasion | Prompt(s) | Upload by |
+|---|---|---|---|
+| Jan, 3rd Monday | MLK Day / day of service | S1 | Oct-Nov |
+| February | Black History Month (US, Canada); Heart Month | S2, S3, S22 | Nov |
+| Feb 14 | Valentine's Day | S4, S5 | Nov-Dec |
+| March | Women's History Month / IWD (Mar 8); Ghana Independence (Mar 6) | S6, S21 | Dec |
+| Apr 11-17 | Black Maternal Health Week | S7 | Jan |
+| May | Mother's Day; Mental Health Awareness Month; Africa Day (May 25) | S8, S9, S21 | Feb |
+| June | Juneteenth (Jun 19); Father's Day; Pride; Men's Health Month | S10, S11, S12, S13 | Mar |
+| August | Black Breastfeeding Week; Back to School; Black Business Month; Jamaican Independence | S14, S15, S16, S21 | May |
+| Aug, last weekend | Notting Hill Carnival (UK) | S17 | May |
+| Sept-Oct | HBCU homecoming; Black History Month UK (Oct); Sickle Cell (Sept); Breast Cancer (Oct); Nigerian Independence (Oct 1) | S18, S19, S21, S22 | Jun-Jul |
+| Nov 20 | Dia da Consciência Negra (Brazil) | S20 | Aug |
+| November | Thanksgiving / Friendsgiving; Diabetes Month | S23, S22 | Aug |
+| December | Christmas (Black Santa); Kwanzaa (Dec 26-Jan 1); NYE (see 15C) | S24, S25 | Sept |
+
+**S1 — MLK Day of Service: intergenerational community clean-up**
+```
+Medium-wide gimbal tracking shot, then a medium close-up. A crisp January morning in a Philadelphia-style neighborhood park. A Black community volunteer group: a retired man in his 70s (deep brown skin, white beard, wool cap), a woman in her 40s (medium-dark skin, locs under a knit beanie), teens aged 14-16 and a girl of 8, all in plain winter coats and work gloves with no logos or text. Beats: 0-3s the teens and the elder plant a young tree together, the elder showing them how to tamp the soil; 3-6s the woman and the girl paint a fresh coat on a park bench; 6-10s the group steps back, admires the work and shares warm laughter, with breath visible in the cold air. Camera: gimbal tracking at chest height, then a slow push. Lighting tuned for melanin-rich skin: low winter sun as a warm side key with snow and pavement bounce, faces exposed, no gray winter grade. Mood: service, unity, hope. 10s, 16:9 plus 9:16, 24fps, 4K. Ambient audio: shovels, chatter, birds. Avoid: any likeness of Dr. King or other real people, readable banners or signs, logos.
+```
+*Stock title:* Black community volunteers of all ages planting tree on MLK Day of Service
+*Keywords:* MLK Day, day of service, volunteering, community service, Black community, intergenerational, volunteers, tree planting, January, unity
+
+**S2 — Black History Month: family visiting a museum**
+```
+Medium shot, slow dolly. A Black family visits a modern history and art museum: a mum in her 30s (deep brown skin, short natural cut, camel coat), a dad in his late 30s (medium-dark skin, glasses), a grandmother in her 70s (silver locs), and two kids (6 and 10). Beats: 0-3s they walk slowly past large abstract paintings and sculptures by unnamed artists (no readable placards); 3-6s the grandmother crouches beside the younger child and points at a sculpture, telling a story; 6-10s the older child looks up in wonder and the parents share a proud glance. Setting: a gallery with white walls and warm spotlights. Camera: slow dolly slide, shallow depth of field. Lighting tuned for melanin-rich skin: warm gallery spots with soft ambient bounce, faces exposed, no harsh top-light shadows on the eyes. Mood: pride, curiosity, heritage. 10s, 16:9 plus 9:16, 24fps, 4K. Ambient audio: hushed gallery echo. Avoid: readable placards, real artworks or artists, historical figures' likenesses, logos.
+```
+*Stock title:* Black multigenerational family exploring art museum together during Black History Month
+*Keywords:* Black History Month, museum visit, Black family, heritage, culture, education, grandparents, kids, art gallery, February
+
+**S3 — Black History Month: father and kids reading together**
+```
+Medium close-up, slow push-in. A Black dad in his early 40s (very deep brown skin, salt-and-pepper beard, a cozy sweater) reads a large illustrated picture book to his daughter (5, 4c puffs) and son (8, short twists) curled up on either side of him on a window seat. Beats: 0-3s he reads with an animated face, doing voices; 3-6s he turns the page (illustrations show Black children in colorful abstract scenes, no readable words) and the kids lean in; 6-10s both kids laugh and the daughter points at the page. Setting: a US home reading nook with bookshelves (spines blurred) and winter light. Camera: tripod slow push, shallow depth of field. Lighting tuned for melanin-rich skin: soft window key with a warm reading-lamp fill, faces exposed, no gray. Mood: wonder, pride, closeness. 10s, 16:9 plus 9:16, 24fps, 4K. Ambient audio: page turns, giggles. Avoid: readable book titles or text, real book covers, logos.
+```
+*Stock title:* Black father reading picture book to young children in cozy home reading nook
+*Keywords:* Black History Month, reading, Black father, children's books, family, literacy, kids, storytime, education, home
+
+**S4 — Valentine's Day: older Black couple dancing in the kitchen**
+```
+Medium shot, slow gimbal orbit. A Black couple in their late 60s: the woman (deep brown skin, a short silver TWA, a red wrap dress) and the man (medium-dark skin, bald with a white mustache, a crisp shirt and suspenders). Beats: 0-3s he takes her hand from where she stands at the counter and pulls her into a slow dance; 3-6s they sway, she laughs and rests her head on his shoulder; 6-10s he spins her gently and they share a kiss on the cheek. Setting: a warm kitchen with a vase of red roses and candlelight on the table. Camera: slow gimbal orbit, shallow depth of field. Lighting tuned for melanin-rich skin: warm candle and pendant glow with soft fill, faces exposed, rich undertones. Mood: romantic, playful, enduring love. 10s, 16:9 plus 9:16, 24fps, 4K, loop option (return to the opening embrace). Ambient audio: soft room tone, a faint record crackle. Avoid: frailty cues, text, logos.
+```
+*Stock title:* Senior Black couple slow dancing in kitchen on Valentine's Day
+*Keywords:* Valentine's Day, older couple, Black couple, romance, love, senior couple, dancing, anniversary, marriage, kitchen
+
+**S5 — Valentine's Day: Black LGBTQ+ couple cooking dinner**
+```
+Medium two-shot, handheld-steady. Two Black men in their early 30s: one with deep brown skin, shoulder-length locs and a linen shirt; one with medium-dark skin, a short fade, glasses and a burgundy sweater. Beats: 0-3s they cook pasta together in a small apartment kitchen, one stirring sauce and the other chopping basil; 3-6s one feeds the other a taste from a wooden spoon and they laugh; 6-10s they clink wine glasses at a candlelit table. Setting: a cozy urban apartment with plants, warm string lights and red tulips. Camera: steady handheld, intimate, shallow depth of field. Lighting tuned for melanin-rich skin: warm practicals and candlelight with soft window fill, faces exposed, no muddy shadows. Mood: affectionate, everyday romance. 10s, 16:9 plus 9:16, 24fps, 4K. Ambient audio: sizzling, soft laughter. Avoid: stereotyped styling, text, logos, morphing hands.
+```
+*Stock title:* Black gay couple cooking romantic Valentine's dinner together at home
+*Keywords:* Valentine's Day, LGBTQ couple, Black gay couple, romance, cooking together, date night, love, home, queer, relationship
+
+**S6 — Women's History Month: Black woman electrician and apprentice**
+```
+Medium shot, gimbal push with close inserts. A Black woman master electrician in her mid 40s (very deep brown skin, short locs under a plain white hard hat, high-vis vest and work shirt with no logos) mentors a Black woman apprentice in her early 20s (medium-dark skin, braids in a low bun, safety glasses). Beats: 0-3s close-up of gloved hands stripping and connecting wires in a panel; 3-6s the master points out a detail and the apprentice nods and completes the connection; 6-10s the panel lights up, and they exchange a proud fist bump and grin. Setting: a bright commercial building site in progress. Camera: gimbal push, macro inserts on the hands. Lighting tuned for melanin-rich skin: daylight through open structure with a warm work-light fill, faces exposed under the hard hats, no shadowed eyes. Mood: skilled, confident, mentorship. 10s, 16:9 plus 9:16, 24fps, 4K. Ambient audio: site hum, tools. Avoid: text on vests or helmets, logos, morphing wires or fingers.
+```
+*Stock title:* Black woman electrician mentoring female apprentice on construction site
+*Keywords:* Women's History Month, women in trades, electrician, Black woman, apprentice, mentoring, skilled trades, construction, International Women's Day, STEM
+
+**S7 — Black Maternal Health Week: prenatal visit with a Black midwife**
+```
+Medium close-up, slow push-in. A pregnant Black woman in her late 20s (deep brown skin, a 4c afro, a soft dress, about 7 months) reclines on an exam couch while a Black midwife in her 40s (medium-dark skin, locs tied back, navy scrubs) checks the baby's heartbeat with a handheld Doppler. Her partner (Black man, 30s, short fade) holds her hand. Beats: 0-3s the midwife places the Doppler gently; 3-6s they listen and the mother's face lights up; 6-10s the partner squeezes her hand and the midwife smiles and says something reassuring. Setting: a warm, non-clinical birth-center room with wood, plants and soft blankets. Camera: tripod slow push, shallow depth of field. Lighting tuned for melanin-rich skin: soft window key and warm lamp fill, faces exposed. Mood: empowered, safe, joyful. 10s, 9:16 plus 16:9, 24fps, 4K. Ambient audio: a fast fetal heartbeat whoosh, soft voices. Avoid: fear framing, readable screens or charts, logos.
+```
+*Stock title:* Black midwife checking baby heartbeat for pregnant Black woman and partner
+*Keywords:* Black Maternal Health Week, prenatal care, midwife, pregnancy, Black mother, birth center, maternal health, expecting parents, healthcare, April
+
+**S8 — Mother's Day: three generations of Black women**
+```
+Medium shot, slow motion, gimbal. Three generations of Black women in a sunlit backyard garden: a grandmother in her late 70s (deep brown skin, a white natural afro, a floral blouse), a mother in her late 40s (medium-dark skin, shoulder-length locs, a linen dress) and a daughter in her early 20s (very deep brown skin, long braids, a yellow sundress). Beats: 0-3s the daughter surprises them with a bouquet of peonies; 3-6s the grandmother laughs, hand to her chest; 6-10s all three embrace in a group hug, swaying. Camera: gimbal, 60fps conformed to slow motion, shallow depth of field. Lighting tuned for melanin-rich skin: warm late-afternoon backlight with front bounce, faces exposed, no silhouettes. Mood: love, legacy, gratitude. 10s, 16:9 plus 9:16, 60fps conformed to 24fps, 4K. Ambient audio: birds, laughter. Avoid: text, logos, "strong Black woman" overburdened framing.
+```
+*Stock title:* Three generations of Black women hugging in garden on Mother's Day, slow motion
+*Keywords:* Mother's Day, three generations, Black women, grandmother, mother and daughter, family love, garden, flowers, celebration, slow motion
+
+**S9 — Mental Health Awareness Month: friend check-in walk**
+```
+Medium two-shot, gimbal walking backward. Two Black men in their early 30s walk along a riverside path in spring: one with deep brown skin, a high-top fade and a navy jacket, and one with medium-dark skin, short locs and a grey hoodie. Beats: 0-3s they walk in comfortable silence and one glances over with concern; 3-6s he asks how his friend is really doing, and the friend pauses, then opens up, gesturing slowly; 6-10s the first friend listens, nods and puts an arm around his shoulder, and they both smile and keep walking. Setting: a London riverside path with green trees and soft morning light. Camera: smooth gimbal backward track. Leave negative space for copy. Lighting tuned for melanin-rich skin: soft overcast key with warm natural bounce, faces exposed. Mood: caring, open, hopeful. 10s, 9:16 plus 16:9, 24fps, 4K. Ambient audio: river, birds, footsteps. Avoid: despair clichés, aggressive or emotionless framing, text, logos.
+```
+*Stock title:* Black man checking in on friend's mental health during riverside walk
+*Keywords:* Mental Health Awareness Month, friend check-in, Black men, mental health, friendship, support, wellbeing, conversation, walk, May
+
+**S10 — Juneteenth: family reunion with red foods**
+```
+Wide-to-medium gimbal glide plus an overhead insert. A large Black family reunion in a Texas park pavilion on a sunny June afternoon. Subjects of all ages, from a great-grandmother in her 80s (deep brown skin, white hair under a sun hat) in a lawn chair, to toddlers, teens, aunties and uncles, in matching plain red, black and green T-shirts with no text or logos. Beats: 0-3s a gimbal glide past tables of red foods (red velvet cake, watermelon, strawberry soda in plain glass bottles, hibiscus tea, barbecue); 3-6s overhead insert of hands passing slices of red velvet cake; 6-10s the family gathers around the great-grandmother for a group hug and cheer. Camera: gimbal glide, overhead insert. Lighting tuned for melanin-rich skin: warm shade under the pavilion with bright fill from outdoor bounce, faces exposed across all skin tones. Mood: freedom, celebration, legacy. 10s, 16:9 plus 9:16, 24fps, 4K. Ambient audio: laughter, music from a distance, kids. Avoid: readable banners or shirts, brand logos, historical figures' likenesses.
+```
+*Stock title:* Black family reunion celebrating Juneteenth with red foods in park pavilion
+*Keywords:* Juneteenth, family reunion, Black family, celebration, red velvet cake, freedom day, June 19, cookout, multigenerational, heritage
+
+**S11 — Juneteenth: community parade spectators (commercial-safe)**
+```
+Medium shot, slow motion. Black families line a sunny small-town US street watching a community parade (floats and marchers soft-focus in the background, no readable banners). Featured: a dad (30s, deep brown skin) with his daughter (5, puffs with red bobbles) on his shoulders; a grandmother (70s, a colorful head wrap) waving; teens laughing. Beats: 0-3s the girl waves excitedly from his shoulders; 3-6s confetti and streamers float down in slow motion; 6-10s the grandmother claps and dances in place as the dad laughs. Camera: handheld-steady at 120fps, conformed to slow motion. Lighting tuned for melanin-rich skin: bright midday sun softened by tree shade, warm bounce from the street, faces exposed. Mood: joyful, proud, community. 10s, 16:9 plus 9:16, 120fps conformed to 24fps, 4K. Ambient audio: drums in the distance, cheers. Avoid: readable signs, logos, real people's likenesses.
+```
+*Stock title:* Black families watching Juneteenth community parade, girl on dad's shoulders, slow motion
+*Keywords:* Juneteenth, parade, Black community, celebration, family, father and daughter, June, freedom, festival, slow motion
+
+**S12 — Father's Day: dad and teen son fixing a bike**
+```
+Medium shot, gimbal, then a close insert. A Black dad in his late 40s (very deep brown skin, a grey beard, a denim shirt) and his son (15, medium-dark skin, twists, a plain T-shirt) repair a bicycle together in a sunny garage. Beats: 0-3s close-up of both pairs of hands adjusting the chain, the dad guiding his son's hand; 3-6s the son spins the wheel and it runs smoothly, and he looks up surprised; 6-10s the dad laughs and pulls him into a side hug, then the son rides off down the driveway and the dad watches proudly. Setting: a suburban US garage with organized tools and a driveway with trees. Camera: gimbal medium shot, macro insert on the hands. Lighting tuned for melanin-rich skin: warm sun through the open garage door with bounce from the concrete, faces exposed. Mood: pride, mentorship, bond. 10s, 16:9 plus 9:16, 24fps, 4K. Ambient audio: ratchet clicks, spinning wheel, birds. Avoid: logos on tools or bike, text, morphing chain or fingers.
+```
+*Stock title:* Black father and teenage son fixing bicycle together in garage on Father's Day
+*Keywords:* Father's Day, Black father, father and son, teenager, mentorship, DIY, bicycle repair, bonding, family, June
+
+**S13 — Pride Month: Black LGBTQ+ family everyday morning**
+```
+Medium shot, handheld-steady. Two Black mothers in their late 30s, one with deep brown skin, a short natural cut and a rainbow-striped scarf, and one with medium-dark skin, long locs and a denim jacket, get their son (7, short curls) ready for the day in a bright kitchen. Beats: 0-3s one packs a lunchbox while the other ties the boy's shoelace; 3-6s the boy hugs both moms around their waists and they laugh; 6-10s they walk out the front door together hand in hand. Setting: a modern US townhouse kitchen with morning light. Camera: steady handheld, documentary feel. Lighting tuned for melanin-rich skin: soft window key with warm fill, faces exposed. Mood: loving, ordinary, proud. 10s, 16:9 plus 9:16, 24fps, 4K. Ambient audio: kitchen bustle, a laugh. Avoid: text, logos, stereotyped styling; this is everyday family life, not only a parade.
+```
+*Stock title:* Black lesbian mothers getting son ready for school in morning kitchen
+*Keywords:* Pride Month, LGBTQ family, Black lesbian couple, two moms, same-sex parents, family life, parenting, morning routine, queer family, everyday
+
+**S14 — Black Breastfeeding Week: breastfeeding at home**
+```
+Medium close-up, slow motion, tastefully framed. A Black mother in her early 30s (very deep brown skin, a 4c hair puff, a loose soft-grey nursing top) breastfeeds her 3-month-old baby (deep brown skin, a white swaddle) in a rocking chair, with a muslin cloth and her arm framing the baby so the shot is modest and non-explicit. Beats: 0-4s she rocks gently, looking down, the baby's hand resting on her chest; 4-7s she strokes the baby's cheek; 7-10s she looks up toward the window with a peaceful smile. Setting: a nursery with plants, a wooden mobile and soft morning light. Camera: tripod-steady, 60fps conformed to slow motion, shallow depth of field. Lighting tuned for melanin-rich skin: soft window key through sheer curtains with a warm white bounce, skin rich and detailed, no gray. Mood: nurturing, natural, peaceful. 10s, 9:16 plus 16:9, 60fps conformed to 24fps, 4K, loopable. Ambient audio: soft rocking creak, baby sighs. Avoid: explicit framing, text, logos, morphing baby features.
+```
+*Stock title:* Black mother breastfeeding baby in rocking chair at home, Black Breastfeeding Week
+*Keywords:* Black Breastfeeding Week, breastfeeding, Black mother, newborn, nursing, motherhood, infant feeding, maternal health, nursery, August
+
+**S15 — Back to school: Black teacher welcoming students**
+```
+Medium shot, gimbal. A Black male second-grade teacher in his early 30s (deep brown skin, a neat fade, a cardigan and bow tie) greets his students at the classroom door on the first day. Mostly Black children aged 7, in age-appropriate clothes and natural hairstyles (puffs, cornrows, short afros), carrying plain backpacks. Beats: 0-3s he crouches to eye level and gives a girl a high-five; 3-6s a shy boy gets a gentle handshake and a reassuring smile; 6-10s the kids stream into a colorful classroom and the teacher waves to parents out of frame. Setting: a bright US elementary school hallway, artwork on the walls (no readable text). Camera: gimbal at child eye level. Lighting tuned for melanin-rich skin: bright window light with warm fill, faces exposed, no fluorescent cast. Mood: welcoming, hopeful, joyful. 10s, 16:9 plus 9:16, 24fps, 4K. Ambient audio: hallway chatter, giggles. Avoid: readable text, logos, adultified styling.
+```
+*Stock title:* Black male teacher greeting young students at classroom door on first day of school
+*Keywords:* back to school, Black teacher, male teacher, elementary school, first day of school, students, education, classroom, kids, August
+
+**S16 — Black Business Month: florist arranging an order**
+```
+Medium close-up, handheld with a timelapse insert. A Black woman florist in her late 40s (medium-dark skin, a short grey-streaked natural cut, a canvas apron) arranges a bouquet in her small flower shop. Beats: 0-3s she trims stems and tucks in a ranunculus; 3-6s timelapse insert of the bouquet growing from bare stems to full arrangement; 6-10s she wraps it in kraft paper, ties a ribbon and hands it across the counter with a warm smile. Setting: a sunlit corner shop in an Oakland-style neighborhood, buckets of flowers, a chalkboard (unreadable). Camera: handheld documentary plus a locked-off timelapse. Lighting tuned for melanin-rich skin: soft window key with warm bounce from the wood counter, face exposed. Mood: craft, pride, community. 10s, 9:16 plus 16:9, 30fps, 4K. Ambient audio: snipping shears, paper rustle, door chime. Avoid: readable signs, logos, morphing flowers or fingers.
+```
+*Stock title:* Black woman florist arranging and wrapping bouquet in her flower shop, timelapse
+*Keywords:* Black Business Month, Black-owned business, florist, flower shop, small business owner, entrepreneur, bouquet, timelapse, local business, August
+
+**S17 — Notting Hill Carnival prep: costume making**
+```
+Medium shots, handheld with macro inserts. A Caribbean-British community costume workshop in a West London church hall in the week before carnival. A Trinidadian-British woman in her 60s (deep brown skin, grey locs wrapped up, reading glasses) leads; a Jamaican-British man in his 30s (medium-dark skin, a fade) and two teen girls (natural hair, age-appropriate T-shirts) help. Beats: 0-3s macro of hands gluing sequins and feathers onto a bright headpiece; 3-6s the elder holds up a finished feathered headpiece and everyone cheers; 6-10s one teen tries it on and twirls, laughing, as the others clap. Setting: a hall with tables of fabric, feathers and sewing machines, bunting (no text), a rainy window. Camera: handheld documentary with macro inserts. Lighting tuned for melanin-rich skin: overhead hall light plus warm practicals, faces exposed, sequins sparkling without blowing out. Mood: community, creativity, anticipation. 10s, 16:9 plus 9:16, 24fps, 4K. Ambient audio: sewing machines, chatter, soca in the distance. Avoid: real event branding, hypersexualized costume framing, text, logos.
+```
+*Stock title:* Caribbean-British community making carnival costumes in London church hall
+*Keywords:* Notting Hill Carnival, carnival costumes, Caribbean British, Black British, community, costume making, London, Trinidad, Jamaica, August
+
+**S18 — HBCU homecoming season: alumni tailgate and marching-band energy**
+```
+Medium-wide gimbal glide plus a slow-motion insert. An autumn homecoming tailgate on a generic US college campus lawn with brick buildings. Black alumni aged 25-70 in plain maroon and gold apparel with no letters, logos or Greek symbols: a couple in their 60s dancing, friends in their 30s hugging after years apart, a recent graduate taking a selfie with the group (phone screen blank). Beats: 0-3s gimbal glide through tents and grills; 3-6s slow-motion insert of an unbranded marching band passing in the background, brass flashing in the sun; 6-10s old friends spot each other, run in and hug, laughing. Camera: gimbal glide, 120fps slow-motion insert. Lighting tuned for melanin-rich skin: golden autumn afternoon sun with natural bounce, faces exposed. Mood: reunion, pride, celebration. 10s, 16:9 plus 9:16, 24fps with 120fps insert, 4K. Ambient audio: drumline, cheers, laughter. Avoid: trademarked HBCU logos, Greek letters, real school names, text.
+```
+*Stock title:* Black alumni reunite at college homecoming tailgate with marching band, slow motion
+*Keywords:* homecoming, HBCU style, alumni reunion, Black college, tailgate, marching band, campus, celebration, autumn, friends
+
+**S19 — Black History Month UK (October): Ghanaian-British family on the high street**
+```
+Medium tracking shot, gimbal. A Ghanaian-British family walks along a busy South London high street on an October Saturday: a dad in his 40s (deep brown skin, a kente-accent scarf over a wool coat), a mum in her 40s (medium-dark skin, a headwrap in a muted ankara print), and kids aged 9 and 13 in puffer jackets. Beats: 0-3s they stroll past shopfronts (no readable signage), the mum carrying a shopping bag; 3-6s they stop at a Caribbean-African food stall and the dad buys spicy kelewele (fried plantain) in a paper cone; 6-10s they share it, laughing, as autumn leaves blow past. Camera: gimbal tracking, shallow depth of field. Lighting tuned for melanin-rich skin: soft overcast UK daylight with warm stall-light bounce, faces exposed, no cool gray grade. Mood: belonging, everyday pride, community. 10s, 16:9 plus 9:16, 24fps, 4K. Ambient audio: high-street bustle, buses, chatter. Avoid: readable shop signs, logos, mixing textiles inaccurately.
+```
+*Stock title:* Ghanaian-British family sharing street food on London high street in autumn
+*Keywords:* Black History Month UK, Ghanaian British, Black British family, London high street, African diaspora, street food, kelewele, October, community, belonging
+
+**S20 — Dia da Consciência Negra (Brazil): Afro-Brazilian family day in the park**
+```
+Medium-wide shot, gimbal. An Afro-Brazilian family in Ibirapuera-style park, São Paulo, on a sunny November holiday: grandparents in their 60s (deep brown skin, grey hair), parents in their 30s (medium-dark and deep brown skin, a man with locs, a woman with a big 4b afro), and kids aged 4 and 9. Beats: 0-3s they spread a picnic of fruit, pão de queijo and juice on a blanket; 3-6s the dad and son kick a football and the grandmother laughs; 6-10s the whole family lies back on the blanket, the girl reading a picture book (no readable text) to her grandfather. Camera: gimbal glide, shallow depth of field. Lighting tuned for melanin-rich skin: dappled tree shade with warm sun bounce, faces exposed, vivid greens. Mood: rest, pride, togetherness. 10s, 16:9 plus 9:16, 24fps, 4K. Ambient audio: park birds, Portuguese chatter. Avoid: samba, capoeira or religious-ritual defaults, text, logos.
+```
+*Stock title:* Afro-Brazilian multigenerational family picnic in São Paulo park
+*Keywords:* Dia da Consciência Negra, Black Consciousness Day, Afro-Brazilian, Brazil, São Paulo, family picnic, park, multigenerational, November, leisure
+
+**S21 — Diaspora independence and Africa Day celebrations (Nigeria Oct 1, Jamaica Aug 6, Ghana Mar 6, Africa Day May 25)**
+```
+Medium shot, gimbal, adapt the details per occasion. Example (Nigerian Independence, US diaspora): a Nigerian-American family gathering in a Houston backyard. Subjects aged 5-75, deep to medium-dark skin, wearing coordinated green-and-white outfits and well-styled traditional attire (an agbada for the grandfather, an iro and buba with gele for the grandmother, modern ankara shirts for the younger adults). Beats: 0-3s aunties serve jollof rice, suya and puff-puff at a buffet; 3-6s grandparents dance and the kids cheer them on; 6-10s the family poses for a group photo (camera seen from behind) and breaks into laughter. Camera: gimbal glide, shallow depth of field. Lighting tuned for melanin-rich skin: warm late-afternoon sun with bounce, faces exposed, fabrics vivid. Mood: pride, heritage, joy. 10s, 16:9 plus 9:16, 24fps, 4K. Variants: Jamaica (black-green-gold outfits, ackee and saltfish, Toronto or London); Ghana (kente accents, waakye, in Accra or London). Avoid: mixing nations' textiles or symbols, readable flags or banners with text, logos.
+```
+*Stock title:* Nigerian-American family celebrating Nigerian Independence Day in backyard (adapt per country)
+*Keywords:* Nigerian Independence Day, October 1, Nigerian American, African diaspora, celebration, family, traditional attire, jollof rice, heritage, Africa Day
+
+**S22 — Health awareness hooks (Heart Month Feb, Sickle Cell Sept, Breast Cancer Oct, Diabetes Nov): home health check**
+```
+Medium close-up, slow push-in, adapt per campaign. Example (Heart Month): a Black man in his mid 50s (deep brown skin, a grey goatee, a polo shirt with no logo) checks his blood pressure with an upper-arm cuff at his dining table while his wife (50s, medium-dark skin, short locs) sits beside him with tea. Beats: 0-3s he wraps the cuff and presses start (monitor display blurred, no readable numbers); 3-6s they wait, she rests a hand on his shoulder; 6-10s he looks at the result, relieved, and they share a smile and a high-five. Setting: a sunny US kitchen with a fruit bowl and a walking shoe by the door. Camera: tripod slow push. Lighting tuned for melanin-rich skin: soft window key with warm bounce, faces exposed. Mood: proactive, hopeful, partnership. 10s, 16:9 plus 9:16, 24fps, 4K. Variants: Sickle Cell (a young woman, 20s, hydrating and resting after a clinic infusion chat with a Black hematologist, calm, not pain-focused); Breast Cancer (Black women friends, 40s-60s, walking together in pink scarves with no text); Diabetes (an older woman checking glucose with a finger-prick meter beside a healthy meal). Avoid: fear or pain framing, readable device numbers, logos.
+```
+*Stock title:* Black couple checking blood pressure at home for heart health (awareness-month variants)
+*Keywords:* Heart Month, blood pressure, hypertension, heart health, Black men's health, home health monitoring, sickle cell awareness, breast cancer awareness, diabetes awareness, preventive care
+
+**S23 — Thanksgiving / Friendsgiving: Friendsgiving table toast**
+```
+Medium-wide shot, slow dolly along the table. A Friendsgiving dinner of eight Black friends in their late 20s-30s in a cozy Brooklyn apartment, wearing autumn knitwear: a range of deep to medium-dark skin and hair (locs, a big 4c afro, braids, a fade, a shaved head), including a wheelchair user at the table and a couple holding hands. Table: roast turkey, candied yams, mac and cheese, cranberry sauce, candles, eucalyptus. Beats: 0-3s friends pass dishes, laughing over each other; 3-6s the host stands and raises a glass for a toast and everyone quiets and smiles; 6-10s glasses clink in the center and the group cheers. Camera: slow dolly slide, shallow depth of field. Lighting tuned for melanin-rich skin: warm candle and pendant key with soft window dusk fill, faces exposed, no muddy shadows. Mood: gratitude, chosen family, warmth. 10s, 16:9 plus 9:16, 24fps, 4K. Ambient audio: laughter, clinking glasses. Avoid: text, branded bottles, morphing glasses or hands.
+```
+*Stock title:* Black friends toasting at Friendsgiving dinner in cozy apartment
+*Keywords:* Friendsgiving, Thanksgiving, Black friends, dinner party, toast, chosen family, gratitude, holiday meal, November, celebration
+
+**S24 — Christmas: Black Santa visit**
+```
+Medium close-up, slow push-in. A Black Santa in his 60s (deep brown skin, a real full white beard, a classic red velvet suit with no logos, round spectacles) sits in a cozy armchair by a decorated tree in a community-center holiday setting. A Black girl, age 5 (4c puffs with red ribbons, a velvet holiday dress), climbs onto the armchair arm beside him while her mum (30s, medium-dark skin) watches. Beats: 0-3s Santa leans in, listening as the girl whispers her wish; 3-6s his eyes widen theatrically and he laughs a deep belly laugh; 6-10s he hands her a small wrapped gift (no text) and she hugs him, and her mum smiles. Camera: tripod slow push, bokeh from the tree lights. Lighting tuned for melanin-rich skin: warm tree-light glow as key with soft fill, faces exposed, red suit not clipping. Mood: magical, joyful, representation. 10s, 16:9 plus 9:16, 24fps, 4K. Ambient audio: soft holiday music, giggles. Avoid: text, logos, any real or trademarked character likeness, morphing beard.
+```
+*Stock title:* Black Santa Claus listening to little girl's Christmas wish
+*Keywords:* Black Santa, Santa Claus, Christmas, holiday, Black girl, Christmas wish, festive, representation, December, family
+
+**S25 — Kwanzaa: kinara candle lighting (culturally accurate)**
+```
+Medium close-up, slow push-in, with a macro insert. A Black family of five in their living room on the evening of December 26 (Umoja, the first day of Kwanzaa): grandfather (70s, deep brown skin, white beard, a kente-accent kufi), mother (40s, medium-dark skin, locs, a mudcloth-print dress), father (40s, deep brown skin), and kids aged 8 and 12. The table holds a mkeka (woven straw mat) with a wooden kinara holding exactly seven candles: one black candle in the center, three red candles on the left and three green candles on the right. Also on the mat: a kikombe cha umoja (unity cup), muhindi (ears of corn, one per child), mazao (a bowl of fruits and vegetables) and small handmade zawadi (gifts). Beats: 0-3s the youngest child, guided by the grandfather's hand, lights the center black candle only; 3-6s macro of the single flame catching, the other six candles unlit; 6-10s the family raises the unity cup, passes it, and smiles together in the candlelight. Camera: tripod slow push, macro insert. Lighting tuned for melanin-rich skin: warm candle glow with a soft hidden warm fill, faces exposed, no crushed shadows. Mood: reverent, warm, unity. 10s, 16:9 plus 9:16, 24fps, 4K, loopable on the flame macro. Ambient audio: a match strike, soft voices, room tone. Avoid: wrong candle count or colors, Christmas decor mixed in, readable text, logos.
+```
+*Stock title:* Black family lighting the first Kwanzaa candle on kinara for Umoja
+*Keywords:* Kwanzaa, kinara, Umoja, candle lighting, Black family, African American holiday, unity cup, mkeka, December 26, heritage, culture
