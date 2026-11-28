@@ -1,0 +1,411 @@
+# AI Video-Generation Prompts: Black People in Everyday Stock Video
+
+Built from `research.md` (Section 3, Top 15 VIDEO concepts, and Section 4, seasonal calendar), following its Section 5 pitfalls throughout.
+
+**How to use these prompts**
+- Each prompt in a code block is meant to be pasted whole into Veo, Sora, Runway or Kling. Append the **universal negative prompt** below if the tool has a negative-prompt field. If it doesn't, the "Avoid" clause inside each prompt does the same job.
+- Most generators produce 5-10s per pass. Where the research asks for longer b-roll (10-20s) or sequences (30-60s), generate the beats as separate shots or use the tool's extend/continue feature, then cut them together.
+- Where a prompt lists **16:9 + 9:16**, generate each ratio as its own pass. Don't crop 16:9 down to vertical, because faces get cut and resolution drops. Render at the highest resolution available (4K or an upscale to 4K).
+- **Loop** prompts are written so the first and last frames match. Trim and crossfade 6-12 frames in the edit if the tool doesn't loop natively.
+- **Submission policy check:** stock libraries handle AI-generated video differently. Some reject it, some accept it only from their own tools, some accept it if it's labeled. Check each platform's current generative-AI rules before you upload, label clips as AI-generated wherever that's required, and never keyword them as "real people" or "authentic photography".
+- **Keywording (research Section 5, item 15):** the suggested keywords use broad descriptors. Add specific ethnicity or nationality tags only where the prompt specifies a setting or culture, such as Nigerian, Jamaican-British or Afro-Brazilian.
+
+---
+
+## AVOID (applies to every prompt)
+
+- **Ashy, gray or underexposed skin.** Expose for faces. Use warm fill and bounce so deep brown skin keeps its warm red, gold and blue undertones and its texture. No crushed shadows, no desaturated "cool gray" grade, no blown highlights on the forehead or cheekbones.
+- **Tokenism.** Black people are the protagonists, and groups are all-Black or Black-majority. No lone Black person in an otherwise white group, and no Black character pushed to the background.
+- **Colorism and texturism.** Default to deep and medium-dark skin (roughly Fitzpatrick V-VI) and include 4a-4c hair, locs, braids, TWAs and coils. Don't default to light skin with loose curls.
+- **AI artifacts.** No morphing or extra fingers, melting faces, warping jewelry, flickering hair texture, mismatched eyes, rubbery skin, hands merging into objects, or faces that change identity mid-clip.
+- **On-screen text.** No captions, subtitles, signage with readable words, watermarks, UI text on phones or laptops (use blank or blurred screens), or book titles.
+- **Logos and brands.** No brand marks on clothing, devices, cars, packaging or storefronts. No trademarked HBCU logos, Greek letters or team crests.
+- **Real people.** No likeness of real, identifiable people, celebrities or historical figures (including Dr. King), and no real company or venue branding.
+- **Stereotypes (Section 5).** No poverty, crime, rescue or white-savior framing. No "angry," sassy or hypersexualized Black women (hand on hip, neck roll). No aggressive, athletic-only or emotionless Black men. No adultified children (styling, posing or makeup older than their age). No frail or isolated elders. No absent or BBQ-only dads. No disability shown only in hospitals or as "inspiration". No "Africa is a country", safari or slum imagery. No Afro-Brazilian or Afro-Latin scenes limited to samba, capoeira or religious ritual. No head-in-hands despair clichés.
+
+### Universal negative prompt (paste into the negative field)
+```
+underexposed skin, ashy skin, gray skin tone, desaturated skin, crushed shadows, blown highlights, color cast on skin, light-skin bias, token diversity, lone black person in white group, extra fingers, deformed hands, morphing face, melting features, identity drift, warped jewelry, flickering hair, plastic skin, text, captions, subtitles, watermark, logo, brand name, readable signage, readable screen UI, celebrity likeness, real person, stereotype, poverty framing, hypersexualized, aggressive pose, frail elderly, sad clichés, head in hands
+```
+
+### Shared lighting phrase (already included in each prompt; reuse it when writing new ones)
+> "Lighting tuned for melanin-rich skin: soft key, warm fill and bounce, exposure set for faces, rich warm undertones and visible skin texture, gentle specular sheen, no gray cast, shadows open with detail."
+
+---
+
+## 1. Patient-clinician interactions and telehealth (Rank #1)
+
+**1A — Telehealth at the kitchen table**
+```
+Medium close-up, slow push-in. A Black woman in her late 50s, deep brown skin (Fitzpatrick VI), short natural 4c TWA with silver at the temples, reading glasses, soft cardigan over a plain tee, sits at a sunlit kitchen table in a US suburban home talking with her doctor on a tablet propped against a fruit bowl. Beats: 0-3s she adjusts her glasses and nods while listening; 3-6s she asks a question, gesturing calmly with an open hand; 6-10s she smiles, relieved, and writes a short note on a paper pad. The tablet screen faces away or shows only a soft blurred video window, with no UI text. Setting: warm wood table, plants, morning window light. Camera: tripod-mounted slow dolly push-in from medium to medium close-up, shallow depth of field. Lighting tuned for melanin-rich skin: soft window key, warm bounce fill from the table, exposure set for her face, rich undertones, no gray cast. Mood: calm, reassured, collaborative. 10s, 16:9, 24fps, photoreal 4K. Ambient audio: quiet kitchen, distant birds, a soft murmured video-call voice. Avoid: on-screen text, logos, fear or pain framing, deformed hands.
+```
+*Stock title:* Black senior woman on telehealth video call with doctor at home kitchen table
+*Keywords:* telehealth, telemedicine, virtual doctor visit, Black woman, senior patient, healthcare at home, tablet, natural hair, primary care, wellness
+
+**1B — In-clinic consult, Black physician and patient (with green-screen variant)**
+```
+Over-the-shoulder shot, then a slow lateral slide. A Black male physician in his 40s, medium-dark brown skin, close-cropped hair and neat beard, white coat over a light blue shirt, sits beside (not across from) a Black male patient in his 60s, deep brown skin, salt-and-pepper short hair, flannel shirt. They look together at a tablet the doctor holds. Beats: 0-3s the doctor points to the tablet and explains; 3-6s the patient leans in and asks a question; 6-10s both nod and the doctor gives a reassuring hand on the forearm, with natural hands and five fingers each. Setting: bright modern US primary-care exam room, warm wood accents, potted plant, no clinical clutter. Variant: make the tablet screen a flat, evenly lit chroma-green rectangle for screen replacement, with no reflections and no hands crossing it. Camera: slow gimbal slide left-to-right, rack focus from the tablet to the patient's face. Lighting tuned for melanin-rich skin: soft overhead diffused key, warm practical lamp fill, faces exposed correctly, no fluorescent green cast. Mood: respectful, unhurried, trustworthy. 10s, 16:9 and 9:16, 24fps, 4K. Avoid: text, logos, morphing hands, sterile cold blue grade.
+```
+*Stock title:* Black doctor explaining results on tablet to senior Black male patient in clinic (green-screen screen version)
+*Keywords:* doctor patient consultation, Black physician, Black patient, men's health, primary care, tablet, green screen, screen replacement, clinic, healthcare trust
+
+**1C — Pharmacist counselling at the counter**
+```
+Medium shot, slow push-in, eye level. A Black female pharmacist in her 30s, deep brown skin, shoulder-length box braids tied back, white coat and lanyard with no readable text, counsels a Black woman customer in her 40s with medium-dark skin, a 4b afro puff and a mustard sweater. Beats: 0-3s the pharmacist slides a small unlabeled prescription bag across the counter; 3-6s she explains the dosage by tapping a blank instruction card; 6-10s the customer smiles, thanks her and tucks the bag into her tote. Background: softly blurred neighborhood pharmacy shelves with unbranded boxes and no readable labels. Camera: tripod slow push-in, 50mm look, shallow depth of field. Lighting tuned for melanin-rich skin: soft overhead key plus a warm bounce from the counter, faces correctly exposed, no green fluorescent cast, no gray. Mood: friendly, competent, community care. 8s, 9:16 (social ads) plus a 16:9 pass, 24fps, 4K. Ambient audio: gentle store hum, a soft door chime. Avoid: readable labels, logos, extra fingers.
+```
+*Stock title:* Black pharmacist counselling Black woman customer at neighborhood pharmacy counter
+*Keywords:* pharmacist, pharmacy, prescription pickup, medication counselling, Black woman, healthcare worker, box braids, community pharmacy, patient education, vertical video
+
+---
+
+## 2. GRWM / morning routine with natural hair and skincare (Rank #2)
+
+**2A — Bonnet off, wash-and-go refresh (women)**
+```
+Vertical locked-off mirror POV, medium close-up. A Black woman in her late 20s, deep brown skin (Fitzpatrick VI) with visible natural skin texture, 4c natural hair under a satin bonnet, wearing an oversized sleep tee. Beats: 0-2s she slips the satin bonnet off, revealing defined 4c coils; 2-5s she spritzes water and smooths leave-in through her hair with her fingers, coils springing back; 5-8s she fluffs and shapes her afro with a wide-tooth pick and gives a small satisfied smile into the mirror. Setting: small real apartment bathroom, white tiles, plants, unbranded bottles. Camera: static, mirror-perspective framing as if the phone is propped on the counter. Lighting tuned for melanin-rich skin: soft natural window light from the side, warm white bounce off the sink, exposure set for her face, rich undertones, hair texture and sheen visible, no gray cast. Mood: honest, relaxed, self-care. 8s, 9:16 first (plus a 16:9 pass), 30fps, 4K. Ambient audio: water spritz, soft morning room tone. Avoid: text, product logos, flickering hair texture, morphing fingers.
+```
+*Stock title:* Black woman removing satin bonnet and styling natural 4C hair in morning routine, vertical
+*Keywords:* GRWM, get ready with me, natural hair, 4C hair, satin bonnet, morning routine, Black woman, hair care, self care, vertical video
+
+**2B — Skincare layering on deep skin, close-up (men)**
+```
+Close-up to macro, gentle handheld. A Black man in his early 30s, very deep brown skin (Fitzpatrick VI) with natural pores and a few hyperpigmentation spots left unretouched, short 4c fade and a groomed beard, white towel around his neck. Beats: 0-3s he presses a clear gel cleanser into his cheeks with his fingertips; 3-6s macro of a moisturizer being smoothed along his jaw and beard line, catching a healthy sheen; 6-9s he looks into the mirror, relaxed, and lightly pats his face. Setting: modern home bathroom, matte black fixtures, unlabeled amber bottles. Camera: smooth handheld micro-movements, macro inserts at 100mm equivalent. Lighting tuned for melanin-rich skin: large soft key from a frosted window, warm reflector fill, highlights controlled so the skin glows without hot spots, natural texture kept (no plastic smoothing), no gray cast. Mood: calm, grounded, everyday self-care. 9s, 9:16 plus 16:9, 30fps, 4K. Seamless-loop option: end on the same neutral expression as frame 1. Avoid: before/after "fix" framing, logos, text, plastic skin.
+```
+*Stock title:* Black man skincare routine applying moisturizer on deep skin, close-up macro
+*Keywords:* men's skincare, skincare routine, deep skin, dark skin, Black man, grooming, beard, moisturizer, melanin, dermatology
+
+**2C — Getting dressed and out the door (cut-down sequence)**
+```
+Vertical sequence of quick handheld shots, medium to wide. A Black woman in her mid 30s, medium-dark brown skin, shoulder-length 4a twist-out, does the last steps of getting ready for work in a UK terraced-house bedroom. Beats: 0-2s she pulls on a camel blazer over a cream knit top; 2-4s she fastens small gold hoop earrings (stable jewelry, no warping); 4-6s she does a quick lip balm swipe and fluffs her twist-out in a full-length mirror; 6-8s she grabs a tote and walks out of frame, smiling. Setting: real lived-in bedroom with wardrobe, rug and rain-softened grey London daylight through a sash window. Camera: handheld, documentary-style, slight natural sway, match-cut feel. Lighting tuned for melanin-rich skin: soft overcast window key boosted with a warm practical lamp, faces exposed properly, no cool gray grade. Mood: confident, real, a Monday-morning energy. 8s, 9:16, 30fps, 4K. Ambient audio: hangers clinking, distant traffic and rain. Avoid: text, brand labels, extra fingers, morphing earrings.
+```
+*Stock title:* Black British woman getting ready for work in bedroom, twist-out natural hair, vertical GRWM
+*Keywords:* GRWM, getting dressed, morning routine, Black British woman, UK, natural hair, twist out, workwear, London home, vertical
+
+---
+
+## 3. Black dad caregiving b-roll (Rank #3)
+
+**3A — Dad braiding daughter's hair**
+```
+Medium close-up, slow orbit on gimbal. A Black father in his mid 30s, deep brown skin, short locs pulled back, grey hoodie, sits on a sofa braiding the hair of his daughter, age 6, medium-dark skin, thick 4b hair parted into sections, who sits on a cushion on the floor between his knees wearing an age-appropriate striped T-shirt and leggings. Beats: 0-3s his fingers part a clean section with a rattail comb; 3-6s he braids carefully, focused and gentle; 6-10s the girl looks up and giggles, and he grins and taps her nose. Hands are natural with correct finger counts, and the braid forms steadily without morphing. Setting: warm US living room, afternoon light, picture books on the floor. Camera: smooth gimbal quarter-orbit, shallow depth of field. Lighting tuned for melanin-rich skin: soft window key, warm lamp fill, exposure set for both faces, hair texture crisp, no gray. Mood: tender, patient, everyday love. 10s, 16:9 and 9:16, 24fps (alternate 60fps for slow motion), 4K. Ambient audio: soft giggles, cartoon murmur far off. Avoid: text, logos, styling that makes the child look older than 6.
+```
+*Stock title:* Black father braiding young daughter's natural hair at home
+*Keywords:* Black father, dad braiding hair, father daughter, natural hair, hands-on dad, parenting, caregiving, family, fatherhood, childhood
+
+**3B — Feeding baby, early morning**
+```
+Close-up to medium shot, slow motion. A Black father in his late 20s, very deep brown skin, short 4c fade, white tee, cradles his 6-month-old baby (deep brown skin, soft curls, plain onesie) in one arm while bottle-feeding at a sunny kitchen counter. Beats: 0-4s the baby feeds, tiny hand wrapped around dad's finger; 4-7s dad sways gently and hums, looking down; 7-10s the baby finishes and dad lifts the baby to his shoulder, kissing the top of the head. Setting: modern apartment kitchen, morning sun, coffee mug steaming, unbranded bottle. Camera: handheld-steady gimbal with a slow push, filmed at 120fps and played back as smooth slow motion. Lighting tuned for melanin-rich skin: low warm sunrise key through the window, white bounce from the counter, faces and skin glow preserved, shadows open. Mood: intimate, protective, quiet joy. 10s, 16:9 and 9:16, 120fps conformed to 24fps, 4K. Ambient audio: soft humming, city morning outside. Avoid: text, logos, extra fingers on baby or dad, the baby's face morphing.
+```
+*Stock title:* Black dad bottle-feeding baby in morning kitchen light, slow motion
+*Keywords:* Black father, feeding baby, bottle feeding, newborn care, dad and baby, fatherhood, parenting, slow motion, morning, tender moment
+
+**3C — School-run walk, hand in hand**
+```
+Wide to medium tracking shot, gimbal follow from the front. A Black father in his early 40s, medium-dark brown skin, low taper and glasses, navy peacoat, walks his son (age 8, deep brown skin, short twists, school backpack with no logos, puffer jacket) along a tree-lined autumn sidewalk in a Brooklyn-style brownstone neighborhood. Beats: 0-3s they walk hand in hand toward the camera; 3-6s the boy tells an animated story with big hand gestures and dad laughs; 6-10s they fist-bump at a school gate (no signage) and the boy jogs off, waving. Camera: smooth gimbal backward tracking at walking pace, then a slight hold as the boy runs away. Lighting tuned for melanin-rich skin: soft golden morning sun backlight with warm frontal bounce, faces exposed, no silhouetting, no gray. Mood: proud, playful, reliable. 10s, 16:9 and 9:16, 24fps, 4K. Ambient audio: crunching leaves, distant children's voices. Avoid: readable signs, logos, morphing hands, sports-dad cliché.
+```
+*Stock title:* Black father walking son to school on autumn morning, gimbal tracking
+*Keywords:* school run, Black father and son, back to school, dad walking child, fatherhood, morning routine, autumn, urban neighborhood, parenting, family
+
+---
+
+## 4. Older Black adults: friendship and active ageing (Rank #4)
+
+**4A — Walking group in the park (with drone establishing shot)**
+```
+Two-shot structure. Shot 1 (0-4s): drone establishing shot, slow forward glide over a green city park with a winding path at golden hour, revealing a group of five older Black adults walking briskly together. Shot 2 (4-10s): ground gimbal tracking at medium-wide. Subjects: women and men aged 62-78, deep to medium-dark brown skin, a woman with silver locs to the shoulder, a man with a white beard and flat cap, a woman with a short grey TWA, bright athleisure (no logos). Beats: they stride and swing their arms, one woman says something and the group bursts into laughter, two exchange a high-five. Setting: an Atlanta-style urban park, mature trees, lake in the background. Camera: drone slow push, then a gimbal backward track at chest height. Lighting tuned for melanin-rich skin: golden-hour sun from the side with warm natural bounce, faces exposed, silver hair glowing, no crushed shadows. Mood: energetic, joyful, social. 10s, 16:9 (plus a 9:16 ground-shot pass), 24fps, 4K. Ambient audio: birdsong, footsteps, laughter. Avoid: frailty cues, canes as the focus, text, logos.
+```
+*Stock title:* Group of older Black friends power walking in park at golden hour, drone and gimbal
+*Keywords:* active ageing, senior friends, older Black adults, walking group, healthy lifestyle, retirement, silver locs, park, golden hour, drone
+
+**4B — Dominoes and laughter on a porch**
+```
+Medium shot with slow dolly push-in, plus a close-up insert. Four Black men aged 65-80, deep brown skin, varied grey hair (one bald, one with white close-cropped hair, one with a grey goatee), button-down shirts and a straw hat, play dominoes at a wooden table on a shaded Caribbean-style veranda in Kingston, Jamaica. Beats: 0-3s one man slaps a domino down triumphantly; 3-6s the others react with exaggerated groans and laughter; 6-10s close-up as weathered hands shuffle the tiles, with correct anatomy and stable tiles. Setting: pastel-painted wooden house, bougainvillea, soft tropical afternoon. Camera: slow dolly push-in, then a static close insert. Lighting tuned for melanin-rich skin: bright shade with warm sunlight bouncing off the painted walls, faces well exposed, skin texture and smile lines visible, no harsh contrast. Mood: playful, competitive, brotherhood. 10s, 16:9, 24fps, 4K. Ambient audio: tile clacks, laughter, distant street murmur, rustling leaves. Avoid: text, logos, morphing tiles, poverty framing.
+```
+*Stock title:* Senior Jamaican men playing dominoes and laughing on veranda in Kingston
+*Keywords:* dominoes, older Black men, senior friendship, Jamaica, Caribbean, retirement, laughter, game, community, active ageing
+
+**4C — Grandmother teaching granddaughter to cook**
+```
+Medium close-up, slow lateral slide. A Black grandmother in her early 70s, medium-dark brown skin, a natural grey afro under a printed headwrap, apron over a floral blouse, teaches her granddaughter (age 10, deep brown skin, two 4c puffs, age-appropriate T-shirt) to fold beef patties at a floured kitchen counter in a South London home. Beats: 0-3s grandma demonstrates crimping the pastry edge with a fork; 3-6s the girl tries, concentrating, tongue out; 6-10s grandma laughs proudly and squeezes her shoulder, and they hold up the slightly lopsided patty. Camera: slow gimbal slide along the counter, shallow depth of field. Lighting tuned for melanin-rich skin: soft window key, warm overhead pendant fill, flour dust catching light, faces exposed, no gray. Mood: warm, heritage, playful pride. 10s, 16:9 and 9:16, 24fps, 4K. Ambient audio: kitchen clatter, giggles, oven hum. Avoid: text, packaging logos, extra fingers, frail-elder framing.
+```
+*Stock title:* Black British grandmother teaching granddaughter to make patties in London kitchen
+*Keywords:* grandmother, granddaughter, cooking together, Black British, Jamaican-British, multigenerational, heritage cooking, kitchen, older Black woman, family tradition
+
+---
+
+## 5. Mental-health and wellbeing moments (Rank #5)
+
+**5A — Therapy session, Black therapist and Black male client**
+```
+Wide static shot, then a slow push to a medium close-up. A Black male client in his late 30s, deep brown skin, short locs, a dark green overshirt, sits on a soft linen sofa across from a Black female therapist in her 50s, medium-dark skin, short silver-streaked natural hair, glasses, notepad on her lap. Beats: 0-4s he speaks slowly, looking down, hands loosely clasped; 4-7s he looks up and meets her eyes, and she nods warmly; 7-10s his shoulders release and a small, genuine smile appears. Setting: a calm, homey therapy office with plants, a bookshelf (no readable titles), a woven rug and late-afternoon window light, with no clinical sterility. Camera: locked-off tripod with an imperceptibly slow push-in. Leave negative space on the left of frame for copy. Lighting tuned for melanin-rich skin: soft window key, warm practical lamp fill, faces exposed, eyes catch light, no gray. Mood: vulnerable but dignified, hopeful. 10s, 16:9 and 9:16, 24fps, 4K. Ambient audio: quiet room tone, a muffled clock. Avoid: head-in-hands despair, crying cliché, text, logos.
+```
+*Stock title:* Black man talking with Black female therapist in calm counselling session
+*Keywords:* therapy, mental health, Black men mental health, counselling, Black therapist, emotional wellbeing, vulnerability, hope, wellness, talk therapy
+
+**5B — Men's peer support circle**
+```
+Medium-wide, slow 90-degree orbit. Five Black men aged 25-60, a range of deep to medium-dark brown skin, varied hair (a bald head, a high-top fade, waist-length locs, a grey beard), casual knitwear and jackets, sit on folding chairs in a circle in a warm community-center room in Birmingham, UK. Beats: 0-3s one younger man speaks while the others listen attentively; 3-6s the oldest man leans forward and places a supportive hand on his shoulder; 6-10s the group shares a gentle, knowing laugh and a couple of nods. Camera: slow gimbal orbit at seated eye level, shallow depth of field. Lighting tuned for melanin-rich skin: big soft window key and warm tungsten practicals, faces correctly exposed, no crushed shadows. Mood: brotherhood, trust, openness. 10s, 16:9 (plus 9:16), 24fps, 4K. Ambient audio: low voices, chair creaks. Avoid: aggressive postures, emotionless faces, readable posters, logos.
+```
+*Stock title:* Black men's mental health support group talking in community centre, UK
+*Keywords:* men's support group, Black men, mental health, peer support, community, brotherhood, Black British, wellbeing, talking circle, masculinity
+
+**5C — Journaling and meditation at sunrise (loopable)**
+```
+Medium shot, static then a gentle push, loopable. A Black woman in her early 40s, very deep brown skin, waist-length knotless braids in a loose bun, wearing a cream knit set, sits cross-legged on a floor cushion by a large window. Beats: 0-3s eyes closed, slow deep breath, shoulders rising and falling; 3-6s she opens her eyes and writes a few lines in a journal (page unreadable, soft-focus); 6-9s she sets the pen down, looks out the window with a calm half-smile, then closes her eyes again, matching the first frame for a seamless loop. Setting: minimalist apartment, plants, mug of tea steaming. Camera: tripod, very slow push-in. Keep the upper third clear for text placement. Lighting tuned for melanin-rich skin: low warm sunrise key through sheer curtains, soft white bounce, glowing skin with detail, no gray. Mood: peaceful, grounded, restorative. 9s, 9:16 first for wellness apps (plus 16:9), 24fps, 4K, seamless loop. Ambient audio: soft room tone, distant birds. Avoid: readable journal text, logos, morphing pen or fingers.
+```
+*Stock title:* Black woman journaling and meditating at sunrise, calm wellness loop, vertical
+*Keywords:* meditation, journaling, mindfulness, mental wellness, self care, Black woman, morning routine, braids, calm, seamless loop
+
+---
+
+## 6. Multigenerational family meal / gathering (Rank #6)
+
+**6A — Overhead Sunday dinner table (loopable)**
+```
+Top-down overhead shot, static with a very slow rotation, loopable. A long wooden dining table with a home-cooked Southern Sunday dinner: fried chicken, mac and cheese, collard greens, cornbread, sweet tea in glass pitchers. Hands of all ages reach in: a grandmother's deep brown hands with a gold wedding band, a teen's hands passing a dish, a child's small hands grabbing cornbread, an uncle's hands serving greens. Beats: 0-4s dishes pass clockwise; 4-8s serving spoons scoop and plates fill; 8-12s hands pause and join around the table for grace, then return to the starting arrangement for the loop. All hands have correct anatomy and stable rings, with no morphing. Camera: locked overhead rig, slow 10-degree clockwise rotation. Lighting tuned for melanin-rich skin: warm overhead pendant key, soft fill, skin tones rich across every age, food glistening. Mood: abundance, togetherness, tradition. 12s, 16:9 primary (plus a 9:16 vertical crop-safe pass), 24fps, 4K, seamless loop. Ambient audio: clinking cutlery, overlapping laughter. Avoid: text, branded packaging, extra fingers.
+```
+*Stock title:* Overhead Black family Sunday dinner, hands passing soul food dishes, seamless loop
+*Keywords:* Sunday dinner, family meal, soul food, multigenerational family, Black family, overhead shot, table, togetherness, tradition, loop
+
+**6B — Nigerian-British family gathering, slow lateral slide**
+```
+Medium-wide slow lateral dolly along a dining table. A Nigerian-British family of three generations in a semi-detached house in South-East London: a grandfather in his 70s in an agbada in muted blue, a grandmother in her late 60s in an ankara wrapper and gele, parents in their 40s in smart casual clothes, a teen girl with long braids, and a boy of 7 in a polo shirt. Skin tones range from deep to medium-dark brown. Beats: 0-3s mum sets down a steaming pot of jollof rice and everyone cheers; 3-6s the grandfather tells a story with expressive hands; 6-10s the whole table erupts in laughter and the boy leans on his grandmother. Setting: real family dining room with framed photos (faces not identifiable), a patterned tablecloth and evening light. Camera: slow dolly slide left-to-right at seated eye level. Lighting tuned for melanin-rich skin: warm overhead light, soft window fill, all faces exposed, rich fabric colors. Mood: joyful, rooted, loud love. 10s, 16:9, 24fps, 4K. Ambient audio: laughter, plates, mixed English and Yoruba chatter. Avoid: costume-like or mixed-up textiles, text, logos.
+```
+*Stock title:* Nigerian-British multigenerational family sharing jollof rice dinner at home in London
+*Keywords:* Nigerian British family, multigenerational, Black British, family dinner, jollof rice, African diaspora, London home, grandparents, culture, togetherness
+
+**6C — Kitchen prep chaos before the meal (30-60s coverage, shot list)**
+```
+Generate as 4 linked 8s shots for a 30s+ sequence. Same family across shots: a Black grandmother (70s, deep brown skin, grey braids in a bun), her daughter (40s, medium-dark skin, short tapered natural cut), son-in-law (40s, deep brown skin, beard), two kids (9 and 13, natural hair, age-appropriate clothes). Shot 1: wide handheld of the busy US home kitchen, everyone moving, steam rising. Shot 2: close-up of grandma's hands seasoning a pot and the daughter tasting from a wooden spoon, both reacting with delight. Shot 3: medium shot of dad and the youngest kid setting the table, the kid balancing plates carefully. Shot 4: wide shot of everyone carrying dishes out of the kitchen, laughing. Camera: documentary handheld with gentle movement and natural rack focus. Lighting tuned for melanin-rich skin: warm practical kitchen lights plus window daylight, faces exposed, no gray. Mood: lively, real, affectionate. Each shot 8s, 16:9, 24fps, 4K. Ambient audio: sizzling, chatter, cabinet doors. Avoid: text, logos, identity drift between shots (keep faces and wardrobe consistent).
+```
+*Stock title:* Black multigenerational family cooking together in busy kitchen before dinner, sequence
+*Keywords:* family cooking, kitchen, multigenerational family, Black family, holiday prep, grandmother, home life, togetherness, b-roll sequence, candid
+
+---
+
+## 7. Black professionals in collaborative work (Rank #7)
+
+**7A — Black-led strategy meeting, rack focus**
+```
+Medium shot with rack focus, slow dolly push. A Black woman manager in her mid 40s, deep brown skin, a sleek natural 4c low bun, emerald blouse and black trousers, leads a meeting at a glass-walled conference table with a Black-majority team: a Black man in his 30s with a tapered fro and glasses, a Black woman in her 20s with locs, a Black man in his 50s with a grey beard, and one South Asian colleague. Beats: 0-3s she gestures to a blank wall display, explaining; 3-6s focus racks to the young woman with locs, who adds an idea, and the manager points to her approvingly; 6-10s the team nods and laughs, and the older colleague jots a note. Setting: bright modern US office, plants, city view softly blurred. Camera: slow dolly push-in with a deliberate rack focus. Lighting tuned for melanin-rich skin: large soft window key, warm practical fill, every face exposed, no gray office-fluorescent cast. Mood: confident, collaborative, belonging. 10s, 16:9 (corporate) plus 9:16 (LinkedIn/TikTok), 24fps, 4K. Ambient audio: low office murmur. Avoid: readable screens or whiteboard text, logos, lone-token composition.
+```
+*Stock title:* Black woman manager leading collaborative team meeting in modern office
+*Keywords:* Black leadership, team meeting, Black professionals, collaboration, woman manager, workplace belonging, corporate, office, diversity at work, teamwork
+
+**7B — Pair programming close-ups**
+```
+Close-up to medium two-shot, handheld-steady. Two Black software engineers, a woman in her late 20s (very deep brown skin, waist-length knotless braids, oversized cardigan) and a man in his early 30s (medium-dark skin, short twists, hoodie with no logos), share one desk with dual monitors. Beats: 0-3s insert close-up of her hands typing on a keyboard, with screens showing soft blurred abstract code-like color blocks and no readable text; 3-6s he points to the screen and asks something, and she explains with a hand gesture; 6-9s they both lean back and laugh as the issue resolves, and fist-bump. Setting: casual tech office, warm wood, headphones on desk, plants. Camera: steady handheld, shallow depth of field, rack focus from monitor to faces. Lighting tuned for melanin-rich skin: monitor glow balanced by a warm desk lamp and window key so faces are not blue or underexposed, rich undertones. Mood: focused, friendly, competent. 9s, 16:9 plus 9:16, 24fps, 4K. Ambient audio: keyboard clicks, quiet office. Avoid: readable code or UI, logos, morphing fingers on keys.
+```
+*Stock title:* Two Black software engineers pair programming at dual monitors in tech office
+*Keywords:* pair programming, software engineer, Black women in tech, Black developer, coding, technology, tech office, collaboration, STEM, startup
+
+**7C — Hallway mentoring walk-and-talk**
+```
+Medium tracking shot, gimbal walking backward. A Black male senior executive in his late 50s, deep brown skin, white close-cropped hair and beard, charcoal suit with no tie, walks and talks with a Black woman early-career analyst in her mid 20s, medium-dark skin, 4b afro, blazer and carrying a laptop, through a sunlit corridor of a London office. Beats: 0-3s they walk side by side, she asks a question; 3-6s he stops, turns to her and offers advice with an open-handed gesture; 6-10s she smiles and nods, and they continue walking, laughing. Camera: smooth gimbal backward track, then a brief hold on the stop. Lighting tuned for melanin-rich skin: soft daylight through tall windows with warm bounce from pale walls, faces exposed, no silhouettes against the windows. Mood: supportive, aspirational, belonging. 10s, 16:9 plus 9:16, 24fps, 4K. Ambient audio: footsteps, distant office chatter. Avoid: readable signage, lanyards with text, logos.
+```
+*Stock title:* Senior Black executive mentoring young Black woman colleague in office hallway
+*Keywords:* mentoring, mentorship, career development, Black executive, Black professional woman, walk and talk, office, leadership, UK workplace, belonging
+
+---
+
+## 8. Black small-business owner BTS (Rank #8)
+
+**8A — Opening the bakery at dawn (vertical sequence)**
+```
+Vertical handheld documentary sequence. A Black woman baker in her late 30s, deep brown skin, locs wrapped in a patterned headwrap, flour-dusted denim apron over a white tee, opens her small bakery at dawn in a US neighborhood. Beats: 0-3s she unlocks the glass door from inside and turns the lights on (door sign is blank or reversed, no readable text); 3-6s she slides a tray of golden croissants into the display case; 6-10s she wipes the counter and smiles at the first customer arriving out of frame. Setting: cozy bakery, exposed brick, chalkboard menu blurred to unreadable, warm pendant bulbs. Camera: handheld, documentary feel, slight sway, close and medium shots. Lighting tuned for melanin-rich skin: blue-hour exterior light contrasted with warm interior tungsten, faces exposed and warm, no gray. Mood: proud, hardworking, welcoming. 10s, 9:16 first (plus 16:9), 30fps, 4K. Ambient audio: keys, door chime, oven fan. Avoid: readable signs or menu, logos, extra fingers.
+```
+*Stock title:* Black woman bakery owner opening her shop at dawn, behind the scenes, vertical
+*Keywords:* small business owner, Black-owned business, bakery, entrepreneur, behind the scenes, BTS, opening shop, Black woman, local business, vertical
+
+**8B — Packing e-commerce orders (with timelapse)**
+```
+Two-part vertical clip. Part 1 (0-5s): overhead timelapse of a home studio desk as a Black man in his late 20s, medium-dark skin, short 4c curls, cream knit sweater, packs dozens of kraft boxes, the pile growing quickly. Part 2 (5-10s): real-time medium close-up as he places a handmade candle in tissue paper, tucks in a blank thank-you card, seals the box, and gives a satisfied small nod. Setting: a converted spare room in Accra, Ghana, with shelves of unlabeled candles, plants and afternoon sun. Camera: locked overhead for the timelapse, then handheld close for the real-time part. Lighting tuned for melanin-rich skin: warm afternoon window key, white card bounce, face exposed, wax and hands detailed. Mood: hustle, craft, pride. 10s, 9:16 (plus 16:9), timelapse section rendered at accelerated speed, 30fps, 4K. Ambient audio: tape gun, rustling paper. Avoid: readable labels, brand names, morphing boxes or hands.
+```
+*Stock title:* Ghanaian entrepreneur packing handmade candle orders at home studio in Accra, timelapse
+*Keywords:* e-commerce, small business, packing orders, Ghanaian entrepreneur, Accra, handmade, Black-owned business, home business, timelapse, BTS
+
+**8C — Barbershop owner ringing up a customer**
+```
+Medium shot, handheld, then a close insert. A Black barbershop owner in his mid 40s, deep brown skin, bald with a neat salt-and-pepper beard, black barber smock, finishes with a regular customer (a Black man in his 30s, fresh high-top fade). Beats: 0-3s he brushes off the customer's neck and spins the chair to the mirror; 3-6s the customer checks the cut and grins, they dap; 6-10s close-up as the customer taps his phone on a small card reader (screen blank) and the owner says thanks with a warm laugh. Setting: a Chicago-style neighborhood barbershop, vintage chairs, framed photos (faces not identifiable), warm wood. Camera: handheld documentary, natural movement, 35mm look. Lighting tuned for melanin-rich skin: warm overhead lights with soft mirror bounce, skin and fade detail crisp, no gray or green cast. Mood: community, pride, regulars. 10s, 9:16 plus 16:9, 30fps, 4K. Ambient audio: clipper buzz fading, friendly chatter. Avoid: readable signs, logos, extra fingers.
+```
+*Stock title:* Black barbershop owner finishing haircut and taking contactless payment from customer
+*Keywords:* barbershop, barber, small business owner, Black-owned business, contactless payment, haircut, fade, community, entrepreneur, local business
+
+---
+
+## 9. Black girls at play and learning (Rank #9)
+
+**9A — Double Dutch jump rope, slow motion**
+```
+Medium-wide shot, slow motion. Three Black girls aged 8-10, a range of deep to medium-dark skin, hair in age-appropriate styles (two puffs with bobbles, cornrows with beads, a short afro), wearing T-shirts, shorts and sneakers with no logos, play double Dutch on a sunny schoolyard. Beats: 0-3s two girls turn the ropes while the third jumps in; 3-7s she jumps, beads swinging, laughing with her mouth open; 7-10s she skips out and the turners cheer and switch places. Ropes stay continuous with no breaking or morphing. Setting: US urban schoolyard with painted hopscotch lines (no text), chain-link fence softly blurred, trees. Camera: low-angle tripod, filmed at 120fps and played back as smooth slow motion. Lighting tuned for melanin-rich skin: bright afternoon sun with a soft scrim, warm bounce from the ground, faces exposed, no squinting harshness. Mood: carefree, innocent, pure joy. 10s, 16:9 and 9:16, 120fps conformed to 24fps, 4K. Ambient audio: rope slaps, giggles, chanting rhythm. Avoid: adultified styling or poses, text, logos, extra limbs.
+```
+*Stock title:* Black girls playing double Dutch jump rope in schoolyard, slow motion
+*Keywords:* Black girls, double Dutch, jump rope, childhood, play, joy, schoolyard, friendship, slow motion, kids
+
+**9B — Science experiment in class**
+```
+Medium close-up, gentle handheld. A Black girl, age 9, very deep brown skin, 4c hair in two thick braids with bows, safety goggles, an oversized lab coat over a school jumper, does a baking-soda volcano experiment with her friend (age 9, medium-dark skin, a puff and headband) at a classroom table. Beats: 0-3s she carefully pours vinegar from a beaker, eyes wide; 3-6s foam erupts and both girls gasp and jump back laughing; 6-9s she pushes her goggles up and high-fives her friend, then points at the foam explaining like a scientist. Setting: bright UK primary-school classroom, posters blurred and unreadable, a Black woman teacher softly in the background, smiling. Camera: handheld at the children's eye level, shallow depth of field. Lighting tuned for melanin-rich skin: soft window key with warm fill, faces exposed, goggles without glare over the eyes. Mood: curious, delighted, smart. 9s, 16:9 and 9:16, 24fps, 4K. Ambient audio: fizzing, gasps, classroom murmur. Avoid: readable text, logos, morphing beakers or hands.
+```
+*Stock title:* Young Black girls doing volcano science experiment in classroom
+*Keywords:* Black girls, STEM, science experiment, girls in science, classroom, primary school, curiosity, learning, education, UK school
+
+**9C — Soccer practice, scoring a goal**
+```
+Wide to medium tracking shot, slow motion for the goal. A Black girl, age 11, deep brown skin, short locs tied up with a hair tie, plain teal jersey and shin guards with no logos or numbers, plays in a girls' soccer practice with teammates of mostly Black girls aged 10-12. Beats: 0-4s she dribbles past a defender; 4-7s she strikes the ball into the goal (slow motion, ball path clean); 7-10s she spins and runs to teammates, who rush in for a group hug, laughing. Setting: suburban Lagos, Nigeria community pitch with green grass, a goal net and late-afternoon light, palms in the background. Camera: gimbal tracking at a run, cut to 120fps slow motion for the strike and celebration. Lighting tuned for melanin-rich skin: low warm sun from the side, natural bounce off the grass, faces exposed, no silhouettes. Mood: determined, triumphant, team joy. 10s, 16:9 and 9:16, 24fps with 120fps slow-motion section, 4K. Ambient audio: whistle, cheering, ball thump. Avoid: logos, numbers or text, adultified styling, morphing ball or limbs.
+```
+*Stock title:* Nigerian girl scoring goal at youth soccer practice in Lagos, slow motion celebration
+*Keywords:* girls soccer, youth sports, Black girls, Nigeria, Lagos, football, team, celebration, slow motion, childhood
+
+---
+
+## 10. Outdoors: hiking, camping, gardening, beach (Rank #10)
+
+**10A — Women's hiking group, drone reveal**
+```
+Two-shot structure. Shot 1 (0-5s): drone wide reveal rising over a forested ridge at golden hour, discovering a line of six Black women hikers on a rocky trail. Shot 2 (5-10s): ground gimbal medium shot tracking alongside them. Subjects: women aged 25-55, deep to medium-dark skin, hair in locs, a 4c afro under a bucket hat, braids in a ponytail, and a plus-size woman leading; technical hiking gear, backpacks and poles, no logos. Beats: they climb the last switchback, the leader turns and beckons, and they reach the summit and spread their arms at the view, laughing. Setting: Blue Ridge-style US mountain trail, autumn foliage. Camera: drone slow ascending push, then gimbal side-track. Lighting tuned for melanin-rich skin: golden-hour side light with natural bounce, faces exposed, no backlit silhouettes. Mood: adventurous, empowered, free. 10s, 16:9 (outdoor brands) plus a 9:16 ground pass, 24fps, 4K. Ambient audio: wind, boots on rock, laughter. Avoid: logos, text, morphing poles or limbs.
+```
+*Stock title:* Group of Black women hikers reaching mountain summit at golden hour, drone reveal
+*Keywords:* hiking, Black women outdoors, hiking group, nature, adventure, mountain, outdoor recreation, drone, golden hour, plus size hiker
+
+**10B — Family camping by the lake**
+```
+Medium-wide shot, slow dolly, dusk into blue hour. A Black family of four camps lakeside: dad (40, deep brown skin, beard, flannel), mum (38, medium-dark skin, 4a curls under a beanie, fleece), a son (10, tapered twists) and a daughter (6, puffs), all in outdoor wear with no logos. Beats: 0-3s dad lights a small campfire in a stone ring; 3-6s the kids toast marshmallows on sticks, the daughter's catches fire and she squeals, laughing; 6-10s mum wraps a blanket around both kids as the lake glows behind them. Setting: pine-forest lakeshore with a dome tent and string lanterns. Camera: slow dolly push at seated height, shallow depth of field. Lighting tuned for melanin-rich skin: warm firelight key plus soft blue-hour ambient fill and a hidden warm bounce, faces clearly exposed, no muddy shadows. Mood: cozy, adventurous, family bonding. 10s, 16:9 plus 9:16, 24fps, 4K. Ambient audio: crackling fire, crickets, lapping water. Avoid: text, logos, morphing flames into faces, extra fingers.
+```
+*Stock title:* Black family camping and roasting marshmallows by lakeside campfire at dusk
+*Keywords:* family camping, Black family outdoors, campfire, marshmallows, lake, nature, outdoor recreation, adventure, kids, dusk
+
+**10C — Community garden harvest, slow motion**
+```
+Medium close-up to medium, gimbal with slow-motion inserts. A Black man in his late 60s, deep brown skin, a white beard, straw hat and denim overalls, harvests vegetables in an urban community garden with a Black woman in her 30s, medium-dark skin, locs in a high bun, a gardening apron. Beats: 0-3s he pulls a bunch of carrots from the soil, shaking dirt off (slow motion, soil falling); 3-6s she holds up a basket of collards and tomatoes, laughing; 6-10s they trade produce and she hands him a cut tomato to taste, and he nods, delighted. Setting: Detroit-style urban farm with raised beds, sunflowers and city rooftops beyond. Camera: gimbal moves with 120fps slow-motion inserts for the soil and water spray. Lighting tuned for melanin-rich skin: warm morning sun with soft shade from the hat filled by bounce off the produce, faces exposed, no crushed shadow under the brim. Mood: abundant, rooted, community. 10s, 16:9 plus 9:16, 24fps with 120fps slow-motion inserts, 4K. Ambient audio: birds, rustling leaves, laughter. Avoid: text, logos, extra fingers.
+```
+*Stock title:* Older Black man and woman harvesting vegetables in urban community garden
+*Keywords:* community garden, urban farm, gardening, harvest, Black farmers, sustainability, older Black man, fresh produce, outdoors, slow motion
+
+---
+
+## 11. Pregnancy, birth support and newborn care (Rank #11)
+
+**11A — Prenatal yoga with a doula**
+```
+Medium shot, slow push-in. A pregnant Black woman in her early 30s (about 30 weeks), deep brown skin, 4c hair in a puff, a soft sage sports top and leggings with no logos, does a gentle cat-cow stretch on a mat while her doula, a Black woman in her 50s with medium-dark skin and silver locs, guides her with a light hand on her back. Beats: 0-3s she inhales, arching slowly; 3-6s she exhales as the doula murmurs encouragement; 6-10s she sits back on her heels, hands on her belly, and the two share a warm smile. Setting: sunlit home studio, wood floors, plants, linen curtains. Camera: tripod slow push, shallow depth of field. Lighting tuned for melanin-rich skin: soft diffused window key, warm reflector fill, skin glowing with detail, no gray. Mood: calm, supported, empowered. 10s, 9:16 (maternal-health apps) plus 16:9, 24fps, 4K. Ambient audio: soft breathing, quiet room tone. Avoid: text, logos, morphing hands, medicalized framing.
+```
+*Stock title:* Pregnant Black woman doing prenatal yoga with Black doula at home
+*Keywords:* prenatal yoga, pregnancy, doula, Black maternal health, pregnant Black woman, birth support, wellness, motherhood, self care, vertical
+
+**11B — Partner support in late labor (tasteful)**
+```
+Close-up, intimate handheld. A Black woman in her late 20s in late labor at a birth center, medium-dark skin, braids tied up, in a modest hospital gown, sways while leaning on a birthing ball. Her partner, a Black man in his early 30s with deep brown skin, short locs and a grey tee, kneels behind her rubbing her lower back. Beats: 0-3s she breathes through a contraction, eyes closed, his hand pressing steadily; 3-6s she exhales and rests her forehead on his shoulder; 6-9s he whispers encouragement and kisses her temple, and she gives a tired, grateful smile. Framing: shoulders-up and hands only, tasteful, no exposure. Setting: warm, homey birth-center room with dim lamps and fairy lights. Camera: gentle handheld, close, shallow depth of field. Lighting tuned for melanin-rich skin: low warm lamplight key with soft fill, faces readable in the low light, no crushed shadows. Mood: tender, strong, together. 9s, 9:16 plus 16:9, 24fps, 4K. Ambient audio: slow breathing, soft murmurs. Avoid: pain or fear framing, graphic content, text, logos.
+```
+*Stock title:* Black partner rubbing pregnant woman's back during labor at birth center
+*Keywords:* labor support, birth partner, Black couple, childbirth, Black maternal health, birth center, pregnancy, tender, support, doula care
+
+**11C — Newborn skin-to-skin at home**
+```
+Close-up, slow motion, soft focus. A Black mother in her mid 30s, very deep brown skin, short natural hair, relaxed in a loose open cardigan, holds her newborn (2 weeks old, deep brown skin, soft dark hair, in a diaper only) skin-to-skin on her chest under a knit blanket, framed tastefully from the shoulders up. Beats: 0-4s the baby stirs and nuzzles; 4-7s the mother strokes the baby's back with one finger, gazing down; 7-10s she closes her eyes and smiles as the baby settles. Setting: a bedroom with white linen and morning light. Camera: tripod-steady, very slow push, filmed at 60fps and conformed to slow motion. Lighting tuned for melanin-rich skin: soft window key through sheer curtains, warm white bounce, both skin tones rich and detailed, no gray, no blown highlights. Mood: bonding, peace, love. 10s, 9:16 plus 16:9, 60fps conformed to 24fps, 4K, loopable (baby returns to the settled position). Ambient audio: tiny baby sighs, room tone. Avoid: nudity beyond tasteful framing, text, logos, morphing baby features.
+```
+*Stock title:* Black mother holding newborn skin-to-skin at home, slow motion
+*Keywords:* skin to skin, newborn, Black mother, postpartum, bonding, motherhood, baby, Black maternal health, tender moment, slow motion
+
+---
+
+## 12. Disabled Black people in daily life and work (Rank #12)
+
+**12A — Wheelchair user commuting and arriving at work**
+```
+Medium tracking shot at seated eye level (never looking down). A Black woman in her early 30s, deep brown skin, shoulder-length locs, a burgundy blazer and black trousers, a messenger bag on her lap, propels her lightweight manual wheelchair along a city sidewalk and into a modern office lobby. Beats: 0-3s she rolls confidently along the sidewalk, sipping from a reusable cup (no logo); 3-6s automatic glass doors slide open and she rolls in; 6-10s she waves to a Black male colleague (late 20s, medium-dark skin) at the elevator and they laugh and chat as the doors open. Setting: downtown Toronto-style street, then a bright lobby. Camera: gimbal held at her eye level, tracking alongside. Wheelchair wheels stay round and consistent, with no warping. Lighting tuned for melanin-rich skin: soft overcast daylight outside, warm lobby light inside, faces exposed throughout. Mood: independent, professional, everyday. 10s, 16:9 plus 9:16, 24fps, 4K. Ambient audio: city traffic, lobby echo. Avoid: inspiration framing, pity, medical settings, text, logos.
+```
+*Stock title:* Black woman wheelchair user commuting to work and greeting colleague in office lobby
+*Keywords:* wheelchair user, disability, disabled professional, Black woman, commute, workplace inclusion, accessibility, independence, city life, everyday
+
+**12B — Deaf friends signing at a café**
+```
+Medium two-shot, static then a slow push. Two Deaf Black friends in their mid 20s, a woman (very deep brown skin, a bright yellow headwrap) and a man (medium-dark skin, short twists, a denim jacket), sit at a café window table communicating in American Sign Language. Beats: 0-3s she signs an animated story with clear, expressive hand shapes; 3-6s he reacts with wide eyes and signs back; 6-10s both burst into laughter, and she taps the table for emphasis. Hands must render clearly with correct finger counts and natural, fluid motion (no morphing), framed to show full hands and faces. Setting: a cozy café in Washington DC with plants and lattes on the table (no logos). Camera: tripod, slow push, framing wide enough for full signing space. Lighting tuned for melanin-rich skin: soft window daylight key, warm interior fill, faces and hands well exposed, no backlit silhouette from the window. Mood: friendship, humor, connection. 10s, 16:9 plus 9:16, 24fps, 4K. Ambient audio: café ambience only. Avoid: text, captions, logos, deformed hands.
+```
+*Stock title:* Deaf Black friends laughing and talking in sign language at café
+*Keywords:* Deaf, sign language, ASL, Deaf community, disability, Black friends, café, friendship, communication, inclusion
+
+**12C — Adaptive sport: wheelchair basketball practice**
+```
+Wide to medium, gimbal at seated height, slow-motion shot. A mixed-gender adaptive basketball team, mostly Black players aged 20-45, deep to medium-dark skin, plain grey and navy sports jerseys with no numbers or logos, in sports wheelchairs. Featured: a Black man in his 30s, deep brown skin, a beard and fade, and a Black woman in her 20s, medium-dark skin, braids in a ponytail. Beats: 0-4s fast passing drill and wheels spinning; 4-7s she drives to the basket and shoots (slow motion, ball arcing cleanly); 7-10s the ball goes in and teammates roll in for high-fives, laughing. Setting: a Manchester, UK community sports hall, wood floor, high windows. Camera: gimbal at seated eye level, 120fps slow motion for the shot. Lighting tuned for melanin-rich skin: bright diffused hall light plus window shafts, faces exposed, no flat gray. Mood: athletic, team spirit, fun. 10s, 16:9 plus 9:16, 24fps with 120fps slow-motion section, 4K. Ambient audio: squeaking wheels, ball bounces, cheers. Avoid: inspiration-porn framing, text, logos, warped wheels.
+```
+*Stock title:* Black wheelchair basketball players at team practice in UK sports hall, slow motion
+*Keywords:* wheelchair basketball, adaptive sports, disability sport, Black athletes, team, inclusion, UK, Paralympic-style, slow motion, active lifestyle
+
+---
+
+## 13. Contemporary African city life (Rank #13)
+
+**13A — Lagos skyline drone and traffic timelapse**
+```
+Drone aerial, slow forward push combined with a timelapse. Lagos, Nigeria: a wide sunset aerial over the Lekki-Ikoyi link bridge area and the Victoria Island skyline (generic modern towers, no readable signage or logos), with traffic flowing in light trails. Beats: 0-4s drone glides forward over the lagoon toward the skyline; 4-8s it transitions into a hyperlapse as the sky shifts from golden to blue hour and the city lights come on; 8-10s it holds on the glowing skyline, ending on a frame that matches the start's composition for looping. Camera: smooth drone push with a hyperlapse section. Lighting: rich golden-to-blue-hour transition, warm city lights, clean highlights. Mood: dynamic, modern, ambitious. 10s, 16:9 (corporate and banking), 24fps, 4K, loopable. Ambient audio: distant city hum, horns softened. Avoid: poverty or slum framing, readable billboards, logos, warped buildings.
+```
+*Stock title:* Lagos Nigeria skyline and bridge traffic at sunset, drone hyperlapse
+*Keywords:* Lagos, Nigeria, African city, skyline, drone, hyperlapse, traffic, Victoria Island, urban Africa, business
+
+**13B — Nairobi fintech user on a matatu**
+```
+Medium close-up, handheld, inside a moving vehicle. A Kenyan woman in her late 20s, deep brown skin, short natural hair dyed honey brown, a smart blazer over a patterned top, sits by the window of a colorful Nairobi matatu (minibus) on her commute. Beats: 0-3s she glances out at passing city streets; 3-6s she taps her phone to send a mobile payment (screen shows abstract blurred color blocks, no readable UI), then gives a satisfied nod; 6-9s she pockets the phone and smiles out of the window as the matatu rolls past modern buildings. Setting: Nairobi CBD morning, bright interior decor (no readable text or branding). Camera: handheld with natural vehicle vibration, window light flicker. Lighting tuned for melanin-rich skin: dappled morning sun through the window with warm interior bounce, face exposed, no blown-out window. Mood: modern, efficient, upbeat. 9s, 9:16 (lifestyle) plus 16:9, 30fps, 4K. Ambient audio: engine rumble, street sounds. Avoid: readable phone UI, logos, text, morphing fingers.
+```
+*Stock title:* Kenyan woman using mobile payment app on phone while commuting by matatu in Nairobi
+*Keywords:* Nairobi, Kenya, fintech, mobile payment, mobile money, commute, matatu, African woman, digital banking, urban Africa
+
+**13C — Accra office team and market mobile payments (two-shot set)**
+```
+Generate as two 8s shots. Shot 1: medium gimbal slide through a bright Accra, Ghana startup office; a Ghanaian team in their 20s-40s, deep to medium-dark skin, a mix of kente-accent shirts and modern business casual, gathers around a laptop (screen blurred); a woman lead in a tailored dress with braids explains, and the team claps. Shot 2: medium close-up handheld at Makola-style market stall; a Ghanaian woman trader in her 40s, deep brown skin, ankara headwrap and dress, holds up her phone so a young male customer (20s, short fade) can scan to pay (screen blurred), then hands him a bag of fresh tomatoes with a warm laugh. Camera: shot 1 slow gimbal slide; shot 2 documentary handheld. Lighting tuned for melanin-rich skin: shot 1 bright window daylight with warm fill; shot 2 open shade under a market umbrella with warm bounce, faces exposed, colors vivid. Mood: enterprising, modern, connected. Each shot 8s, 16:9 plus 9:16, 24fps, 4K. Ambient audio: office chatter; market bustle. Avoid: poverty framing, readable text or UI, logos.
+```
+*Stock title:* Ghanaian startup team in Accra office and market trader taking mobile payment
+*Keywords:* Accra, Ghana, African business, startup, mobile money, market, fintech, digital payments, Ghanaian, modern Africa
+
+---
+
+## 14. Afro-Latin American and Afro-Brazilian lifestyle (Rank #14)
+
+**14A — Morning run on the Salvador waterfront (loopable)**
+```
+Medium tracking shot, gimbal, loopable. An Afro-Brazilian woman in her mid 30s, deep brown skin, 4b hair in a high puff, a coral running top and black leggings (no logos), runs along the seafront promenade of Salvador, Bahia at sunrise, with the ocean and a historic lighthouse silhouette softly in the background. Beats: 0-3s she runs toward the camera, focused; 3-6s she passes another Afro-Brazilian runner (man, 40s, bald, medium-dark skin) and they exchange a friendly nod; 6-9s she slows, checks her pace on a plain smartwatch (blank face), breathes and smiles at the sea; she resumes the starting stride for the loop. Camera: gimbal backward track at running pace. Lighting tuned for melanin-rich skin: warm low sunrise as a side key, sea reflection as natural fill, sweat sheen with detail, faces exposed. Mood: healthy, energized, everyday wellness. 9s, 16:9 plus 9:16, 30fps, 4K, seamless loop. Ambient audio: waves, footsteps, seagulls. Avoid: samba, capoeira or ritual defaults, text, logos.
+```
+*Stock title:* Afro-Brazilian woman jogging on Salvador Bahia seafront at sunrise, loop
+*Keywords:* Afro-Brazilian, Salvador, Bahia, Brazil, running, morning jog, healthy lifestyle, wellness, Black Latin American, loop
+
+**14B — São Paulo office collaboration**
+```
+Medium shot, slow dolly push with rack focus. A team of Afro-Brazilian professionals in a modern São Paulo coworking space: a woman lead in her early 40s (very deep brown skin, waist-length braids, a mustard blazer), a man in his 30s (medium-dark skin, short twists, glasses), and a woman in her 20s (deep brown skin, shaved head, big earrings). Beats: 0-3s the lead sketches on a glass board with no readable writing; 3-6s focus racks to the young woman, who adds an idea, and everyone leans in; 6-10s they laugh and the lead high-fives the young man. Setting: industrial-chic office, plants, Avenida Paulista-style high-rises softly visible through the windows. Camera: slow dolly push, rack focus. Lighting tuned for melanin-rich skin: soft daylight key with warm practicals, faces and skin tones rich. Mood: ambitious, collaborative, contemporary. 10s, 16:9 plus 9:16, 24fps, 4K. Ambient audio: low office murmur in Portuguese. Avoid: tokenized multi-ethnic framing (Afro-Brazilians are the protagonists), text, logos.
+```
+*Stock title:* Afro-Brazilian business team collaborating in São Paulo coworking office
+*Keywords:* Afro-Brazilian, São Paulo, Brazil, business team, professionals, coworking, collaboration, Black Latin American, leadership, office
+
+**14C — Family cooking in Cartagena**
+```
+Medium-wide shot, slow lateral slide. An Afro-Colombian family in Cartagena, Colombia: a grandmother in her 60s (deep brown skin, grey curls under a bright headscarf), her son in his late 30s (medium-dark skin, a beard), his wife (deep brown skin, braids) and two children (7 and 11), all cook together in a bright tiled kitchen. Beats: 0-3s grandma fries patacones (plantain) in a pan while the boy watches; 3-6s mum squeezes lime over a fish dish and dad laughs; 6-10s the girl sneaks a patacón, and grandma pretends to scold her and then laughs, hugging her. Setting: a colonial-style house kitchen with turquoise tiles, a window onto a colorful street, and afternoon tropical light. Camera: slow gimbal lateral slide. Lighting tuned for melanin-rich skin: warm sun spill plus soft bounce from pale walls, faces exposed, steam catching light. Mood: warm, playful, family pride. 10s, 16:9 plus 9:16, 24fps, 4K. Ambient audio: sizzling, Spanish chatter, laughter. Avoid: dance or ritual clichés, text, logos.
+```
+*Stock title:* Afro-Colombian family cooking patacones together in Cartagena kitchen
+*Keywords:* Afro-Colombian, Afro-Latino, Cartagena, Colombia, family cooking, Black Latin American, multigenerational, kitchen, food, home life
+
+---
+
+## 15. Holiday and celebration scenes (Rank #15)
+
+*Shoot or generate 3-6 months ahead of the date. More date-specific prompts are in the Seasonal section below.*
+
+**15A — Summer backyard cookout**
+```
+Medium-wide shot, gimbal glide, plus a slow-motion insert. A Black extended family and friends cookout in a US backyard: an uncle in his 50s at the grill (deep brown skin, a bucket hat, an apron), an aunt in her 60s (medium-dark skin, silver locs), cousins in their 20s-30s with a range of natural hairstyles, and kids running through a sprinkler. Beats: 0-3s the uncle flips ribs and burgers as smoke drifts; 3-6s slow-motion insert of kids leaping through the sprinkler, droplets sparkling; 6-10s the aunt carries out a tray of watermelon and red drinks and the group cheers. Setting: green yard, string lights, folding tables with checked cloths, late afternoon. Camera: gimbal glide through the party, 120fps slow motion for the sprinkler. Lighting tuned for melanin-rich skin: golden late-afternoon sun with natural bounce, faces exposed, no squinting harshness. Mood: celebratory, carefree, community. 10s, 16:9 plus 9:16, 24fps with 120fps slow-motion insert, 4K. Ambient audio: laughter, sizzle, kids squealing. Avoid: text, logos, branded cans, dad-only-at-the-grill framing (others cook too).
+```
+*Stock title:* Black family and friends backyard cookout with grill and sprinkler, summer celebration
+*Keywords:* cookout, barbecue, Black family, summer, celebration, family reunion, backyard party, Juneteenth, friends, slow motion
+
+**15B — Christmas morning gift opening**
+```
+Medium shot, slow push-in, warm and cozy. A Black family in pajamas on Christmas morning: dad (late 30s, deep brown skin, short locs), mum (mid 30s, medium-dark skin, a satin-lined natural afro), a girl (7, 4c puffs) and a boy (4, short curls), plus grandpa (70, grey beard, a cardigan). Beats: 0-3s the girl tears open wrapping paper and gasps at a plain wooden dollhouse; 3-6s the boy climbs on grandpa's lap with a toy truck; 6-10s mum and dad exchange a look and a smile over mugs of cocoa as everyone laughs. Setting: living room with a decorated tree, warm fairy lights, a fireplace and stockings (no readable names or text). Camera: tripod slow push-in, shallow depth of field, bokeh from the lights. Lighting tuned for melanin-rich skin: warm tree and fireplace glow as key with soft window fill, faces exposed, rich undertones, no muddy shadows. Mood: magical, cozy, family love. 10s, 16:9 plus 9:16, 24fps, 4K. Ambient audio: paper ripping, giggles, crackling fire. Avoid: text, logos on toys or boxes, morphing presents.
+```
+*Stock title:* Black family opening Christmas presents in pajamas by the tree on Christmas morning
+*Keywords:* Christmas morning, Black family, holidays, gifts, presents, Christmas tree, pajamas, festive, grandparents, cozy
+
+**15C — New Year's Eve toast and sparklers (seamless loop)**
+```
+Medium close-up, slow motion, seamless loop. Five Black friends in their late 20s-30s at a rooftop New Year's Eve party: a woman in a gold sequin dress (very deep brown skin, a sculpted 4c afro), a man in a velvet blazer (medium-dark skin, a beard, a fade), a woman with long locs and red lipstick, a man with glasses and twists, and a plus-size woman in emerald satin. Beats: 0-3s they raise champagne flutes and clink in slow motion, bubbles catching light; 3-6s sparklers fizz and they laugh, heads tilted back; 6-9s confetti drifts down through the frame, returning to the raised-glass composition for the loop. Setting: city rooftop at night, bokeh skyline, string lights. Camera: tripod-steady, filmed at 120fps and conformed to slow motion. Lighting tuned for melanin-rich skin: warm sparkler and string-light key with a soft hidden fill, faces exposed in the night scene, glitter highlights controlled, no crushed blacks on skin. Mood: glamorous, joyful, celebratory. 9s, 16:9 (digital signage) plus 9:16, 120fps conformed to 24fps, 4K, seamless loop. Ambient audio: clinks, cheers, sparkler fizz. Avoid: text, readable "2027" signage, logos on bottles, morphing glasses.
+```
+*Stock title:* Black friends toasting champagne with sparklers at New Year's Eve rooftop party, slow-motion loop
+*Keywords:* New Year's Eve, NYE party, celebration, toast, champagne, sparklers, Black friends, rooftop, slow motion, seamless loop
+
+---
