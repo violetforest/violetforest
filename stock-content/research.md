@@ -72,7 +72,7 @@ Research date: 2026-11-27
 ## 3. Top 15 most needed VIDEO concepts (ranked)
 
 **Format notes that apply to all 15:**
-- Shoot 4K. Deliver both 16:9 and **9:16 vertical**: Pond5 curates vertical collections for TikTok/Reels/Shorts, and iStock reports 71% of Gen Z/Millennials enjoy short-form video.
+- Shoot 4K. Deliver both 16:9 and **9:16 vertical**: Pond5 curates vertical collections for TikTok/Reels/Shorts, and iStock reports 71% of Gen Z/Millennials enjoy short-form video. See Section 7 for the full ratio policy.
 - Clip length: b-roll 8-20s, loops 6-12s, sequences 30-60s.
 - Get model releases for every recognizable face (Shutterstock requirement).
 - Grade so deep skin tones hold detail. Expose for faces and avoid crushed shadows; UCSF notes historic camera calibration bias against dark skin.
@@ -142,7 +142,132 @@ Other year-round health awareness hooks: Sickle Cell Awareness Month (Sept), Bre
 
 ---
 
+## 7. Aspect ratios and orientation
+
+Research date: 2026-11-28. **How this was researched:** web search only. Pages were not opened directly, so every finding below comes from search-result excerpts of the pages listed under "Aspect ratios and orientation" in Section 6. **Inference** marks conclusions no source states directly. No stock agency publishes an official horizontal/vertical sales split, so the orientation evidence is mostly contributor data, agency-blog commentary and the agencies' own format calls.
+
+### 7.1 Sourced findings
+
+**Which orientation sells (images)**
+- **Horizontal leads, but the data is old and partial.**
+  - A microstock analysis by Rahul Pathak found horizontal images ahead on views, downloads, conversion and revenue per image. Square images got more views per image but fewer downloads and lower conversion. Its advice: if you submit only one orientation, make it horizontal, and submit all three formats where possible. Its revenue data is labelled 2008 [currentphotographer.com].
+  - Jim Pickerell (selling-stock.com, 2019) checked his own portfolio of 11,000+ images, 44% vertical. Only 175 of his top 1,000 sellers were vertical (17%), 15 of the top 250, and 3 of the top 100 [Selling Stock]. That is one photographer's sales, not a market figure.
+  - 500px (an agency that licenses through Getty) said horizontals still outperformed verticals in 2021. It found 56 of the top 60 Getty search results for one query were horizontal [500px ISO]. That is a search snapshot, not sales data.
+- **The main reason given is cropping.** A landscape frame can usually be cropped to vertical, but a portrait frame is hard to fit into a horizontal layout. Landscape frames also leave more room for copy space [500px ISO]. Pathak adds that most screens and online layouts are horizontal [currentphotographer.com].
+- **Vertical is a real minority share.** Alamy contributors report portrait sales from about 12% up to about 40% of their own sales, depending on what they submit [Alamy forum threads]. Editors reportedly struggle to find verticals for magazine and book covers, which pay more [Alamy forum; Selling Stock]. Adobe Stock contributors' answers are split: landscape most often, but sometimes the square or portrait version of a theme sells best [Adobe community].
+- **Shoot both orientations.** Shutterstock's contributor onboarding advises varying framing and providing vertical as well as horizontal shots so customers have more options [Shutterstock onboarding]. 500px gives the same advice [500px ISO].
+- **Search ranking is ratio-neutral.** A staff-linked reply on the Adobe forum says image size and aspect ratio are not used to order search results [Adobe community].
+
+**Platform rules (images)**
+- **Adobe Stock:** photos must have "standard aspect ratios" and cannot be resized. Minimum 4 MP (e.g. 1,600 x 2,400 px), maximum 100 MP and 45 MB, JPEG, sRGB [Adobe photo requirements]. The search excerpts did not say which ratios count as "standard".
+- **Shutterstock:** minimum 4 MP. Its example: 2,000 x 2,400 px (4.8 MP) passes and 1,200 x 3,000 px (3.6 MP) fails [Shutterstock image requirements]. No ratio rule was found. Files uploaded in the wrong orientation (rotated or flipped) are rejected [Shutterstock orientation].
+- **Near-duplicate orientations are a rejection risk.** Adobe lists similar content as a top refusal reason, and its do's-and-don'ts call submitting the same file cropped different ways a "don't" [Adobe similar content]. On the Adobe forum a moderator says not to submit portrait and landscape versions of the same image. Contributors report one orientation being accepted and the other refused [Adobe community]. 500px warns of the same "too similar" rejections [500px ISO].
+- **Midjourney:** the default is 1:1. Its docs describe 3:2 as the common print-photography ratio [Midjourney docs].
+- **Getty/iStock, Dreamstime:** searches found no published orientation or ratio guidance. (Getty/iStock do not accept AI-generated submissions; see the prompt files.)
+
+**Video**
+- **Adobe Stock wants native vertical.** It runs a vertical-video content call: customers "need vertical clips to advertise across phones and social media". It asks for candid subjects, lifestyle shots with copy space, and "genuine, diverse, culturally representative content" [Adobe vertical video call]. The rules:
+  - Shoot vertical natively and upload at 9:16. Do not convert vertical footage to 16:9 and upload it horizontally.
+  - Current listed vertical resolutions are 2304x4096 and 2160x4096. Older pages also list 2160x3840 and 1080x1920.
+  - Recommended length is 10-30s (minimum 5s, maximum 60s).
+  - Put "vertical" and "video" in the title and keywords [Adobe video requirements].
+- **Shutterstock** accepts horizontal or vertical clips, and contributors no longer need to rotate verticals to horizontal for review [Shutterstock video requirements; Shutterstock vertical blog]. A Shutterstock "sstkVertical" travel brief says vertical travel video is "increasingly in demand across social media and mobile marketing campaigns" [Shutterstock brief; seen only as a third-party-hosted copy]. Its vertical-video blog lists 9:16 (1080x1920) for Stories, TikTok, Snapchat and Reels, and 4:5, 2:3 and 1:1 for feeds [Shutterstock vertical blog].
+- **Pond5** has a Vertical Videos category and curated 9:16 collections for Reels, TikTok, Shorts, Stories and digital ads, including vertical drone aerials [Pond5 collections].
+- **Storyblocks** says it added vertical clips to match member search demand, and builds portrait stills from its vertical video [Storyblocks library growth].
+- **Supply gap (anecdotal):** a 2025 Adobe Express forum user estimated that under 10% of Adobe Stock search results are 9:16 [Adobe community]. One 2026 blog says 34% of new Storyblocks uploads are vertical, but I could not trace that to Storyblocks, so it is not used here.
+- **No source gave a horizontal vs vertical split of video downloads.** That 16:9 is still the larger video market is **Inference**, based on web, TV, presentation and YouTube use.
+
+**Where buyers use stock, and the ratio each placement needs**
+
+| Placement | Ratio | Source |
+|---|---|---|
+| Website hero / banner | 16:9 is the usual hero shape (e.g. 1920x1080). Hero guidance: subject on one side, quiet area for the headline, key subject kept away from edges that crop at other viewport sizes. | [Adobe Express hero sizes; HubSpot hero images] |
+| Instagram feed ads | 1:1 recommended; 1.91:1 to 4:5 supported | [Meta developer docs] |
+| Facebook/Instagram feeds (newer guidance) | 4:5 recommended | [Jon Loomer] |
+| Stories and Reels | 9:16 | [Meta developer docs; Sprout Social] |
+| LinkedIn single-image ads | 1.91:1, 1:1, and 4:5 (recommended for vertical; 1:1.91 verticals get side borders) | [LinkedIn specs and help] |
+| YouTube Shorts, TikTok | 9:16 at 1080x1920. TikTok also takes 1:1 and 16:9, and keeps key content in a central safe zone. | [Sprout Social; ad-spec guides] |
+| Magazine and book covers | Vertical | [Alamy forum; Selling Stock] |
+
+### 7.2 Recommended ratio policy
+
+**Images**
+1. **Master: 3:2 horizontal** for most concepts. It is the camera-native and print ratio [Midjourney docs], and horizontal leads sales [currentphotographer.com; Selling Stock; 500px]. A 3:2 crops to 16:9 (keeping 84% of the height), 1:1 and 4:5 if the subject has margin [500px ISO; hero guidance]. *Choosing 3:2 over 16:9 as the master is **Inference**:* 3:2 keeps more height for vertical and square crops.
+2. **16:9 master only for genuinely wide scenes.** That means groups of 4+ across the frame, long tables, landscapes, cityscapes and parades: banner-shaped content that would waste pixels at 3:2 [hero guidance]. Composition is **Inference**.
+3. **Vertical alternate: 2:3**, generated as a **separate, re-framed variation**, never a crop of the horizontal master. Use it for at least one prompt per concept, and as the master for close-up beauty, hair, breastfeeding and wedding-portrait shots. Vertical is a real minority share (roughly 12-40% of contributor sales), is wanted for covers, and feeds need 4:5 and Stories 9:16 [Alamy; Selling Stock; Meta; LinkedIn; Shutterstock onboarding].
+   - *Choosing 2:3 over 4:5 is **Inference**:* 2:3 is camera-native vertical. It crops to 4:5 (keeping 83% of the height) and to 9:16 (keeping 84% of the width), so one file serves feed, Story and cover placements.
+4. **Don't make 1:1 masters.** Square images converted worse in the only data found [currentphotographer.com], and a 1:1 feed crop is easy from a 3:2 or 2:3 frame with margin. **Inference**.
+5. **Crop-safe composition on every prompt:** keep heads, hands and the key action inside the central area with margin on all sides, and put copy space on one side [hero guidance; 500px ISO].
+6. **Avoid "similar content" rejections.** Make the horizontal and vertical versions differ in framing and pose, e.g. vertical closer and from a different angle. If an agency still flags them, upload only the stronger one there [Adobe similar content; Adobe community].
+7. **Resolution:** upscale every final to at least 4 MP. That is roughly 2,450 x 1,630 px for 3:2 and 1,630 x 2,450 px for 2:3 [Adobe, Shutterstock requirements]. Do not resize beyond what the upscaler can render cleanly, and check at 100% zoom for artifacts [Adobe community].
+
+**Video**
+1. **Every concept gets two native passes: 16:9 and 9:16**, generated separately and never cropped from each other [Adobe video requirements; Adobe vertical call; Pond5; Shutterstock].
+2. **Lead orientation by use.** Lead with **9:16** for social-native formats: GRWM, BTS, wellness and maternal apps, single-subject routines [iStock 2025 in Section 1; Adobe vertical call]. Lead with **16:9** for corporate, health-system, drone, establishing and digital-signage clips. That split by use is **Inference**.
+3. **Crop-safe vertical:** in 9:16, keep faces and action in the central band, so a 4:5 or 1:1 feed crop and TikTok's safe zone both work [Meta; Sprout Social; Shutterstock blog].
+4. **Delivery:** 4K-class masters. That means 3840x2160 horizontal, and for vertical one of Adobe's listed resolutions (2160x3840 or larger, e.g. 2160x4096). Length 10-30s. Tag "vertical video" [Adobe video requirements].
+5. **Similar-content risk** applies to video pairs too (**Inference** from the image rules). Vary the blocking or framing between the 16:9 and 9:16 passes.
+
+### 7.3 Per-concept mapping: Top 25 image concepts
+
+"Sourced" means the ratio follows directly from a cited placement or orientation finding. "Inference" means it is my application of the policy to the concept.
+
+| # | Concept | Master | Alternate(s) | Basis |
+|---|---|---|---|---|
+| 1 | Patients in everyday healthcare | 3:2 | 2:3 for 1.1, 1.2, 1.3 (feed and Story health ads) | Horizontal default sourced. Health-system web/brochure use is **Inference**. |
+| 2 | Dermatology / skincare | 2:3 for macro (2.1); 3:2 for consult and mirror | 3:2 for 2.1 (banner with copy space); 2:3 for 2.3 | Beauty is a feed/Story placement (Meta 4:5, 9:16): **Inference** |
+| 3 | Black girls being kids | 3:2 | 2:3 for 3.1; 3.3 is 2:3 master | **Inference** |
+| 4 | Fathers caregiving | 3:2 | 2:3 for 4.1, 4.3 | **Inference** |
+| 5 | Mental health | 3:2; 16:9 for group (5.2) | 2:3 for 5.1, 5.3 (wellness apps) | **Inference** |
+| 6 | Older adults active | 3:2; 16:9 for line dancing (6.2) | 2:3 for 6.1, 6.3 | **Inference** |
+| 7 | Multigenerational families | 16:9 for dinner and game night (7.1, 7.3); 3:2 for braiding (7.2) | 2:3 for 7.2 | Wide group = banner shape: **Inference** |
+| 8 | Pregnancy / breastfeeding | 3:2; 2:3 for breastfeeding (8.2) | 2:3 for 8.1; 3:2 for 8.2 | **Inference** |
+| 9 | Disability in daily life | 16:9 (9.1, group meeting); 3:2 | 2:3 for 9.2, 9.3 | **Inference** |
+| 10 | Women in tech | 16:9 (10.1, 10.2); 3:2 (10.3) | 2:3 for 10.1, 10.3 (LinkedIn 4:5) | LinkedIn 4:5 sourced; mapping is **Inference** |
+| 11 | Outdoors | 16:9 (11.1, 11.2); 3:2 (11.3) | 2:3 for 11.1, 11.3 (covers, posters, outdoor-brand social) | Covers sourced (Alamy); mapping is **Inference** |
+| 12 | Natural hair | 2:3 for wash day (12.1); 3:2 | 3:2 for 12.1; 2:3 for 12.2, 12.3 | **Inference** |
+| 13 | Professionals collaborating | 3:2; 16:9 for team (13.2) | 2:3 for 13.1 (LinkedIn 4:5) | LinkedIn sourced; mapping is **Inference** |
+| 14 | Small-business owners | 3:2 | 2:3 for 14.1, 14.2 (SMB social) | **Inference** |
+| 15 | Friends / Black joy | 3:2; 16:9 for road trip and game night | 2:3 for 15.1 | **Inference** |
+| 16 | Afro-Latin American life | 16:9 (16.1, 16.2); 3:2 (16.3) | 2:3 for 16.2 | **Inference** |
+| 17 | Urban professional Africa | 3:2; 16:9 for office team (17.2) | 2:3 for 17.1 (mobile fintech ads) | **Inference** |
+| 18 | Black British diaspora | 3:2; 16:9 for carnival prep (18.3) | 2:3 for 18.1 | **Inference** |
+| 19 | Students / campus | 16:9 for study group (19.1); 3:2 | 2:3 for 19.2 (graduation portrait) | **Inference** |
+| 20 | LGBTQ+ couples and families | 3:2; 2:3 for wedding prep (20.3) | 2:3 for 20.2; 3:2 for 20.3 | **Inference** |
+| 21 | Wealth and finance | 3:2 | 2:3 for 21.1 | **Inference** |
+| 22 | Fitness and body diversity | 3:2 | 2:3 for 22.1, 22.2, 22.3 (fitness social is feed/Story-led) | **Inference** |
+| 23 | Lone-parent households | 3:2 | 2:3 for 23.1 | **Inference** |
+| 24 | Weddings and milestones | 3:2 | 2:3 for 24.1, 24.2 (wedding portraits, invitations) | **Inference** |
+| 25 | Technology and AI in daily life | 3:2 | 2:3 for 25.1, 25.3 | **Inference** |
+| — | Seasonal prompts | Unchanged (3:2, or 16:9 for wide groups) | 2:3 for BHM US, Valentine's, Mother's Day, Father's Day, Pride, Christmas, Kwanzaa (cards and social posts) | **Inference** |
+
+### 7.4 Per-concept mapping: Top 15 video concepts
+
+All concepts get both native passes (policy item 1, sourced). The table gives the lead orientation and any change made to the prompts.
+
+| # | Concept | Lead | Second pass | Basis |
+|---|---|---|---|---|
+| 1 | Patient-clinician / telehealth | 16:9 (health-system sites); 9:16 for pharmacy (1C) | 9:16 / 16:9 (9:16 added to 1A) | Section 3 note plus Adobe vertical call; the split is **Inference** |
+| 2 | GRWM / natural hair and skincare | 9:16 | 16:9 (added to 2C) | iStock GRWM short-form and Adobe vertical call are sourced; the 16:9 pass is **Inference** |
+| 3 | Dad caregiving | 16:9 | 9:16 | **Inference** |
+| 4 | Older adults active | 16:9 | 9:16 (added to 4B) | **Inference** |
+| 5 | Mental health | 16:9; 9:16 for 5C | 9:16 / 16:9 | Wellness-app vertical is **Inference** |
+| 6 | Multigenerational meal | 16:9 | 9:16 (native, replacing the "crop-safe" crop in 6A; added to 6B and 6C) | Native-not-cropped is sourced (Adobe) |
+| 7 | Professionals at work | 16:9 | 9:16 (LinkedIn/TikTok employer brand) | **Inference** |
+| 8 | Small-business BTS | 9:16 | 16:9 | iStock BTS short-form is sourced; the rest is **Inference** |
+| 9 | Black girls at play | 16:9 | 9:16 | **Inference** |
+| 10 | Outdoors | 16:9 | 9:16 ground and vertical drone | Pond5 vertical aerials collection is sourced |
+| 11 | Pregnancy / newborn | 9:16 | 16:9 | **Inference** |
+| 12 | Disability in daily life | 16:9 | 9:16 | **Inference** |
+| 13 | African city life | 16:9 | 9:16 (vertical drone pass added to 13A) | Pond5 vertical aerials sourced; mapping is **Inference** |
+| 14 | Afro-Latin lifestyle | 16:9 | 9:16 | **Inference** |
+| 15 | Holidays / celebrations | 16:9 (signage) | 9:16 (portrait signage, Stories) | **Inference** |
+
+---
+
 ## 6. Sources
+
+Sources for all sections, including Section 7 (placed before this list so Sources stay last).
 
 ### Getty Images / iStock (VisualGPS, Creative Insights, newsroom)
 - Picturing the Everyday in Black Stories ("Black joy" +~300%; 69% negative stories): https://creativeinsights.gettyimages.com/en/trends/realness/picturing-the-everyday-in-black-stories
@@ -211,3 +336,32 @@ Other year-round health awareness hooks: Sickle Cell Awareness Month (Sept), Bre
 - Ageing Better image library: https://ageing-better.org.uk/node/15456
 - White people dominate outdoor imagery (The Conversation via Phys.org): https://phys.org/news/2018-10-white-people-dominate-outdoors.pdf
 - Bizcommunity, African female optic / stock stereotypes: https://themediaonline.co.za/2016/05/african-female-optic-why-stock-still-doesnt-know-women
+
+### Aspect ratios and orientation (Section 7)
+- Rahul Pathak, "Does image orientation matter in microstock photography": https://currentphotographer.com/does-image-orientation-matter-in-microstock-photography-by-rahul-pathak
+- Selling Stock (Jim Pickerell, 2019), "Should Stock Photographers Shoot Verticals?": https://www.selling-stock.com/Article/should-stock-photographers-shoot-verticals
+- 500px ISO, "Landscape vs portrait: what's best for licensing in the age of social media": https://iso.500px.com/landscape-vs-portrait-whats-best-for-licensing-in-the-age-of-social-media/
+- Alamy contributor forum, portrait vs landscape sales: https://discussion.alamy.com/topic/9709-portrait-verses-landscape-sales/ ; https://discussion.alamy.com/topic/13562-verticals/ ; https://discussion.alamy.com/topic/354-tall-or-long/page/2/
+- Adobe community, best-selling ratio and banner threads: https://community.adobe.com/t5/stock-contributors-discussions/what-is-best-selling-size-ratio/m-p/13881534 ; https://community.adobe.com/t5/stock-contributors-discussions/best-banner-format-ratio-and-size/m-p/14226660
+- Adobe community, horizontal and vertical versions rejected as too similar: https://community.adobe.com/t5/stock-contributors-discussions/rejected-too-similar-vertical-and-horizontal-versions-submitted/m-p/9816922
+- Adobe community, 9:16 supply (Adobe Express thread): https://community.adobe.com/t5/adobe-express-discussions/urgent-adobe-stock-needs-a-9-16-ratio-boost-for-modern-content/m-p/15409223
+- Adobe community, upscaling AI images: https://community.adobe.com/t5/stock-contributors-discussions/image-sizes-for-ai-generated-images-upscaling-allowed/m-p/14363352
+- Adobe Stock photo technical requirements: https://helpx.adobe.com/stock/contributor/submit-your-content/submit-photos/technical-legal-requirements-photo-submission.html
+- Adobe Stock video requirements: https://helpx.adobe.com/stock/contributor/submit-your-content/submit-videos/technical-requirements-for-video-submissions.html ; https://helpx.adobe.com/stock/contributor/help/video-requirements.html
+- Adobe Stock vertical video content needs and calls for content: https://stock.adobe.com/pages/artisthub/get-inspired/video-content-needs ; https://stock.adobe.com/pages/artisthub/get-inspired/calls-for-content
+- Adobe Stock, similar content vs spamming: https://helpx.adobe.com/stock/contributor/help/similar-vs-spamming.html
+- Shutterstock image technical requirements: https://submit.shutterstock.com/help/en/articles/10617390-what-are-the-technical-requirements-for-images
+- Shutterstock orientation rejections: https://submit.shutterstock.com/help/en/articles/10617497-why-was-my-content-rejected-for-image-video-orientation
+- Shutterstock video technical requirements: https://intercom.help/shutterstock-contributor/en/articles/10594637-what-are-the-technical-requirements-for-video
+- Shutterstock contributor onboarding: https://www.shutterstock.com/discover/contributor-onboarding
+- Shutterstock blog, creating vertical video: https://www.shutterstock.com/blog/creating-vertical-video
+- Shutterstock "sstkVertical" travel brief (third-party-hosted copy): https://content.freelancehunt.com/snippet/4f4e10ee-72d5-440a-989c-969b6fc1790e/2026147/Content%2BBrief_%2BsstkVertical%2BTravel.pdf
+- Pond5 vertical collections: https://www.pond5.com/collections/9980696 ; https://www.pond5.com/collections/2692793-how-make-more-creative-vertical-videos
+- Storyblocks, "Growing our library by 66% in one year": https://www.storyblocks.com/resources/news/66-percent-library-growth
+- Meta, Instagram ads media requirements: https://developers.facebook.com/documentation/ads-commerce/instagram/ads-api/reference/media-requirements
+- Jon Loomer, Meta recommends 4:5: https://www.jonloomer.com/qvt/meta-recommends-4x5-aspect-ratio/
+- LinkedIn single-image ad specs: https://business.linkedin.com/advertise/ads/sponsored-content/single-image-ads-specs ; https://www.linkedin.com/help/lms/answer/a426534
+- Sprout Social, social media video specs: https://sproutsocial.com/insights/social-media-video-specs/
+- Adobe Express, website hero image and banner sizes: https://www.adobe.com/express/learn/blog/website-hero-image-web-banner-sizes
+- HubSpot, hero images: https://blog.hubspot.com/marketing/hero-image
+- Midjourney aspect ratio docs: https://docs.midjourney.com/aspect-ratios
