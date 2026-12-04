@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ice cream</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+    canvas { display: block; touch-action: none; cursor: grab; }
+    canvas:active { cursor: grabbing; }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.183.2/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.183.2/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three'
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
+import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js'
+
+// ---------------------------------------------------------------- renderer
+const renderer = new THREE.WebGLRenderer({ antialias: true })
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
+renderer.setSize(window.innerWidth, window.innerHeight)
+renderer.toneMapping = THREE.ACESFilmicToneMapping
+renderer.toneMappingExposure = 0.95
+document.body.appendChild(renderer.domElement)
+
+const scene = new THREE.Scene()
+scene.background = new THREE.Color(0x000000)
+const pmrem = new THREE.PMREMGenerator(renderer)
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture
+
+const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100)
+camera.position.set(0, 0.8, 9.2)
+
+const controls = new OrbitControls(camera, renderer.domElement)
+controls.enableZoom = false
+controls.enablePan = false
+controls.enableDamping = true
+controls.target.set(0, 0, 0)
+
+// coloured rim lights give the swirl its pink / mint / lilac sheen
+const key = new THREE.DirectionalLight(0xffffff, 1.6)
+key.position.set(-3, 4, 5)
+scene.add(key)
+const pinkLight = new THREE.PointLight(0xff6ad5, 30, 20)
+pinkLight.position.set(3, 3, 2)
+scene.add(pinkLight)
+const mintLight = new THREE.PointLight(0x6affe4, 22, 20)
+mintLight.position.set(-3, 2, -2)
+scene.add(mintLight)
+const lilacLight = new THREE.PointLight(0x9d7bff, 18, 20)
+lilacLight.position.set(0, 5, -3)
+scene.add(lilacLight)
+scene.add(new THREE.AmbientLight(0xffffff, 0.25))
+
+// ---------------------------------------------------------------- waffle texture
+function makeWaffleTextures() {
+  const S = 512
+  const color = document.createElement('canvas')
+  color.width = color.height = S
+  const c = color.getContext('2d')
+  c.fillStyle = '#26d8d0'
+  c.fillRect(0, 0, S, S)
+
+  const bump = document.createElement('canvas')
+  bump.width = bump.height = S
+  const b = bump.getContext('2d')
+  b.fillStyle = '#fff'
+  b.fillRect(0, 0, S, S)
+
+  const N = 8 // diamonds across the tile
+  const step = S / N
+  const drawLines = (ctx, style, width) => {
+    ctx.strokeStyle = style
+    ctx.lineWidth = width
+    ctx.beginPath()
+    for (let i = -N; i <= 2 * N; i++) {
+      ctx.moveTo(i * step, 0); ctx.lineTo(i * step + S, S)
+      ctx.moveTo(i * step, 0); ctx.lineTo(i * step - S, S)
+    }
+    ctx.stroke()
+  }
+  // soft shading inside each diamond so the grid reads as pillowy cells
+  drawLines(c, 'rgba(20,120,120,0.35)', 10)
+  drawLines(c, 'rgba(10,90,95,0.55)', 4)
+  b.filter = 'blur(3px)'
+  drawLines(b, '#000', 12)
+  b.filter = 'none'
+
+  // light speckle
+  for (let i = 0; i < 4000; i++) {
+    c.fillStyle = `rgba(255,255,255,${Math.random() * 0.08})`
+    c.fillRect(Math.random() * S, Math.random() * S, 2, 2)
+  }
+
+  const map = new THREE.CanvasTexture(color)
+  map.colorSpace = THREE.SRGBColorSpace
+  const bumpMap = new THREE.CanvasTexture(bump)
+  for (const t of [map, bumpMap]) {
+    t.wrapS = t.wrapT = THREE.RepeatWrapping
+    t.repeat.set(1.25, 1.5)
+    t.anisotropy = 8
+  }
+  return { map, bumpMap }
+}
+
+// ---------------------------------------------------------------- cone
+const CONE_R = 0.62
+const CONE_H = 2.7
+const waffle = makeWaffleTextures()
+const coneMat = new THREE.MeshStandardMaterial({
+  map: waffle.map,
+  bumpMap: waffle.bumpMap,
+  bumpScale: 2.5,
+  roughness: 0.75,
+  metalness: 0,
+  emissive: new THREE.Color(0x22c9c0),
+  emissiveIntensity: 0.45,
+  envMapIntensity: 0.25,
+})
+const coneGeo = new THREE.ConeGeometry(CONE_R, CONE_H, 96, 24, true)
+coneGeo.rotateX(Math.PI) // tip down
+coneGeo.translate(0, -CONE_H / 2, 0) // rim at y = 0
+const cone = new THREE.Mesh(coneGeo, coneMat)
+
+// rolled rim
+const rim = new THREE.Mesh(
+  new THREE.TorusGeometry(CONE_R, 0.045, 16, 96),
+  coneMat,
+)
+rim.rotation.x = Math.PI / 2
+
+// ---------------------------------------------------------------- soft serve swirl
+// A surface of revolution whose radius is modulated by a helical groove, so
+// the cream reads as one fat bead piped round and round, narrowing to a tip.
+function makeSwirlGeometry() {
+  const turns = 2.75 // coils from rim to tip
+  const H = 1.6 // swirl height above the rim
+  const R0 = 0.84 // outer radius of the bottom coil
+  const thetaSegs = 256
+  const heightSegs = 480
+
+  const positions = []
+  const uvs = []
+  const indices = []
+  for (let i = 0; i <= heightSegs; i++) {
+    const v = i / heightSegs
+    for (let j = 0; j <= thetaSegs; j++) {
+      const u = j / thetaSegs
+      const theta = u * Math.PI * 2
+      // helical phase: one bead per turn, climbing as it goes round
+      const phase = v * turns - u
+      const bead = Math.pow(Math.abs(Math.sin(Math.PI * phase)), 0.45)
+      // overall silhouette: wide base, rounded shoulders, pointed top
+      // closes over at the very bottom (hidden inside the cone) so there is no gap
+      const base = Math.pow(THREE.MathUtils.smoothstep(v, 0, 0.08), 0.35)
+      const profile = R0 * Math.pow(1 - v, 0.75) * base
+      let r = profile * (0.5 + 0.5 * bead)
+      // fine piping ridges running along the bead
+      r *= 1 + 0.012 * Math.sin(phase * Math.PI * 2 * 3)
+      // the tip flicks over to one side
+      const flick = Math.pow(v, 6) * 0.28
+      const y = -0.14 + H * v + 0.05 * bead * (1 - v)
+      positions.push(Math.cos(theta) * r + flick, y, Math.sin(theta) * r)
+      uvs.push(u, v)
+    }
+  }
+  const row = thetaSegs + 1
+  for (let i = 0; i < heightSegs; i++) {
+    for (let j = 0; j < thetaSegs; j++) {
+      const a = i * row + j
+      const b = a + row
+      indices.push(a, a + 1, b, b, a + 1, b + 1)
+    }
+  }
+  let g = new THREE.BufferGeometry()
+  g.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3))
+  g.setIndex(indices)
+  g.deleteAttribute('uv')
+  g = mergeVertices(g) // weld the seam so normals are smooth all the way round
+  g.computeVertexNormals()
+  return g
+}
+
+const creamMat = new THREE.MeshPhysicalMaterial({
+  color: new THREE.Color(0xd27fd6),
+  roughness: 0.12,
+  metalness: 0.45,
+  clearcoat: 1,
+  clearcoatRoughness: 0.05,
+  iridescence: 1,
+  iridescenceIOR: 1.45,
+  iridescenceThicknessRange: [250, 750],
+  transmission: 0.12,
+  thickness: 0.6,
+  emissive: new THREE.Color(0x4a1052),
+  emissiveIntensity: 0.3,
+})
+const swirl = new THREE.Mesh(makeSwirlGeometry(), creamMat)
+
+// ---------------------------------------------------------------- assemble
+const iceCream = new THREE.Group() // spins about its own axis
+iceCream.add(cone, rim, swirl)
+iceCream.position.y = 0.6 // centre the whole thing on the origin
+
+const tilt = new THREE.Group() // leans the axis like in the clip
+tilt.rotation.z = -0.2
+tilt.rotation.x = 0.12
+tilt.add(iceCream)
+scene.add(tilt)
+
+// ---------------------------------------------------------------- loop
+function resize() {
+  const w = window.innerWidth
+  const h = window.innerHeight
+  renderer.setSize(w, h)
+  camera.aspect = w / h
+  // keep the cone framed on portrait screens
+  camera.fov = w / h < 0.8 ? 40 : 28
+  camera.updateProjectionMatrix()
+}
+window.addEventListener('resize', resize)
+resize()
+
+const timer = new THREE.Timer()
+const SPIN = (Math.PI * 2) / 3.4 // radians per second
+renderer.setAnimationLoop((now) => {
+  timer.update(now)
+  const t = timer.getElapsed()
+  iceCream.rotation.y = -t * SPIN
+  // gentle drift of the coloured lights so the iridescence shimmers
+  pinkLight.position.x = 3 * Math.cos(t * 0.7)
+  pinkLight.position.z = 3 * Math.sin(t * 0.7)
+  mintLight.position.x = -3 * Math.cos(t * 0.5)
+  mintLight.position.z = -3 * Math.sin(t * 0.5)
+  controls.update()
+  renderer.render(scene, camera)
+})
+</script>
+</body>
+</html>

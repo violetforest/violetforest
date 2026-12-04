@@ -113,6 +113,7 @@ export default function App() {
             <Route path="/scroll-spiral" element={<NetArtIframe src={`${import.meta.env.BASE_URL}scroll-spiral/index.html`} title="scroll-spiral" />} />
             <Route path="/sludge-flower" element={<NetArtIframe src={`${import.meta.env.BASE_URL}sludge-flower/index.html`} title="sludge-flower" />} />
             <Route path="/tones" element={<NetArtIframe src={`${import.meta.env.BASE_URL}tones/index.html`} title="tones" />} />
+            <Route path="/ice-cream" element={<NetArtIframe src={`${import.meta.env.BASE_URL}ice-cream/index.html`} title="ice-cream" />} />
             <Route path="/myspace" element={
               <NetArtIframe
                 src={`${import.meta.env.BASE_URL}myspace/index.html`}
