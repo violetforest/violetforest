@@ -11,6 +11,7 @@ const TonesSketch = lazy(() => import('../sketches/Tones').then((m) => ({ defaul
 const SludgeFlowerSketch = lazy(() => import('../sketches/SludgeFlower').then((m) => ({ default: m.SludgeFlowerSketch })))
 const LipstickHallwaySketch = lazy(() => import('../sketches/LipstickHallway').then((m) => ({ default: m.LipstickHallwaySketch })))
 const Y2KFlowerSketch = lazy(() => import('../sketches/Y2KFlower').then((m) => ({ default: m.Y2KFlowerSketch })))
+const FlowerMirrorSketch = lazy(() => import('../sketches/FlowerMirror').then((m) => ({ default: m.FlowerMirrorSketch })))
 const EmbeddedListening = lazy(() =>
   import('./Listening').then((m) => ({ default: () => <m.Listening embedded /> }))
 )
@@ -30,7 +31,8 @@ class PageBoundary extends ReactComponent<{ children: ReactNode }, { failed: boo
   }
 }
 
-type IntroPage = { title: string; bg: string; Component: ComponentType }
+// `lightPage`: the page itself is pale, so Next is drawn in black.
+type IntroPage = { title: string; bg: string; Component: ComponentType; lightPage?: boolean }
 
 const INTRO_PAGES: IntroPage[] = [
   { title: 'lipstick-hallway', bg: '#000', Component: LipstickHallwaySketch },
@@ -38,6 +40,7 @@ const INTRO_PAGES: IntroPage[] = [
   { title: 'sludge-flower', bg: '#000', Component: SludgeFlowerSketch },
   { title: 'listening', bg: '#fff', Component: EmbeddedListening },
   { title: 'y2k-flower', bg: '#000', Component: Y2KFlowerSketch },
+  { title: 'flower-mirror', bg: '#000', Component: FlowerMirrorSketch, lightPage: true },
 ]
 
 const STEPS = 3
@@ -86,7 +89,7 @@ export function Intro() {
       <NextRandomLink
         to="/home"
         topRight
-        dark={page.bg === '#fff'}
+        dark={page.bg === '#fff' || !!page.lightPage}
         onNext={isLast ? undefined : () => setStep((s) => s + 1)}
       />
     </>

@@ -311,7 +311,7 @@ export function FlowerMirrorSketch() {
         onClick={() => setShowInfo((s) => !s)}
         aria-label={showInfo ? 'Hide info' : 'About this piece'}
         style={{
-          position: 'absolute', top: 0, right: 0, margin: '5em', zIndex: 30,
+          position: 'absolute', bottom: 0, right: 0, margin: '2em', zIndex: 30,
           padding: 0, background: 'none', border: 'none', cursor: 'pointer',
         }}
       >
