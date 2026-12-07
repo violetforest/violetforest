@@ -289,10 +289,8 @@ export function LipstickHome() {
 
   const [hallwayProgress, setHallwayProgress] = useState(0)
   const [feedMounted, setFeedMounted] = useState(false)
-  const [listeningMounted, setListeningMounted] = useState(false)
   const [lightbox, setLightbox] = useState<{ items: LightboxItem[]; index: number } | null>(null)
   const feedMountedRef = useRef(false)
-  const listeningMountedRef = useRef(false)
   const scrollRef = useRef<HTMLDivElement>(null)
 
   // The Instagram iframe posts a message when a media item is clicked so
@@ -323,14 +321,6 @@ export function LipstickHome() {
     if (!feedMountedRef.current && scrollTop > window.innerHeight * 1.8) {
       feedMountedRef.current = true
       setFeedMounted(true)
-    }
-
-    // Lazy-mount the listening iframe once the user is approaching it
-    // (past the hallway + feed) so its 3D canvas + audio + Supabase
-    // request don't run on page load.
-    if (!listeningMountedRef.current && scrollTop > window.innerHeight * 3.2) {
-      listeningMountedRef.current = true
-      setListeningMounted(true)
     }
   }, [])
 
@@ -398,49 +388,6 @@ export function LipstickHome() {
             )}
           </div>
         </DoorSection>
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: 'center',
-            pointerEvents: 'none',
-            padding: '0 0 2rem',
-            fontSize: '3rem',
-            color: 'rgb(136, 68, 255)',
-            opacity: 0.55,
-            animation: 'scrollHint 2s ease-in-out infinite',
-          }}
-        >
-          ↓
-        </div>
-      </div>
-
-      {/* Sticky listening section — mirrors the hallway pattern at top:
-          300vh scroll space with a 100dvh sticky iframe of /listening.
-          dvh (dynamic viewport height) accounts for the mobile browser
-          toolbar so the SoundCloud player at the bottom of the
-          listening page isn't clipped behind it. Lazy-mounted via
-          handleScroll. */}
-      <div style={{ height: '300vh', position: 'relative' }}>
-        <div style={{ position: 'sticky', top: 0, height: '100dvh', width: '100%', zIndex: 2, background: '#000' }}>
-          {listeningMounted ? (
-            <iframe
-              src={`${import.meta.env.BASE_URL}listening`}
-              title="listening"
-              style={{ width: '100%', height: '100%', border: 'none', display: 'block' }}
-            />
-          ) : (
-            <div
-              style={{
-                width: '100%', height: '100%', display: 'flex',
-                alignItems: 'center', justifyContent: 'center',
-                color: '#f0eaf5', opacity: 0.45, fontSize: 12,
-                fontFamily: 'monospace',
-              }}
-            >
-              loading…
-            </div>
-          )}
-        </div>
       </div>
 
       {lightbox && (
