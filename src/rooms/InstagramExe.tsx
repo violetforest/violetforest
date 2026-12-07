@@ -56,7 +56,7 @@ const STYLES = `
     padding: 12px;
     color: #d4c1ff;
     font-family: Tahoma, Helvetica, Arial, sans-serif;
-    font-size: 11px;
+    font-size: 15px;
     line-height: 11px;
     overflow: hidden;
   }
@@ -104,7 +104,7 @@ const STYLES = `
   .igexe-bar h1 {
     padding: 0 0 1px 3px;
     font-weight: 700;
-    font-size: 11px;
+    font-size: 15px;
     margin: 0;
     letter-spacing: 0.05em;
   }
@@ -184,7 +184,7 @@ const STYLES = `
 
   .igexe-tabs {
     display: flex;
-    height: 22px;
+    height: 26px;
     flex-shrink: 0;
   }
   .igexe-tab {
@@ -196,13 +196,16 @@ const STYLES = `
     background: #0a0418;
     color: #d4c1ff;
     border: 0;
-    height: 22px;
+    height: 26px;
     margin-right: 1px;
+    padding: 0 2px 1px;
+    white-space: nowrap;
+    overflow: hidden;
     box-shadow:
       inset -1px -1px 0 0 #8844ff,
       inset 1px 1px 0 0 #8844ff;
     font-family: inherit;
-    font-size: 11px;
+    font-size: 15px;
     cursor: pointer;
   }
   .igexe-tab:last-child { margin-right: 0; }
@@ -246,7 +249,7 @@ const STYLES = `
   .igexe-profile-header h2 {
     padding: 6px 0 8px;
     font-weight: 700;
-    font-size: 12px;
+    font-size: 16px;
     line-height: 12px;
     text-align: center;
     margin: 0;
@@ -297,7 +300,7 @@ const STYLES = `
     display: block;
     line-height: 1.2;
   }
-  .igexe-stats li strong { font-weight: 700; font-size: 14px; color: #fff; }
+  .igexe-stats li strong { font-weight: 700; font-size: 18px; color: #fff; }
   .igexe-stats li span { color: #9988cc; }
   .igexe-stats li.follow-row {
     display: flex;
@@ -314,7 +317,7 @@ const STYLES = `
       inset 1px 1px 0 0 #8844ff;
     color: #d4c1ff;
     font-family: inherit;
-    font-size: 11px;
+    font-size: 15px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -341,7 +344,7 @@ const STYLES = `
   }
   .igexe-btn.menu-arrow:after {
     content: "▼";
-    font-size: 8px;
+    font-size: 12px;
     color: #8844ff;
   }
   .igexe-desc {
@@ -406,7 +409,7 @@ const STYLES = `
     padding: 0 3px;
     background: rgba(0,0,0,0.6);
     color: #fff;
-    font-size: 9px;
+    font-size: 13px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -419,7 +422,7 @@ const STYLES = `
     bottom: 4px;
     right: 4px;
     color: #8844ff;
-    font-size: 10px;
+    font-size: 14px;
     text-shadow: 0 0 4px rgba(136, 68, 255, 0.9);
   }
 
@@ -447,7 +450,7 @@ const STYLES = `
   }
   .igexe-home figure header .name {
     display: block;
-    font-size: 12px;
+    font-size: 16px;
     line-height: 12px;
     color: #fff;
     font-weight: 700;
@@ -481,7 +484,7 @@ const STYLES = `
     width: 100%;
     padding: 3px;
     color: #9988cc;
-    font-size: 9px;
+    font-size: 13px;
     line-height: 9px;
     text-transform: uppercase;
   }
@@ -539,13 +542,13 @@ const STYLES = `
   .igexe-modal-nav .count {
     color: rgba(255,255,255,0.6);
     font-family: Tahoma, sans-serif;
-    font-size: 11px;
+    font-size: 15px;
     padding: 0 6px;
   }
   .igexe-modal-date {
     color: rgba(255,255,255,0.5);
     font-family: Tahoma, sans-serif;
-    font-size: 11px;
+    font-size: 15px;
     margin-top: 6px;
   }
 
@@ -560,7 +563,7 @@ const STYLES = `
     color: #fff;
     padding: 4px 8px;
     font-weight: 700;
-    font-size: 11px;
+    font-size: 15px;
     letter-spacing: 0.1em;
     border-bottom: 1px solid #8844ff;
     border-top: 1px solid #8844ff;
@@ -608,7 +611,7 @@ const STYLES = `
     position: absolute;
     bottom: 1px;
     right: 2px;
-    font-size: 8px;
+    font-size: 12px;
     color: #8844ff;
     text-shadow: 0 0 3px rgba(136, 68, 255, 0.9);
   }
@@ -622,17 +625,17 @@ const STYLES = `
   .igexe-story-date {
     color: #d4c1ff;
     font-family: 'Courier New', monospace;
-    font-size: 10px;
+    font-size: 14px;
     letter-spacing: 0.04em;
   }
   .igexe-story-time {
     color: #9988cc;
-    font-size: 9px;
+    font-size: 13px;
     font-family: 'Courier New', monospace;
   }
   .igexe-story-type {
     color: #8844ff;
-    font-size: 9px;
+    font-size: 13px;
     padding-left: 4px;
     flex-shrink: 0;
     text-transform: uppercase;
@@ -647,7 +650,7 @@ const STYLES = `
     z-index: 50;
     font-family: Georgia, serif;
     font-style: italic;
-    font-size: 12px;
+    font-size: 16px;
     color: #8844ff;
     opacity: 0.7;
     text-decoration: none;
@@ -774,7 +777,7 @@ function StoriesView({ stories, onOpen }: { stories: Story[]; onOpen: (s: Story)
 
   if (stories.length === 0) {
     return (
-      <div style={{ padding: '20px', textAlign: 'center', color: '#9988cc', fontSize: '11px' }}>
+      <div style={{ padding: '20px', textAlign: 'center', color: '#9988cc', fontSize: '15px' }}>
         no stories yet
       </div>
     )

@@ -514,7 +514,7 @@ const IG_EMBED_STYLES = `
   }
   .ig-embed p, .ig-embed span, .ig-embed div, .ig-embed time, .ig-embed a,
   .ig-embed input, .ig-embed textarea {
-    font-size: 11px !important;
+    font-size: 15px !important;
     line-height: 1.4 !important;
     font-style: normal !important;
   }
@@ -549,7 +549,7 @@ const IG_EMBED_STYLES = `
       inset -1px -1px 0 0 #8844ff,
       inset 1px 1px 0 0 #8844ff !important;
     padding: 4px 8px !important;
-    font-size: 10px !important;
+    font-size: 14px !important;
     font-family: Tahoma, sans-serif !important;
     cursor: pointer;
   }
