@@ -136,10 +136,10 @@ function ShaderWall() {
   useFrame((_, delta) => {
     const { x, y } = tilt.current
     const v = pour.current
-    v.x += (x - v.x) * 0.05
-    v.y += (-y - v.y) * 0.05
-    material.uniforms.slosh.value.addScaledVector(v, delta * 0.4)
-    material.uniforms.stir.value = Math.min(v.length(), 1) * 1.5
+    v.x += (x - v.x) * 0.015
+    v.y += (-y - v.y) * 0.015
+    material.uniforms.slosh.value.addScaledVector(v, delta * 0.1)
+    material.uniforms.stir.value = Math.min(v.length(), 1) * 0.4
     material.uniforms.time.value += delta
   })
 
@@ -172,15 +172,16 @@ function Bouquet() {
     const cam = camera as THREE.PerspectiveCamera
     const halfH = cam.position.z * Math.tan((cam.fov * Math.PI) / 360)
     const halfW = halfH * (size.width / size.height)
-    const reachX = Math.min(70, halfW * 0.35)
-    const reachY = Math.min(45, halfH * 0.3)
+    const reachX = Math.min(40, halfW * 0.25)
+    const reachY = Math.min(25, halfH * 0.18)
     // Ease toward the phone's tilt, so the hand sways rather than jumps.
     const { x, y } = tilt.current
-    g.rotation.z += (-x * 0.9 - g.rotation.z) * 0.12
-    g.rotation.y += (x * 0.6 - g.rotation.y) * 0.12
-    g.rotation.x += (y * 0.45 - g.rotation.x) * 0.12
-    g.position.x += (8 + x * reachX - g.position.x) * 0.12
-    g.position.y += (-3 - y * reachY - g.position.y) * 0.12
+    const ease = 0.03
+    g.rotation.z += (-x * 0.5 - g.rotation.z) * ease
+    g.rotation.y += (x * 0.3 - g.rotation.y) * ease
+    g.rotation.x += (y * 0.25 - g.rotation.x) * ease
+    g.position.x += (8 + x * reachX - g.position.x) * ease
+    g.position.y += (-3 - y * reachY - g.position.y) * ease
   })
   return (
     <group ref={group} position={[8, -3, 0]}>
@@ -208,8 +209,11 @@ function useTilt() {
       if (angle === 90) [side, forward] = [e.beta, -e.gamma]
       else if (angle === 270 || angle === -90) [side, forward] = [-e.beta, e.gamma]
       rest ??= forward
-      const clamp = (v: number) => THREE.MathUtils.clamp(v / 30, -1, 1)
-      tilt.current = { x: clamp(side), y: clamp(forward - rest) }
+      const clamp = (v: number) => THREE.MathUtils.clamp(v / 60, -1, 1)
+      // Smooth out the sensor's jitter.
+      const t = tilt.current
+      t.x += (clamp(side) - t.x) * 0.1
+      t.y += (clamp(forward - rest) - t.y) * 0.1
     }
     // Listen straight away: Android sends motion without asking, and on
     // iPhone it starts once allowed (the intro asks on every Next tap; a
