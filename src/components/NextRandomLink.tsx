@@ -8,7 +8,7 @@ const NET_ART_ROUTES = [
   '/tones',
 ]
 
-export function NextRandomLink({ to: fixedTo, top = false }: { to?: string; top?: boolean } = {}) {
+export function NextRandomLink({ to: fixedTo, topRight = false }: { to?: string; topRight?: boolean } = {}) {
   const { pathname } = useLocation()
 
   const to = useMemo(() => {
@@ -21,10 +21,9 @@ export function NextRandomLink({ to: fixedTo, top = false }: { to?: string; top?
     <div
       style={{
         position: 'fixed',
-        ...(top ? { top: '3vh' } : { bottom: '3vh' }),
-        left: 0,
-        right: 0,
-        textAlign: 'center',
+        ...(topRight
+          ? { top: '3vh', right: '4vw', textAlign: 'right' as const }
+          : { bottom: '3vh', left: 0, right: 0, textAlign: 'center' as const }),
         pointerEvents: 'none',
         zIndex: 10,
       }}

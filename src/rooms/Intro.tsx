@@ -21,7 +21,7 @@ export function Intro() {
       src={page.src}
       title={page.title}
       nextTo="/home"
-      nextTop
+      nextTopRight
     />
   )
 }

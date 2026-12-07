@@ -997,6 +997,7 @@ export function Listening() {
   const [loading, setLoading] = useState(true)
   const [loaded, setLoaded] = useState(false)
   const [activeIndex, setActiveIndex] = useState(0)
+  const [embedded] = useState(() => typeof window !== 'undefined' && window.self !== window.top)
   const [nowPlaying, setNowPlaying] = useState<string | null>(null)
   // Auto-play the iframe once the user has engaged (clicked a track, hit
   // play, or a finished track auto-advanced). First load stays silent.
@@ -1182,7 +1183,11 @@ export function Listening() {
   return (
     <motion.div
       ref={containerRef}
-      style={{ position: 'fixed', inset: 0, zIndex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden', background: '#fae6f0' }}
+      style={{
+        position: 'fixed', inset: 0, zIndex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden', background: '#fae6f0',
+        // No text selection, long-press callout or tap highlight anywhere on the page.
+        userSelect: 'none', WebkitUserSelect: 'none', WebkitTouchCallout: 'none', WebkitTapHighlightColor: 'transparent',
+      }}
       initial={false}
     >
       <style>{`
@@ -1217,7 +1222,8 @@ export function Listening() {
         </Canvas>
       </div>
 
-      {!loading && (
+      {/* Scene controls are a dev tool: hide them when embedded (e.g. /intro). */}
+      {!loading && !embedded && (
         <div className="listening-controls-wrapper">
           <SliderPanel config={configState} onChange={updateConfig} visible={panelVisible} onToggle={() => setPanelVisible((v) => !v)} fpsRef={fpsRef} />
         </div>

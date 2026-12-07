@@ -13,7 +13,7 @@ export function NetArtIframe({
   title,
   showNext = true,
   nextTo,
-  nextTop,
+  nextTopRight,
   info,
   infoLabel,
   infoPosition,
@@ -26,8 +26,8 @@ export function NetArtIframe({
   showNext?: boolean
   /** Fixed destination for the Next link instead of a random net art route. */
   nextTo?: string
-  /** Pin the Next link to the top of the screen instead of the bottom. */
-  nextTop?: boolean
+  /** Pin the Next link to the top-right corner instead of bottom center. */
+  nextTopRight?: boolean
   info?: ReactNode
   infoLabel?: string
   infoPosition?: 'top-right' | 'bottom-right'
@@ -115,7 +115,7 @@ export function NetArtIframe({
           {info}
         </NetArtInfo>
       )}
-      {showNext && <NextRandomLink to={nextTo} top={nextTop} />}
+      {showNext && <NextRandomLink to={nextTo} topRight={nextTopRight} />}
     </motion.div>
   )
 }
