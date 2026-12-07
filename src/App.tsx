@@ -12,6 +12,7 @@ import { LipstickHallway } from './rooms/LipstickHallway'
 import { LipstickHome } from './rooms/LipstickHome'
 import { Intro } from './rooms/Intro'
 const FlowerMirrorSketch = lazy(() => import('./sketches/FlowerMirror').then(m => ({ default: m.FlowerMirrorSketch })))
+const HeartsSketch = lazy(() => import('./sketches/Hearts').then(m => ({ default: m.HeartsSketch })))
 import { useSpaceStore } from './store'
 import { useEffect } from 'react'
 
@@ -109,6 +110,7 @@ export default function App() {
             <Route path="/intro" element={<Intro />} />
             {/* Preview only, not linked anywhere yet (public/flower-mirror holds its assets). */}
             <Route path="/flower-mirror-preview" element={<FlowerMirrorSketch />} />
+            <Route path="/hearts-preview" element={<HeartsSketch />} />
             <Route path="/home" element={<LipstickHome />} />
             <Route path="/lipstick-stationary" element={<NetArtIframe src={`${import.meta.env.BASE_URL}lipstick-stationary/index.html`} title="lipstick-stationary" showNext={false} />} />
             <Route path="/webcore" element={<NetArtIframe src={`${import.meta.env.BASE_URL}webcore/index.html`} title="webcore" showNext={false} favicon={`${import.meta.env.BASE_URL}webcore/webcore.ico`} />} />

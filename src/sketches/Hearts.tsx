@@ -1,0 +1,284 @@
+import { useEffect, useMemo, useState } from 'react'
+import { Canvas, useFrame, useThree } from '@react-three/fiber'
+import * as THREE from 'three'
+import { OBJLoader } from 'three/examples/jsm/loaders/OBJLoader.js'
+import { makeFxrand, randomFxhash } from './fxhash'
+
+// React port of ｡ₓˑ༺ʚ♡ɞ༻ˑₓ｡ by Violet Forest (fxhash). A plasma shader
+// whose palette and motion come from fxhash's seeded random generator,
+// behind spinning chrome hearts that mirror an environment cube. A fresh
+// random hash is made on every load, so every visit is a new plasma; the
+// hearts' placement was always random per load in the original.
+
+const BASE = `${import.meta.env.BASE_URL}hearts/`
+// The same heart model every other room on the site uses.
+const HEART_OBJ = `${import.meta.env.BASE_URL}lipstick-hallway/obj/heart.obj`
+const TRIBAL_HEART_OBJ = `${BASE}models/tribalheart.obj`
+const CUBE_FACES = ['px', 'nx', 'py', 'ny', 'pz', 'nz'].map((f) => `${BASE}textures/cube/${f}.png`)
+
+// Vertex shader as in the piece (its glow uniforms are unused by the plasma).
+const vertexShader = /* glsl */ `
+  uniform vec3 viewVector;
+  uniform float c;
+  uniform float p;
+  varying float intensity;
+  void main() {
+    vec3 vNormal = normalize( normalMatrix * normal );
+    vec3 vNormel = normalize( normalMatrix * viewVector );
+    intensity = pow( c - dot(vNormal, vNormel), p );
+    gl_Position = projectionMatrix * modelViewMatrix * vec4( position, 1.0 );
+  }
+`
+
+// Fragment shader verbatim from the piece: 'Plasma' by Viktor Korsun (2011),
+// with the hsv palette (shadertoy 4s3Xz8) bent by the fx uniforms.
+const fragmentShader = /* glsl */ `
+  uniform vec2 iResolution;
+  uniform float iGlobalTime;
+  uniform float fx;
+  uniform float fx2;
+  uniform float fx3;
+  uniform float fx4;
+  uniform float fx5;
+  uniform float fx6;
+  uniform float fx7;
+  uniform float fx8;
+  uniform float fx9;
+  uniform float fx10;
+  uniform float fx11;
+  uniform float fx12;
+  uniform float fx13;
+
+  vec3 hsv2rgb(vec3 c) {
+    vec4 K = vec4(fx2, fx3 / 2.640, 1.0 / 3.0, 3.0);
+    vec3 p = abs(fract(c.xxx + K.xyz) * 6.0 - K.www);
+    return c.z * mix(K.xxx, clamp(p - K.xxx, 0.0, fx5), c.y);
+  }
+
+  float range(float val, float mi, float ma) {
+    return val * (ma - mi) + mi;
+  }
+
+  void main(void) {
+    vec2 p = -1.0 + 2.0 * gl_FragCoord.xy / iResolution.xy;
+    float t = iGlobalTime / 5.;
+
+    float x = p.x;
+    float y = p.y;
+
+    float mov0 = x+y+cos(sin(t)*2.0)*fx10+sin(x/100.)*1000.;
+    float mov1 = y / 0.3 +  t;
+    float mov2 = x / fx6;
+
+    float c1 = abs(sin(mov1+t)/2.+mov2/2.-mov1-mov2+t);
+    float c2 = abs(sin(c1+sin(mov0/fx11+t)+sin(y/40.+t)+sin((x+y)/fx9)*3.));
+    float c3 = abs(sin(c2+cos(mov1+mov2+c2)+cos(mov2)+sin(x/fx13)));
+
+    vec3 col = hsv2rgb(vec3(range(c2, fx4, 0.95), range(c3, 0.5, fx), range(c3, fx8, fx7)));
+
+    gl_FragColor = vec4(col, 1.);
+  }
+`
+
+const randomBetween = (min: number, max: number) => Math.random() * (max - min) + min
+
+/** The plasma uniforms, drawn from a fresh fxhash like on a new mint. */
+function plasmaUniforms() {
+  const fxrand = makeFxrand(randomFxhash())
+  const between = (min: number, max: number) => min + (max - min) * fxrand()
+  return {
+    iGlobalTime: { value: 5.0 },
+    iResolution: { value: new THREE.Vector2() },
+    fx: { value: between(-0.5, 1.1) },
+    fx2: { value: between(0.6, 1.3) },
+    fx3: { value: between(1.8, 2.3) },
+    fx4: { value: between(0.15, 1.5) },
+    fx5: { value: between(0.5, 3.5) },
+    fx6: { value: between(-0.2, -0.25) },
+    fx7: { value: between(-0.9, 3.2) },
+    fx8: { value: between(0.5, 1) },
+    fx9: { value: between(0, 50) },
+    fx10: { value: between(0, 50) },
+    fx11: { value: between(0, 50) },
+    fx12: { value: between(0, 50) },
+    fx13: { value: between(0, 50) },
+  }
+}
+
+function loadImage(url: string) {
+  return new Promise<HTMLImageElement>((resolve, reject) => {
+    const img = new Image()
+    img.onload = () => resolve(img)
+    img.onerror = () => reject(new Error(`Could not load ${url}`))
+    img.src = url
+  })
+}
+
+/** Neutral studio-style stand-in for the piece's cube map, if it's missing. */
+function fallbackFace() {
+  const canvas = document.createElement('canvas')
+  canvas.width = canvas.height = 256
+  const ctx = canvas.getContext('2d')!
+  const g = ctx.createLinearGradient(0, 0, 0, 256)
+  g.addColorStop(0, '#ffffff')
+  g.addColorStop(0.5, '#9a9aa6')
+  g.addColorStop(1, '#2a2a30')
+  ctx.fillStyle = g
+  ctx.fillRect(0, 0, 256, 256)
+  return canvas
+}
+
+/** The environment cube, as in the piece: refraction mapping, used for the
+ *  background and for the hearts' reflections. */
+function useEnvCube() {
+  const [cube, setCube] = useState<THREE.CubeTexture | null>(null)
+  useEffect(() => {
+    let cancelled = false
+    let texture: THREE.CubeTexture | null = null
+    Promise.all(CUBE_FACES.map(loadImage))
+      .catch(() => CUBE_FACES.map(fallbackFace))
+      .then((faces) => {
+        if (cancelled) return
+        texture = new THREE.CubeTexture(faces as HTMLImageElement[])
+        texture.mapping = THREE.CubeRefractionMapping
+        texture.needsUpdate = true
+        setCube(texture)
+      })
+    return () => {
+      cancelled = true
+      texture?.dispose()
+    }
+  }, [])
+  return cube
+}
+
+function Plasma() {
+  const { gl, size } = useThree()
+  const uniforms = useMemo(plasmaUniforms, [])
+  const start = useMemo(() => Date.now(), [])
+  // Full-window box 100 units in front of the camera, as in the piece.
+  const [box] = useState(() => [window.innerWidth, window.innerHeight] as const)
+
+  useEffect(() => {
+    gl.getDrawingBufferSize(uniforms.iResolution.value)
+  }, [gl, size, uniforms])
+
+  useFrame(() => {
+    uniforms.iGlobalTime.value = (Date.now() - start) * 0.001
+  })
+
+  return (
+    <mesh position={[0, 0, -100]}>
+      <boxGeometry args={[box[0], box[1], 1]} />
+      <shaderMaterial uniforms={uniforms} vertexShader={vertexShader} fragmentShader={fragmentShader} />
+    </mesh>
+  )
+}
+
+type Placement = { position: [number, number, number]; rotationZ: number; scale: number }
+
+/** Where the piece scatters its eight hearts (fresh every load). */
+function heartPlacements(): Placement[] {
+  const out: Placement[] = []
+  for (let i = 0; i < 3; i++)
+    out.push({ position: [randomBetween(30, 75), randomBetween(-30, 30), -35], rotationZ: Math.random() * 20 - 50, scale: randomBetween(2, 5) })
+  for (let i = 0; i < 3; i++)
+    out.push({ position: [randomBetween(-75, -30), randomBetween(-30, 30), -40], rotationZ: Math.random() * 20 - 10, scale: randomBetween(2, 5) })
+  out.push({ position: [randomBetween(-20, 20), randomBetween(20, 30), -40], rotationZ: Math.random() * 20 - 10, scale: randomBetween(3, 6) })
+  out.push({ position: [randomBetween(-20, 20), randomBetween(-30, -40), -40], rotationZ: Math.random() * 50 - 10, scale: randomBetween(3, 6) })
+  return out
+}
+
+function withMaterial(object: THREE.Object3D, material: THREE.Material) {
+  object.traverse((child) => {
+    if (child instanceof THREE.Mesh) child.material = material
+  })
+  return object
+}
+
+function Hearts({ envMap }: { envMap: THREE.CubeTexture }) {
+  const [models, setModels] = useState<THREE.Object3D[]>([])
+
+  useEffect(() => {
+    let cancelled = false
+    const wire = new THREE.MeshStandardMaterial({
+      envMap, color: 0xffffff, roughness: 0.2, metalness: 1, side: THREE.DoubleSide, wireframe: true,
+    })
+    const solid = new THREE.MeshStandardMaterial({
+      envMap, color: 0xffffff, roughness: 0.1, metalness: 1, side: THREE.DoubleSide,
+    })
+    const loader = new OBJLoader()
+    const hearts = loader.loadAsync(HEART_OBJ).then((heart) =>
+      heartPlacements().map(({ position, rotationZ, scale }) => {
+        const obj = withMaterial(heart.clone(), wire)
+        obj.position.set(...position)
+        obj.rotation.z = rotationZ
+        obj.scale.setScalar(scale)
+        return obj
+      })
+    )
+    // The big tribal heart, if its model is on the site.
+    const tribal = loader
+      .loadAsync(TRIBAL_HEART_OBJ)
+      .then((obj) => {
+        withMaterial(obj, solid)
+        obj.position.set(0, -42, -50)
+        obj.rotation.y = 10
+        obj.scale.setScalar(120)
+        return [obj]
+      })
+      .catch(() => [] as THREE.Object3D[])
+    Promise.all([hearts, tribal])
+      .then(([a, b]) => { if (!cancelled) setModels([...a, ...b]) })
+      .catch((err) => console.error('Hearts failed to load', err))
+    return () => {
+      cancelled = true
+      wire.dispose()
+      solid.dispose()
+    }
+  }, [envMap])
+
+  useFrame(() => {
+    for (const m of models) m.rotation.y += 0.03
+  })
+
+  return (
+    <>
+      {models.map((m) => (
+        <primitive key={m.uuid} object={m} />
+      ))}
+    </>
+  )
+}
+
+function Scene() {
+  const envMap = useEnvCube()
+  const scene = useThree((s) => s.scene)
+  useEffect(() => {
+    scene.background = envMap
+    return () => { scene.background = null }
+  }, [scene, envMap])
+
+  return (
+    <>
+      <Plasma />
+      {envMap && <Hearts envMap={envMap} />}
+    </>
+  )
+}
+
+export function HeartsSketch() {
+  return (
+    <div style={{ position: 'fixed', inset: 0, background: '#000' }}>
+      <Canvas
+        legacy
+        linear
+        flat
+        camera={{ fov: 90, near: 1, far: 200, position: [0, 0, 0] }}
+        style={{ position: 'absolute', inset: 0 }}
+      >
+        <Scene />
+      </Canvas>
+    </div>
+  )
+}

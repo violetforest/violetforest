@@ -2,8 +2,8 @@ import { Component as ReactComponent, lazy, Suspense, useState, type ComponentTy
 import { motion } from 'framer-motion'
 import { NextRandomLink } from '../components/NextRandomLink'
 
-// Entry page shown before the /home hallway: steps through a few of these
-// in random order (no repeats), then Next continues on to the hallway.
+// Entry page shown before the /home hallway: steps through every piece in
+// random order, lipstick last, then Next continues on to the hallway.
 // Each page is a React component rendered in place (no iframes), loaded
 // on demand. `bg` is the colour the page fades in from while it loads:
 // white for the SoundCloud page, black for the sketches.
@@ -43,7 +43,6 @@ const INTRO_PAGES: IntroPage[] = [
   { title: 'flower-mirror', bg: '#000', Component: FlowerMirrorSketch, lightPage: true },
 ]
 
-const STEPS = 3
 const LAST = 'lipstick-hallway'
 
 function shuffle<T>(items: T[]): T[] {
@@ -56,12 +55,12 @@ function shuffle<T>(items: T[]): T[] {
 }
 
 export function Intro() {
-  // Random pages first, then lipstick-hallway always last, right before
-  // the /home hallway.
+  // Every page in random order, then lipstick-hallway always last, right
+  // before the /home hallway.
   const [pages] = useState(() => {
     const last = INTRO_PAGES.find((p) => p.title === LAST)!
     const rest = INTRO_PAGES.filter((p) => p.title !== LAST)
-    return [...shuffle(rest).slice(0, STEPS - 1), last]
+    return [...shuffle(rest), last]
   })
   const [step, setStep] = useState(0)
   const page = pages[step]
