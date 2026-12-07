@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 import { OBJLoader } from 'three/examples/jsm/loaders/OBJLoader.js'
@@ -11,6 +11,7 @@ import { SceneReady } from './ready'
 // random hash is made on every load, so every visit is a new plasma; the
 // hearts' placement was always random per load in the original. Models and
 // cube map are the piece's own, from its objkt mint (443750).
+// Drag sideways to spin the tribal heart.
 
 const BASE = `${import.meta.env.BASE_URL}hearts/`
 const HEART_OBJ = `${BASE}models/heart.obj`
@@ -183,7 +184,7 @@ function withMaterial(object: THREE.Object3D, material: THREE.Material) {
   return object
 }
 
-type Loaded = { envMap: THREE.CubeTexture; models: THREE.Object3D[]; dispose: () => void }
+type Loaded = { envMap: THREE.CubeTexture; models: THREE.Object3D[]; tribal: THREE.Object3D | null; dispose: () => void }
 
 /** Loads the cube map and both models at the same time, then builds the
  *  scene's hearts, so everything can appear at once. */
@@ -218,6 +219,7 @@ async function loadScene(): Promise<Loaded> {
   return {
     envMap,
     models,
+    tribal,
     dispose: () => {
       envMap.dispose()
       wire.dispose()
@@ -226,10 +228,68 @@ async function loadScene(): Promise<Loaded> {
   }
 }
 
-function Hearts({ models }: { models: THREE.Object3D[] }) {
+const SPIN = 0.03 // the piece's spin per frame
+const DRAG_SPEED = 0.01 // radians per pixel dragged
+
+/** Drag (or swipe) sideways to spin the tribal heart; let go and it keeps
+ *  spinning, then eases back to its normal speed. */
+function useSpinnable(target: THREE.Object3D | null) {
+  const gl = useThree((s) => s.gl)
+  const spin = useRef({ dragging: false, lastX: 0, velocity: 0 })
+
+  useEffect(() => {
+    if (!target) return
+    const el = gl.domElement
+    const s = spin.current
+    el.style.cursor = 'grab'
+    const down = (e: PointerEvent) => {
+      s.dragging = true
+      s.lastX = e.clientX
+      s.velocity = 0
+      el.setPointerCapture(e.pointerId)
+      el.style.cursor = 'grabbing'
+    }
+    const move = (e: PointerEvent) => {
+      if (!s.dragging) return
+      const turn = (e.clientX - s.lastX) * DRAG_SPEED
+      s.lastX = e.clientX
+      target.rotation.y += turn
+      s.velocity = turn
+    }
+    const up = () => {
+      s.dragging = false
+      el.style.cursor = 'grab'
+    }
+    el.addEventListener('pointerdown', down)
+    el.addEventListener('pointermove', move)
+    el.addEventListener('pointerup', up)
+    el.addEventListener('pointercancel', up)
+    return () => {
+      el.removeEventListener('pointerdown', down)
+      el.removeEventListener('pointermove', move)
+      el.removeEventListener('pointerup', up)
+      el.removeEventListener('pointercancel', up)
+      el.style.cursor = ''
+    }
+  }, [gl, target])
+
+  return spin
+}
+
+function Hearts({ models, tribal }: { models: THREE.Object3D[]; tribal: THREE.Object3D | null }) {
+  const spin = useSpinnable(tribal)
   useFrame(() => {
-    for (const m of models) m.rotation.y += 0.03
+    const s = spin.current
+    for (const m of models) {
+      if (m !== tribal) m.rotation.y += SPIN
+      else if (!s.dragging) {
+        // Momentum from a flick, easing back to the piece's own spin.
+        s.velocity += (SPIN - s.velocity) * 0.03
+        m.rotation.y += s.velocity
+      }
+    }
   })
+
   return (
     <>
       {models.map((m) => (
@@ -270,7 +330,7 @@ function Scene({ fxhash }: { fxhash: string }) {
   return (
     <>
       <Plasma fxhash={fxhash} />
-      <Hearts models={loaded.models} />
+      <Hearts models={loaded.models} tribal={loaded.tribal} />
       <SceneReady />
     </>
   )
@@ -291,8 +351,10 @@ export function HeartsSketch({ fxhash }: { fxhash?: string } = {}) {
         legacy
         linear
         flat
-        camera={{ fov: 90, near: 1, far: 200, position: [0, 0, 0] }}
-        style={{ position: 'absolute', inset: 0 }}
+        // 50 back from the original (z 0), so the tribal heart, 50 in front of
+        // it before, is twice as far and shows at half size.
+        camera={{ fov: 90, near: 1, far: 300, position: [0, 0, 50] }}
+        style={{ position: 'absolute', inset: 0, touchAction: 'none' }}
       >
         <Scene fxhash={hash} />
       </Canvas>

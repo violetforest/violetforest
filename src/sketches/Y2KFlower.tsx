@@ -177,7 +177,8 @@ export function Y2KFlowerSketch({ fxhash }: { fxhash?: string } = {}) {
         legacy
         linear
         flat
-        camera={{ fov: 75, near: 0.1, far: 1000, position: [0, 0, 2] }}
+        // Twice as far back as the original (z 2), so the flower shows at half size.
+        camera={{ fov: 75, near: 0.1, far: 1000, position: [0, 0, 4] }}
         gl={{ antialias: true, alpha: true }}
         style={{ position: 'absolute', inset: 0, touchAction: 'none' }}
       >

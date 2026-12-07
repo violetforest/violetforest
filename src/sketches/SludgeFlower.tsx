@@ -22,7 +22,12 @@ void main() {
 }
 `
 
-const fragmentShader = `
+// On phones and tablets the sludge flows like a thick liquid and pours
+// toward whichever way the device is tilted; the hand sways with the tilt
+// too. On computers the piece is unchanged.
+const IS_MOBILE = typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches
+
+const uniformsGLSL = `
 uniform sampler2D baseTexture;
 uniform float baseSpeed;
 uniform sampler2D noiseTexture;
@@ -33,12 +38,42 @@ uniform float time;
 uniform vec2 uvScale;
 uniform vec2 uvOffset;
 varying vec2 vUv;
+`
+
+// The original: the noise texture warped by itself and drifting one way.
+const desktopFragmentShader = uniformsGLSL + `
 void main() {
   vec2 uv = vUv * uvScale + uvOffset;
   vec2 uvTimeShift = uv + vec2( -0.3, 1.5 ) * time * baseSpeed;
   vec4 noiseGeneratorTimeShift = texture2D( noiseTexture, uvTimeShift );
   vec2 uvNoiseTimeShift = uv + noiseScale * vec2( noiseGeneratorTimeShift.r, noiseGeneratorTimeShift.b );
   vec4 baseColor = texture2D( baseTexture, uvNoiseTimeShift );
+  baseColor.a = alpha;
+  gl_FragColor = baseColor;
+}
+`
+
+// Sludge: three slow currents drifting in different directions, each one
+// carried along by the one before it (domain warping), so the image folds,
+// swirls and oozes like a thick liquid. Tilting pours it: `slosh` is how
+// far it has poured, and the deeper currents are carried further than the
+// surface, so it shears like liquid; `stir` (how fast it is pouring)
+// churns it more.
+const mobileFragmentShader = uniformsGLSL + `
+uniform vec2 slosh;
+uniform float stir;
+vec2 current(vec2 uv, float scale, vec2 drift, float t) {
+  return texture2D( noiseTexture, uv * scale + drift * t ).rb - 0.5;
+}
+void main() {
+  vec2 uv = vUv * uvScale + uvOffset;
+  float t = time * baseSpeed;
+  vec2 a = current( uv - slosh * 0.4, 0.5, vec2( 0.6, 0.25 ), t );
+  vec2 b = current( uv + a * 0.4 - slosh * 0.7, 0.8, vec2( -0.35, 0.5 ), t );
+  vec2 c = current( uv + b * 0.4 - slosh, 1.2, vec2( 0.2, -0.45 ), t );
+  float churn = noiseScale * ( 1.0 + stir );
+  vec2 flow = uv - slosh * 0.25 + churn * ( a * 0.6 + b * 0.45 + c * 0.3 );
+  vec4 baseColor = texture2D( baseTexture, flow );
   baseColor.a = alpha;
   gl_FragColor = baseColor;
 }
@@ -68,9 +103,11 @@ function ShaderWall() {
         noiseScale: { value: 0.5337 },
         alpha: { value: 1.0 },
         time: { value: 10.0 },
+        slosh: { value: new THREE.Vector2() },
+        stir: { value: 0 },
       },
       vertexShader,
-      fragmentShader,
+      fragmentShader: IS_MOBILE ? mobileFragmentShader : desktopFragmentShader,
     })
   }, [noise])
 
@@ -92,7 +129,17 @@ function ShaderWall() {
     u.uvOffset.value.set((1 - u.uvScale.value.x) / 2, (1 - u.uvScale.value.y) / 2)
   }, [camera, size, material])
 
+  // Tilt pours the sludge, slowly, like something thick: the pour speed
+  // eases toward the tilt, and the sludge moves by that speed.
+  const tilt = useTilt()
+  const pour = useRef(new THREE.Vector2())
   useFrame((_, delta) => {
+    const { x, y } = tilt.current
+    const v = pour.current
+    v.x += (x - v.x) * 0.02
+    v.y += (-y - v.y) * 0.02
+    material.uniforms.slosh.value.addScaledVector(v, delta * 0.12)
+    material.uniforms.stir.value = Math.min(v.length(), 1) * 0.6
     material.uniforms.time.value += delta
   })
 
@@ -115,12 +162,64 @@ function Bouquet() {
       })
     }
   }, [hand, bouquet])
+  const group = useRef<THREE.Group>(null)
+  const tilt = useTilt()
+  useFrame(() => {
+    const g = group.current
+    if (!g) return
+    // Ease toward the phone's tilt, so the hand sways rather than jumps.
+    const { x, y } = tilt.current
+    g.rotation.z += (-x * 0.7 - g.rotation.z) * 0.08
+    g.rotation.x += (y * 0.6 - g.rotation.x) * 0.08
+    g.position.x += (8 + x * 40 - g.position.x) * 0.08
+    g.position.y += (-3 - y * 25 - g.position.y) * 0.08
+  })
   return (
-    <>
-      <primitive object={hand} position={[8, -3, 0]} scale={60} />
-      <primitive object={bouquet} position={[8, -3, 0]} scale={60} />
-    </>
+    <group ref={group} position={[8, -3, 0]}>
+      <primitive object={hand} scale={60} />
+      <primitive object={bouquet} scale={60} />
+    </group>
   )
+}
+
+/** The phone's tilt from its motion sensors, each axis from -1 to 1: x is
+ *  tilting left/right, y is tilting toward/away from you, relative to how
+ *  it was held when the page opened. Stays 0 on computers. iPhones only
+ *  share motion after a tap, so the first tap asks for permission. */
+function useTilt() {
+  const tilt = useRef({ x: 0, y: 0 })
+  useEffect(() => {
+    if (!IS_MOBILE) return
+    let rest: number | null = null
+    const onOrientation = (e: DeviceOrientationEvent) => {
+      if (e.beta == null || e.gamma == null) return
+      // Map the sensor axes onto the screen as it's currently rotated.
+      const angle = screen.orientation?.angle ?? 0
+      let side = e.gamma
+      let forward = e.beta
+      if (angle === 90) [side, forward] = [e.beta, -e.gamma]
+      else if (angle === 270 || angle === -90) [side, forward] = [-e.beta, e.gamma]
+      rest ??= forward
+      const clamp = (v: number) => THREE.MathUtils.clamp(v / 45, -1, 1)
+      tilt.current = { x: clamp(side), y: clamp(forward - rest) }
+    }
+    type WithPermission = { requestPermission?: () => Promise<string> }
+    const needsPermission = typeof (DeviceOrientationEvent as unknown as WithPermission).requestPermission === 'function'
+    const ask = () => {
+      ;(DeviceOrientationEvent as unknown as WithPermission).requestPermission!()
+        .then((state) => { if (state === 'granted') window.addEventListener('deviceorientation', onOrientation) })
+        .catch(() => {})
+    }
+    // Listen straight away (Android sends motion without asking); where the
+    // browser asks for permission (iPhone), also ask on the first tap.
+    window.addEventListener('deviceorientation', onOrientation)
+    if (needsPermission) window.addEventListener('pointerdown', ask, { once: true })
+    return () => {
+      window.removeEventListener('pointerdown', ask)
+      window.removeEventListener('deviceorientation', onOrientation)
+    }
+  }, [])
+  return tilt
 }
 
 const LIGHTS = [0x6824b5, 0x00b5a8, 0x80ff80, 0xffaa00] // purple, cyan, green, yellow
