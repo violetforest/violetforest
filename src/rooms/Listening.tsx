@@ -992,12 +992,14 @@ function ListeningLoader() {
 }
 
 // ── Main ─────────────────────────────────────────────────────
-export function Listening() {
+export function Listening({ embedded: embeddedProp = false }: { embedded?: boolean } = {}) {
   const [tracks, setTracks] = useState<Track[]>([])
   const [loading, setLoading] = useState(true)
   const [loaded, setLoaded] = useState(false)
   const [activeIndex, setActiveIndex] = useState(0)
-  const [embedded] = useState(() => typeof window !== 'undefined' && window.self !== window.top)
+  // Embedded in another page (an iframe, or /intro): hide the dev controls.
+  const [inIframe] = useState(() => typeof window !== 'undefined' && window.self !== window.top)
+  const embedded = embeddedProp || inIframe
   const [nowPlaying, setNowPlaying] = useState<string | null>(null)
   // Auto-play the iframe once the user has engaged (clicked a track, hit
   // play, or a finished track auto-advanced). First load stays silent.

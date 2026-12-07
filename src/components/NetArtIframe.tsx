@@ -12,11 +12,6 @@ export function NetArtIframe({
   src,
   title,
   showNext = true,
-  nextTo,
-  nextTopRight,
-  onNext,
-  backdrop,
-  nextDark,
   info,
   infoLabel,
   infoPosition,
@@ -27,16 +22,6 @@ export function NetArtIframe({
   src: string
   title: string
   showNext?: boolean
-  /** Fixed destination for the Next link instead of a random net art route. */
-  nextTo?: string
-  /** Pin the Next link to the top-right corner instead of bottom center. */
-  nextTopRight?: boolean
-  /** Handle Next in place (e.g. step through pages) instead of navigating. */
-  onNext?: () => void
-  /** Solid colour shown while the page loads, instead of the XP-blue default. */
-  backdrop?: string
-  /** Dark Next text, for light pages. */
-  nextDark?: boolean
   info?: ReactNode
   infoLabel?: string
   infoPosition?: 'top-right' | 'bottom-right'
@@ -100,7 +85,7 @@ export function NetArtIframe({
         inset: 0,
         // Windows XP Luna blue backdrop — bright sky-blue center fading out to
         // a deep navy edge, echoing the classic XP title-bar / Bliss palette.
-        background: backdrop ??
+        background:
           'radial-gradient(ellipse at 50% 45%, #6cb6ff 0%, #2566c8 55%, #0a2a6b 100%)',
       }}
     >
@@ -116,7 +101,7 @@ export function NetArtIframe({
           // Windows XP Luna title-bar gradient — the iconic deep→bright→deep
           // blue ramp. Used as the iframe's load-time backdrop so the gap
           // reads as XP chrome fading in, not a black flash.
-          background: backdrop ?? 'linear-gradient(30deg, #0058ed, #2490f9, #1b75e0)',
+          background: 'linear-gradient(30deg, #0058ed, #2490f9, #1b75e0)',
         }}
       />
       {info && (
@@ -124,7 +109,7 @@ export function NetArtIframe({
           {info}
         </NetArtInfo>
       )}
-      {showNext && <NextRandomLink to={nextTo} topRight={nextTopRight} onNext={onNext} dark={nextDark} />}
+      {showNext && <NextRandomLink />}
     </motion.div>
   )
 }

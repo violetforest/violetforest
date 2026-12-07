@@ -1,17 +1,41 @@
-import { useState } from 'react'
-import { NetArtIframe } from '../components/NetArtIframe'
+import { Component as ReactComponent, lazy, Suspense, useState, type ComponentType, type ReactNode } from 'react'
+import { motion } from 'framer-motion'
+import { NextRandomLink } from '../components/NextRandomLink'
 
 // Entry page shown before the /home hallway: steps through a few of these
 // in random order (no repeats), then Next continues on to the hallway.
-// Static sketches live under public/; /listening is the app's own
-// SoundCloud likes page. `bg` is the colour the page fades in from while it
-// loads: white for the SoundCloud page, black for the sketches.
-const BASE = import.meta.env.BASE_URL
-const INTRO_PAGES = [
-  { title: 'lipstick-hallway', bg: '#000', src: `${BASE}lipstick-hallway/index.html` },
-  { title: 'tones', bg: '#000', src: `${BASE}tones/index.html` },
-  { title: 'sludge-flower', bg: '#000', src: `${BASE}sludge-flower/index.html` },
-  { title: 'listening', bg: '#fff', src: `${BASE}listening` },
+// Each page is a React component rendered in place (no iframes), loaded
+// on demand. `bg` is the colour the page fades in from while it loads:
+// white for the SoundCloud page, black for the sketches.
+const TonesSketch = lazy(() => import('../sketches/Tones').then((m) => ({ default: m.TonesSketch })))
+const SludgeFlowerSketch = lazy(() => import('../sketches/SludgeFlower').then((m) => ({ default: m.SludgeFlowerSketch })))
+const LipstickHallwaySketch = lazy(() => import('../sketches/LipstickHallway').then((m) => ({ default: m.LipstickHallwaySketch })))
+const EmbeddedListening = lazy(() =>
+  import('./Listening').then((m) => ({ default: () => <m.Listening embedded /> }))
+)
+
+// If one page fails (e.g. an asset can't load), show its blank backdrop
+// instead of taking down the whole intro, so Next still works.
+class PageBoundary extends ReactComponent<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false }
+  static getDerivedStateFromError() {
+    return { failed: true }
+  }
+  componentDidCatch(error: unknown) {
+    console.error('Intro page failed to render', error)
+  }
+  render() {
+    return this.state.failed ? null : this.props.children
+  }
+}
+
+type IntroPage = { title: string; bg: string; Component: ComponentType }
+
+const INTRO_PAGES: IntroPage[] = [
+  { title: 'lipstick-hallway', bg: '#000', Component: LipstickHallwaySketch },
+  { title: 'tones', bg: '#000', Component: TonesSketch },
+  { title: 'sludge-flower', bg: '#000', Component: SludgeFlowerSketch },
+  { title: 'listening', bg: '#fff', Component: EmbeddedListening },
 ]
 
 const STEPS = 3
@@ -37,18 +61,30 @@ export function Intro() {
   const [step, setStep] = useState(0)
   const page = pages[step]
   const isLast = step === pages.length - 1
+  const { Component } = page
+
   return (
     <>
       {/* Solid backdrop under the fade-in so nothing else shows through. */}
       <div style={{ position: 'fixed', inset: 0, background: page.bg }} />
-      <NetArtIframe
+      <motion.div
         key={page.title}
-        src={page.src}
-        title={page.title}
-        backdrop={page.bg}
-        nextDark={page.bg === '#fff'}
-        nextTo="/home"
-        nextTopRight
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: 1.6, ease: 'easeInOut' }}
+        style={{ position: 'fixed', inset: 0, background: page.bg }}
+      >
+        <PageBoundary>
+          <Suspense fallback={null}>
+            <Component />
+          </Suspense>
+        </PageBoundary>
+      </motion.div>
+      <NextRandomLink
+        to="/home"
+        topRight
+        dark={page.bg === '#fff'}
         onNext={isLast ? undefined : () => setStep((s) => s + 1)}
       />
     </>
