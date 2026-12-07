@@ -2,6 +2,7 @@ import { Suspense, useEffect, useMemo } from 'react'
 import { Canvas, useFrame, useLoader, useThree } from '@react-three/fiber'
 import { OrbitControls } from '@react-three/drei'
 import * as THREE from 'three'
+import { SceneReady } from './ready'
 import { OBJLoader } from 'three/examples/jsm/loaders/OBJLoader.js'
 import { Reflector } from 'three/examples/jsm/objects/Reflector.js'
 import { applyLegacyLighting, legacyIntensity, LEGACY_DECAY, rawColor } from './legacyLights'
@@ -60,6 +61,9 @@ const FLOATERS: Floater[] = [
 ]
 
 const FILES = Array.from(new Set([...FLOATERS.map((f) => f.file), 'plant.obj']))
+
+/** Files to fetch ahead of time when this page is up next. */
+export const PRELOAD = [...FILES.map((f) => BASE + 'obj/' + f), BASE + 'cubeTexture/grid.jpeg']
 
 function Props() {
   const { camera } = useThree()
@@ -219,14 +223,14 @@ export function LipstickHallwaySketch() {
         camera={{ fov: 35, near: 1, far: 10000, position: [0, 100, 250] }}
         style={{ position: 'absolute', inset: 0, touchAction: 'none' }}
       >
+        {/* Everything appears together once all of it has loaded. */}
         <Suspense fallback={null}>
           <GridRoom />
-        </Suspense>
-        <Mirrors />
-        <Walls />
-        <Lights />
-        <Suspense fallback={null}>
+          <Mirrors />
+          <Walls />
+          <Lights />
           <Props />
+          <SceneReady />
         </Suspense>
         <OrbitControls target={[0, 100, 0]} maxDistance={250} minDistance={10} enableDamping={false} />
       </Canvas>

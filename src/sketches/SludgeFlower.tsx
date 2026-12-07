@@ -1,6 +1,7 @@
 import { Suspense, useEffect, useMemo, useRef } from 'react'
 import { Canvas, useFrame, useLoader, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
+import { SceneReady } from './ready'
 import { OBJLoader } from 'three/examples/jsm/loaders/OBJLoader.js'
 import { applyLegacyLighting, legacyIntensity, LEGACY_DECAY, rawColor } from './legacyLights'
 
@@ -9,6 +10,9 @@ import { applyLegacyLighting, legacyIntensity, LEGACY_DECAY, rawColor } from './
 // shader wall. The camera drifts slightly with the pointer.
 
 const BASE = `${import.meta.env.BASE_URL}sludge-flower/`
+
+/** Files to fetch ahead of time when this page is up next. */
+export const PRELOAD = [`${BASE}seamless5.png`, `${BASE}obj/hand.obj`, `${BASE}obj/bouquet.obj`]
 
 const vertexShader = `
 varying vec2 vUv;
@@ -187,12 +191,12 @@ export function SludgeFlowerSketch() {
         gl={{ antialias: true }}
         style={{ position: 'absolute', inset: 0 }}
       >
+        {/* Everything appears together once all of it has loaded. */}
         <Suspense fallback={null}>
           <ShaderWall />
-        </Suspense>
-        <OrbitingLights />
-        <Suspense fallback={null}>
+          <OrbitingLights />
           <Bouquet />
+          <SceneReady />
         </Suspense>
         <PointerCamera />
       </Canvas>

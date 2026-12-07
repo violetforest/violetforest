@@ -2,6 +2,7 @@ import { Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { Canvas, useFrame, useLoader, useThree } from '@react-three/fiber'
 import { OrbitControls } from '@react-three/drei'
 import * as THREE from 'three'
+import { SceneReady } from './ready'
 import { OBJLoader } from 'three/examples/jsm/loaders/OBJLoader.js'
 import { Reflector } from 'three/examples/jsm/objects/Reflector.js'
 import { rawColor } from './legacyLights'
@@ -18,6 +19,9 @@ const BASE = `${import.meta.env.BASE_URL}flower-mirror/`
 // holographic foil from the Teia mint of this piece (objkt 59385). If it
 // can't load, a generated pastel holographic texture stands in.
 const ENV_TEXTURE = `${BASE}textures/10243-1.jpg`
+
+/** Files to fetch ahead of time when this page is up next. */
+export const PRELOAD = [ENV_TEXTURE, `${BASE}obj/bouquet.obj`]
 
 const fresnelVertexShader = `
 uniform float mRefractionRatio;
@@ -236,14 +240,14 @@ function Scene({ pointer }: { pointer: React.MutableRefObject<{ x: number; y: nu
   useEffect(() => () => material?.dispose(), [material])
   if (!material) return null
   return (
-    <>
+    // Everything appears together once all of it has loaded.
+    <Suspense fallback={null}>
       <Room material={material} />
-      <Suspense fallback={null}>
-        <Bouquet material={material} pointer={pointer} />
-      </Suspense>
+      <Bouquet material={material} pointer={pointer} />
       <Mirror />
       <LookAtCentre />
-    </>
+      <SceneReady />
+    </Suspense>
   )
 }
 

@@ -8,6 +8,7 @@ import * as THREE from 'three'
 // load it at runtime, as the original piece did.
 import shaderParkUrl from 'shader-park-core/dist/shader-park-core.umd.js?url'
 import { makeFxrand, randomFxhash } from './fxhash'
+import { SceneReady } from './ready'
 
 // React port of Y2K ✾ Flower by Violet Forest (fxhash, 3 January 2023).
 // A Shader Park sculpture whose shape, twist, colour, metal and shine are
@@ -153,6 +154,9 @@ function Flower({ src }: { src: ShaderParkSource }) {
   return <primitive object={mesh} />
 }
 
+/** Files to fetch ahead of time when this page is up next. */
+export const PRELOAD = [shaderParkUrl]
+
 /** `fxhash` pins a specific flower (e.g. a minted one); omit for a random one. */
 export function Y2KFlowerSketch({ fxhash }: { fxhash?: string } = {}) {
   const [src, setSrc] = useState<ShaderParkSource | null>(null)
@@ -177,7 +181,12 @@ export function Y2KFlowerSketch({ fxhash }: { fxhash?: string } = {}) {
         gl={{ antialias: true, alpha: true }}
         style={{ position: 'absolute', inset: 0, touchAction: 'none' }}
       >
-        {src && <Flower src={src} />}
+        {src && (
+          <>
+            <Flower src={src} />
+            <SceneReady />
+          </>
+        )}
         <TrackballControls rotateSpeed={5} zoomSpeed={1.2} noZoom dynamicDampingFactor={0.05} />
       </Canvas>
     </div>

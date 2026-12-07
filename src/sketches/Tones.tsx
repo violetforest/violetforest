@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
+import { SceneReady } from './ready'
 
 // React port of public/tones (2017): a cloud of random triangles that spins
 // and shifts colour with the pointer, over a gradient that follows the
@@ -139,6 +140,9 @@ function Triangles({ pointer }: { pointer: React.MutableRefObject<Pointer> }) {
   return <mesh ref={meshRef} geometry={geometry} material={material} />
 }
 
+/** Files to fetch ahead of time when this page is up next. */
+export const PRELOAD = [`${import.meta.env.BASE_URL}tones/hint.svg`]
+
 export function TonesSketch() {
   // Pointer offset from the screen centre, for the triangles. Starts far
   // off-centre like the original so it spins before anyone moves.
@@ -222,6 +226,7 @@ export function TonesSketch() {
         style={{ position: 'absolute', inset: 0 }}
       >
         <Triangles pointer={pointer} />
+        <SceneReady />
       </Canvas>
       <img
         src={`${import.meta.env.BASE_URL}tones/hint.svg`}

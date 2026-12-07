@@ -3,6 +3,7 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 import { OBJLoader } from 'three/examples/jsm/loaders/OBJLoader.js'
 import { makeFxrand, randomFxhash } from './fxhash'
+import { SceneReady } from './ready'
 
 // React port of ｡ₓˑ༺ʚ♡ɞ༻ˑₓ｡ by Violet Forest (fxhash). A plasma shader
 // whose palette and motion come from fxhash's seeded random generator,
@@ -130,26 +131,12 @@ function fallbackFace() {
 
 /** The environment cube, as in the piece: refraction mapping, used for the
  *  background and for the hearts' reflections. */
-function useEnvCube() {
-  const [cube, setCube] = useState<THREE.CubeTexture | null>(null)
-  useEffect(() => {
-    let cancelled = false
-    let texture: THREE.CubeTexture | null = null
-    Promise.all(CUBE_FACES.map(loadImage))
-      .catch(() => CUBE_FACES.map(fallbackFace))
-      .then((faces) => {
-        if (cancelled) return
-        texture = new THREE.CubeTexture(faces as HTMLImageElement[])
-        texture.mapping = THREE.CubeRefractionMapping
-        texture.needsUpdate = true
-        setCube(texture)
-      })
-    return () => {
-      cancelled = true
-      texture?.dispose()
-    }
-  }, [])
-  return cube
+async function loadEnvCube() {
+  const faces = await Promise.all(CUBE_FACES.map(loadImage)).catch(() => CUBE_FACES.map(fallbackFace))
+  const texture = new THREE.CubeTexture(faces as HTMLImageElement[])
+  texture.mapping = THREE.CubeRefractionMapping
+  texture.needsUpdate = true
+  return texture
 }
 
 function Plasma({ fxhash }: { fxhash: string }) {
@@ -196,52 +183,53 @@ function withMaterial(object: THREE.Object3D, material: THREE.Material) {
   return object
 }
 
-function Hearts({ envMap }: { envMap: THREE.CubeTexture }) {
-  const [models, setModels] = useState<THREE.Object3D[]>([])
+type Loaded = { envMap: THREE.CubeTexture; models: THREE.Object3D[]; dispose: () => void }
 
-  useEffect(() => {
-    let cancelled = false
-    const wire = new THREE.MeshStandardMaterial({
-      envMap, color: 0xffffff, roughness: 0.2, metalness: 1, side: THREE.DoubleSide, wireframe: true,
-    })
-    const solid = new THREE.MeshStandardMaterial({
-      envMap, color: 0xffffff, roughness: 0.1, metalness: 1, side: THREE.DoubleSide,
-    })
-    const loader = new OBJLoader()
-    const hearts = loader.loadAsync(HEART_OBJ).then((heart) =>
-      heartPlacements().map(({ position, rotationZ, scale }) => {
-        const obj = withMaterial(heart.clone(), wire)
-        obj.position.set(...position)
-        obj.rotation.z = rotationZ
-        obj.scale.setScalar(scale)
-        return obj
-      })
-    )
-    // The big tribal heart (4 MB, so it may appear a moment later).
-    const tribal = loader
-      .loadAsync(TRIBAL_HEART_OBJ)
-      .then((obj) => {
-        withMaterial(obj, solid)
-        obj.position.set(0, -42, -50)
-        obj.rotation.y = 10
-        obj.scale.setScalar(120)
-        return [obj]
-      })
-      .catch(() => [] as THREE.Object3D[])
-    Promise.all([hearts, tribal])
-      .then(([a, b]) => { if (!cancelled) setModels([...a, ...b]) })
-      .catch((err) => console.error('Hearts failed to load', err))
-    return () => {
-      cancelled = true
+/** Loads the cube map and both models at the same time, then builds the
+ *  scene's hearts, so everything can appear at once. */
+async function loadScene(): Promise<Loaded> {
+  const loader = new OBJLoader()
+  const [envMap, heart, tribal] = await Promise.all([
+    loadEnvCube(),
+    loader.loadAsync(HEART_OBJ),
+    // Without the tribal heart the piece still works.
+    loader.loadAsync(TRIBAL_HEART_OBJ).catch(() => null),
+  ])
+  const wire = new THREE.MeshStandardMaterial({
+    envMap, color: 0xffffff, roughness: 0.2, metalness: 1, side: THREE.DoubleSide, wireframe: true,
+  })
+  const solid = new THREE.MeshStandardMaterial({
+    envMap, color: 0xffffff, roughness: 0.1, metalness: 1, side: THREE.DoubleSide,
+  })
+  const models = heartPlacements().map(({ position, rotationZ, scale }) => {
+    const obj = withMaterial(heart.clone(), wire)
+    obj.position.set(...position)
+    obj.rotation.z = rotationZ
+    obj.scale.setScalar(scale)
+    return obj
+  })
+  if (tribal) {
+    withMaterial(tribal, solid)
+    tribal.position.set(0, -42, -50)
+    tribal.rotation.y = 10
+    tribal.scale.setScalar(120)
+    models.push(tribal)
+  }
+  return {
+    envMap,
+    models,
+    dispose: () => {
+      envMap.dispose()
       wire.dispose()
       solid.dispose()
-    }
-  }, [envMap])
+    },
+  }
+}
 
+function Hearts({ models }: { models: THREE.Object3D[] }) {
   useFrame(() => {
     for (const m of models) m.rotation.y += 0.03
   })
-
   return (
     <>
       {models.map((m) => (
@@ -252,20 +240,44 @@ function Hearts({ envMap }: { envMap: THREE.CubeTexture }) {
 }
 
 function Scene({ fxhash }: { fxhash: string }) {
-  const envMap = useEnvCube()
+  const [loaded, setLoaded] = useState<Loaded | null>(null)
   const scene = useThree((s) => s.scene)
-  useEffect(() => {
-    scene.background = envMap
-    return () => { scene.background = null }
-  }, [scene, envMap])
 
+  useEffect(() => {
+    let cancelled = false
+    let result: Loaded | null = null
+    loadScene()
+      .then((r) => {
+        result = r
+        if (cancelled) r.dispose()
+        else setLoaded(r)
+      })
+      .catch((err) => console.error('Hearts failed to load', err))
+    return () => {
+      cancelled = true
+      result?.dispose()
+    }
+  }, [])
+
+  useEffect(() => {
+    if (!loaded) return
+    scene.background = loaded.envMap
+    return () => { scene.background = null }
+  }, [scene, loaded])
+
+  // Plasma and hearts appear together once everything has loaded.
+  if (!loaded) return null
   return (
     <>
       <Plasma fxhash={fxhash} />
-      {envMap && <Hearts envMap={envMap} />}
+      <Hearts models={loaded.models} />
+      <SceneReady />
     </>
   )
 }
+
+/** Files to fetch ahead of time when this page is up next. */
+export const PRELOAD = [HEART_OBJ, TRIBAL_HEART_OBJ, ...CUBE_FACES]
 
 /** `fxhash` pins a specific plasma (e.g. a minted one); omit for a random
  *  one. The preview page also takes ?fxhash=... */
