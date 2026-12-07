@@ -120,9 +120,8 @@ function loadShaderPark() {
 }
 
 /** Turn the sculpture code into GLSL with a fresh random fxhash. */
-function generateFlower(sp: ShaderPark) {
+function generateFlower(sp: ShaderPark, fxhash: string) {
   const w = window as FxWindow
-  const fxhash = randomFxhash()
   // The sculpture code calls the global fxrand(), like on fxhash.
   const prev = { fxrand: w.fxrand, fxhash: w.fxhash }
   w.fxhash = fxhash
@@ -180,16 +179,17 @@ function Flower({ src }: { src: ShaderParkSource }) {
   return <primitive object={mesh} />
 }
 
-export function Y2KFlowerSketch() {
+/** `fxhash` pins a specific flower (e.g. a minted one); omit for a random one. */
+export function Y2KFlowerSketch({ fxhash }: { fxhash?: string } = {}) {
   const [src, setSrc] = useState<ShaderParkSource | null>(null)
   const [error, setError] = useState<unknown>(null)
   useEffect(() => {
     let cancelled = false
     loadShaderPark()
-      .then((sp) => { if (!cancelled) setSrc(generateFlower(sp)) })
+      .then((sp) => { if (!cancelled) setSrc(generateFlower(sp, fxhash ?? randomFxhash())) })
       .catch((err) => { if (!cancelled) setError(err) })
     return () => { cancelled = true }
-  }, [])
+  }, [fxhash])
   // Let the intro's error boundary handle a failure to load.
   if (error) throw error
 
