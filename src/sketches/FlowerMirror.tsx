@@ -14,10 +14,10 @@ import { rawColor } from './legacyLights'
 
 const BASE = `${import.meta.env.BASE_URL}flower-mirror/`
 
-// The environment image the fresnel shader reflects and refracts. The
-// original file was lost (Git LFS); until it's restored, a generated
-// pastel holographic texture stands in.
-const ENV_TEXTURE = `${BASE}textures/1024.jpg`
+// The environment image the fresnel shader reflects and refracts: the
+// holographic foil from the Teia mint of this piece (objkt 59385). If it
+// can't load, a generated pastel holographic texture stands in.
+const ENV_TEXTURE = `${BASE}textures/10243-1.jpg`
 
 const fresnelVertexShader = `
 uniform float mRefractionRatio;
