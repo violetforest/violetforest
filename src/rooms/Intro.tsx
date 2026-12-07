@@ -2,6 +2,7 @@ import { Component as ReactComponent, lazy, Suspense, useEffect, useMemo, useSta
 import { motion } from 'framer-motion'
 import { NextRandomLink } from '../components/NextRandomLink'
 import { PageReadyContext, prefetch, usePageReady } from '../sketches/ready'
+import { requestMotionPermission } from '../sketches/mobile'
 
 // Entry page shown before the /home hallway: steps through every piece in
 // random order, lipstick last, then Next continues on to the hallway.
@@ -134,7 +135,15 @@ export function Intro() {
         to="/home"
         topRight
         dark={page.bg === '#fff' || !!page.lightPage}
-        onNext={isLast ? undefined : () => setStep((s) => s + 1)}
+        onNext={
+          isLast
+            ? undefined
+            : () => {
+                // A tap is when iPhones allow asking for tilt (sludge flower).
+                requestMotionPermission()
+                setStep((s) => s + 1)
+              }
+        }
       />
     </>
   )

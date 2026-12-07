@@ -4,7 +4,7 @@ import * as THREE from 'three'
 import { SceneReady } from './ready'
 import { OBJLoader } from 'three/examples/jsm/loaders/OBJLoader.js'
 import { applyLegacyLighting, legacyIntensity, LEGACY_DECAY, rawColor } from './legacyLights'
-import { IS_MOBILE } from './mobile'
+import { IS_MOBILE, requestMotionPermission } from './mobile'
 
 // React port of public/sludge-flower (2018): a hand holding a bouquet, lit
 // by four orbiting coloured point lights, in front of a flowing noise
@@ -68,9 +68,9 @@ vec2 current(vec2 uv, float scale, vec2 drift, float t) {
 void main() {
   vec2 uv = vUv * uvScale + uvOffset;
   float t = time * baseSpeed;
-  vec2 a = current( uv - slosh * 0.4, 0.5, vec2( 0.6, 0.25 ), t );
-  vec2 b = current( uv + a * 0.4 - slosh * 0.7, 0.8, vec2( -0.35, 0.5 ), t );
-  vec2 c = current( uv + b * 0.4 - slosh, 1.2, vec2( 0.2, -0.45 ), t );
+  vec2 a = current( uv - slosh * 0.5, 0.5, vec2( 0.6, 0.25 ), t );
+  vec2 b = current( uv + a * 0.4 - slosh * 1.0, 0.8, vec2( -0.35, 0.5 ), t );
+  vec2 c = current( uv + b * 0.4 - slosh * 1.5, 1.2, vec2( 0.2, -0.45 ), t );
   float churn = noiseScale * ( 1.0 + stir );
   vec2 flow = uv - slosh * 0.25 + churn * ( a * 0.6 + b * 0.45 + c * 0.3 );
   vec4 baseColor = texture2D( baseTexture, flow );
@@ -136,10 +136,10 @@ function ShaderWall() {
   useFrame((_, delta) => {
     const { x, y } = tilt.current
     const v = pour.current
-    v.x += (x - v.x) * 0.02
-    v.y += (-y - v.y) * 0.02
-    material.uniforms.slosh.value.addScaledVector(v, delta * 0.12)
-    material.uniforms.stir.value = Math.min(v.length(), 1) * 0.6
+    v.x += (x - v.x) * 0.05
+    v.y += (-y - v.y) * 0.05
+    material.uniforms.slosh.value.addScaledVector(v, delta * 0.4)
+    material.uniforms.stir.value = Math.min(v.length(), 1) * 1.5
     material.uniforms.time.value += delta
   })
 
@@ -164,15 +164,23 @@ function Bouquet() {
   }, [hand, bouquet])
   const group = useRef<THREE.Group>(null)
   const tilt = useTilt()
-  useFrame(() => {
+  useFrame(({ camera, size }) => {
     const g = group.current
     if (!g) return
+    // How far the hand can slide and stay on screen: about a third of the
+    // visible width/height at its depth (narrow on a phone held upright).
+    const cam = camera as THREE.PerspectiveCamera
+    const halfH = cam.position.z * Math.tan((cam.fov * Math.PI) / 360)
+    const halfW = halfH * (size.width / size.height)
+    const reachX = Math.min(70, halfW * 0.35)
+    const reachY = Math.min(45, halfH * 0.3)
     // Ease toward the phone's tilt, so the hand sways rather than jumps.
     const { x, y } = tilt.current
-    g.rotation.z += (-x * 0.7 - g.rotation.z) * 0.08
-    g.rotation.x += (y * 0.6 - g.rotation.x) * 0.08
-    g.position.x += (8 + x * 40 - g.position.x) * 0.08
-    g.position.y += (-3 - y * 25 - g.position.y) * 0.08
+    g.rotation.z += (-x * 0.9 - g.rotation.z) * 0.12
+    g.rotation.y += (x * 0.6 - g.rotation.y) * 0.12
+    g.rotation.x += (y * 0.45 - g.rotation.x) * 0.12
+    g.position.x += (8 + x * reachX - g.position.x) * 0.12
+    g.position.y += (-3 - y * reachY - g.position.y) * 0.12
   })
   return (
     <group ref={group} position={[8, -3, 0]}>
@@ -200,20 +208,15 @@ function useTilt() {
       if (angle === 90) [side, forward] = [e.beta, -e.gamma]
       else if (angle === 270 || angle === -90) [side, forward] = [-e.beta, e.gamma]
       rest ??= forward
-      const clamp = (v: number) => THREE.MathUtils.clamp(v / 45, -1, 1)
+      const clamp = (v: number) => THREE.MathUtils.clamp(v / 30, -1, 1)
       tilt.current = { x: clamp(side), y: clamp(forward - rest) }
     }
-    type WithPermission = { requestPermission?: () => Promise<string> }
-    const needsPermission = typeof (DeviceOrientationEvent as unknown as WithPermission).requestPermission === 'function'
-    const ask = () => {
-      ;(DeviceOrientationEvent as unknown as WithPermission).requestPermission!()
-        .then((state) => { if (state === 'granted') window.addEventListener('deviceorientation', onOrientation) })
-        .catch(() => {})
-    }
-    // Listen straight away (Android sends motion without asking); where the
-    // browser asks for permission (iPhone), also ask on the first tap.
+    // Listen straight away: Android sends motion without asking, and on
+    // iPhone it starts once allowed (the intro asks on every Next tap; a
+    // tap on this page asks too, in case it's the first page).
     window.addEventListener('deviceorientation', onOrientation)
-    if (needsPermission) window.addEventListener('pointerdown', ask, { once: true })
+    const ask = () => requestMotionPermission()
+    window.addEventListener('pointerdown', ask, { once: true })
     return () => {
       window.removeEventListener('pointerdown', ask)
       window.removeEventListener('deviceorientation', onOrientation)
