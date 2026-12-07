@@ -29,8 +29,9 @@
 		<div id="container"></div>
 		</div>
 
-		<!-- Hidden in iframe context; parent page renders its own slider panel -->
-		<div id="cam-panel" style="position:fixed;top:1rem;left:1rem;z-index:100;background:rgba(0,0,0,0.7);color:#fff;padding:10px 12px;border-radius:6px;font-family:monospace;font-size:11px;max-width:230px;">
+		<!-- Debug panel: hidden by default, shown only when this page is opened
+		     directly (not inside the home iframe) once the scene script runs. -->
+		<div id="cam-panel" style="display:none;position:fixed;top:1rem;left:1rem;z-index:100;background:rgba(0,0,0,0.7);color:#fff;padding:10px 12px;border-radius:6px;font-family:monospace;font-size:11px;max-width:230px;">
 			<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;cursor:pointer;" onclick="document.getElementById('cam-rows').style.display = document.getElementById('cam-rows').style.display === 'none' ? 'block' : 'none';">
 				<strong>camera</strong><span style="opacity:.6;">⇅</span>
 			</div>
@@ -564,6 +565,8 @@
 				}
 				var rowsEl = document.getElementById('cam-rows');
 				if ( ! rowsEl ) return;
+				var panelEl = document.getElementById('cam-panel');
+				if ( panelEl ) panelEl.style.display = 'block';
 
 				function row( label, min, max, step, get, set ) {
 					var div = document.createElement('div');
