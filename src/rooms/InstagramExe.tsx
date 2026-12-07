@@ -881,7 +881,7 @@ function Modal({ post, onClose }: { post: Post; onClose: () => void }) {
 
 export function InstagramExe() {
   const [data, setData] = useState<GraveyardData | null>(null)
-  const [tab, setTab] = useState<'art' | 'music' | 'tech' | 'personal' | 'profile' | 'stories'>('art')
+  const [tab, setTab] = useState<'latest' | 'art' | 'music' | 'tech' | 'personal' | 'profile' | 'stories'>('latest')
   const [openPost, setOpenPost] = useState<Post | null>(null)
   const [openStory, setOpenStory] = useState<Story | null>(null)
   // Only fetch the (large) archive data.json once the user actually opens
@@ -922,6 +922,13 @@ export function InstagramExe() {
             </nav>
             <div className="igexe-container">
               <div className="igexe-content">
+                {tab === 'latest' && (
+                  <div className="igexe-section">
+                    <div className="igexe-feed" style={{ padding: 0, overflowY: 'auto' }}>
+                      <Feed embed />
+                    </div>
+                  </div>
+                )}
                 {tab === 'art' && (
                   <div className="igexe-section">
                     <div className="igexe-feed" style={{ padding: 0, overflowY: 'auto' }}>
@@ -1014,6 +1021,12 @@ export function InstagramExe() {
                 )}
               </div>
               <div className="igexe-tabs">
+                <button
+                  className={`igexe-tab ${tab === 'latest' ? 'active' : ''}`}
+                  onClick={() => setTab('latest')}
+                >
+                  Latest
+                </button>
                 <button
                   className={`igexe-tab ${tab === 'art' ? 'active' : ''}`}
                   onClick={() => setTab('art')}
