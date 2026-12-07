@@ -12,7 +12,11 @@ export function NextRandomLink({
   to: fixedTo,
   topRight = false,
   onNext,
-}: { to?: string; topRight?: boolean; onNext?: () => void } = {}) {
+  dark = false,
+}: { to?: string; topRight?: boolean; onNext?: () => void; dark?: boolean } = {}) {
+  // Light text for dark pages; dark text (dark = true) for light pages.
+  const rgb = dark ? '0, 0, 0' : '255, 255, 255'
+
   const { pathname } = useLocation()
 
   const to = useMemo(() => {
@@ -41,12 +45,12 @@ export function NextRandomLink({
           fontFamily: '"VT323", "Menlo", ui-monospace, monospace',
           fontSize: 'clamp(32px, 3.4vw, 40px)',
           letterSpacing: '1px',
-          color: 'rgba(255, 255, 255, 0.7)',
-          textShadow: '0 0 8px rgba(0, 0, 0, 0.6)',
+          color: `rgba(${rgb}, 0.7)`,
+          textShadow: dark ? 'none' : '0 0 8px rgba(0, 0, 0, 0.6)',
           transition: 'color 200ms ease',
         }}
-        onMouseEnter={(e) => { e.currentTarget.style.color = 'rgba(255, 255, 255, 1)' }}
-        onMouseLeave={(e) => { e.currentTarget.style.color = 'rgba(255, 255, 255, 0.7)' }}
+        onMouseEnter={(e) => { e.currentTarget.style.color = `rgba(${rgb}, 1)` }}
+        onMouseLeave={(e) => { e.currentTarget.style.color = `rgba(${rgb}, 0.7)` }}
       >
         Next
         <span style={{ animation: 'date-night-caret 0.9s steps(1) infinite', marginLeft: 6 }}>▌</span>
