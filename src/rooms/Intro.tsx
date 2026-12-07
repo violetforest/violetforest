@@ -10,6 +10,7 @@ import { NextRandomLink } from '../components/NextRandomLink'
 const TonesSketch = lazy(() => import('../sketches/Tones').then((m) => ({ default: m.TonesSketch })))
 const SludgeFlowerSketch = lazy(() => import('../sketches/SludgeFlower').then((m) => ({ default: m.SludgeFlowerSketch })))
 const LipstickHallwaySketch = lazy(() => import('../sketches/LipstickHallway').then((m) => ({ default: m.LipstickHallwaySketch })))
+const Y2KFlowerSketch = lazy(() => import('../sketches/Y2KFlower').then((m) => ({ default: m.Y2KFlowerSketch })))
 const EmbeddedListening = lazy(() =>
   import('./Listening').then((m) => ({ default: () => <m.Listening embedded /> }))
 )
@@ -36,6 +37,7 @@ const INTRO_PAGES: IntroPage[] = [
   { title: 'tones', bg: '#000', Component: TonesSketch },
   { title: 'sludge-flower', bg: '#000', Component: SludgeFlowerSketch },
   { title: 'listening', bg: '#fff', Component: EmbeddedListening },
+  { title: 'y2k-flower', bg: '#000', Component: Y2KFlowerSketch },
 ]
 
 const STEPS = 3
