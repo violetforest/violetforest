@@ -8,19 +8,20 @@ const NET_ART_ROUTES = [
   '/tones',
 ]
 
-export function NextRandomLink() {
+export function NextRandomLink({ to: fixedTo, top = false }: { to?: string; top?: boolean } = {}) {
   const { pathname } = useLocation()
 
   const to = useMemo(() => {
+    if (fixedTo) return fixedTo
     const others = NET_ART_ROUTES.filter((r) => r !== pathname)
     return others[Math.floor(Math.random() * others.length)]
-  }, [pathname])
+  }, [pathname, fixedTo])
 
   return (
     <div
       style={{
         position: 'fixed',
-        bottom: '3vh',
+        ...(top ? { top: '3vh' } : { bottom: '3vh' }),
         left: 0,
         right: 0,
         textAlign: 'center',

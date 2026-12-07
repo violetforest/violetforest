@@ -131,8 +131,6 @@ function XYZGroup({
 // scroll/camera messages below; the others just ignore them.
 const HERO_SKETCHES = [
   'home-scene',
-  'lipstick-hallway',
-  'tones',
   'sludge-flower',
 ]
 

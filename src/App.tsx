@@ -10,6 +10,7 @@ import { Making } from './rooms/Making'
 import { DopamineHit } from './rooms/DopamineHit'
 import { LipstickHallway } from './rooms/LipstickHallway'
 import { LipstickHome } from './rooms/LipstickHome'
+import { Intro } from './rooms/Intro'
 import { useSpaceStore } from './store'
 import { useEffect } from 'react'
 
@@ -104,6 +105,7 @@ export default function App() {
             <Route path="/photos" element={<PhotoPile />} />
             <Route path="/lipstick" element={<LipstickHallway />} />
             <Route path="/classic-hallway" element={<NetArtIframe src={`${import.meta.env.BASE_URL}classic-hallway/index.html`} title="classic-hallway" showNext={false} />} />
+            <Route path="/intro" element={<Intro />} />
             <Route path="/home" element={<LipstickHome />} />
             <Route path="/lipstick-stationary" element={<NetArtIframe src={`${import.meta.env.BASE_URL}lipstick-stationary/index.html`} title="lipstick-stationary" showNext={false} />} />
             <Route path="/webcore" element={<NetArtIframe src={`${import.meta.env.BASE_URL}webcore/index.html`} title="webcore" showNext={false} favicon={`${import.meta.env.BASE_URL}webcore/webcore.ico`} />} />
