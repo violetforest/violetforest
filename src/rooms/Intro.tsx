@@ -15,6 +15,7 @@ const INTRO_PAGES = [
 ]
 
 const STEPS = 3
+const LAST = 'lipstick-hallway'
 
 function shuffle<T>(items: T[]): T[] {
   const a = [...items]
@@ -26,7 +27,13 @@ function shuffle<T>(items: T[]): T[] {
 }
 
 export function Intro() {
-  const [pages] = useState(() => shuffle(INTRO_PAGES).slice(0, STEPS))
+  // Random pages first, then lipstick-hallway always last, right before
+  // the /home hallway.
+  const [pages] = useState(() => {
+    const last = INTRO_PAGES.find((p) => p.title === LAST)!
+    const rest = INTRO_PAGES.filter((p) => p.title !== LAST)
+    return [...shuffle(rest).slice(0, STEPS - 1), last]
+  })
   const [step, setStep] = useState(0)
   const page = pages[step]
   const isLast = step === pages.length - 1
