@@ -136,10 +136,10 @@ function ShaderWall() {
   useFrame((_, delta) => {
     const { x, y } = tilt.current
     const v = pour.current
-    v.x += (x - v.x) * 0.015
-    v.y += (-y - v.y) * 0.015
-    material.uniforms.slosh.value.addScaledVector(v, delta * 0.1)
-    material.uniforms.stir.value = Math.min(v.length(), 1) * 0.4
+    v.x += (x - v.x) * 0.03
+    v.y += (-y - v.y) * 0.03
+    material.uniforms.slosh.value.addScaledVector(v, delta * 0.22)
+    material.uniforms.stir.value = Math.min(v.length(), 1) * 0.9
     material.uniforms.time.value += delta
   })
 
@@ -172,14 +172,14 @@ function Bouquet() {
     const cam = camera as THREE.PerspectiveCamera
     const halfH = cam.position.z * Math.tan((cam.fov * Math.PI) / 360)
     const halfW = halfH * (size.width / size.height)
-    const reachX = Math.min(40, halfW * 0.25)
-    const reachY = Math.min(25, halfH * 0.18)
+    const reachX = Math.min(60, halfW * 0.32)
+    const reachY = Math.min(38, halfH * 0.25)
     // Ease toward the phone's tilt, so the hand sways rather than jumps.
     const { x, y } = tilt.current
-    const ease = 0.03
-    g.rotation.z += (-x * 0.5 - g.rotation.z) * ease
-    g.rotation.y += (x * 0.3 - g.rotation.y) * ease
-    g.rotation.x += (y * 0.25 - g.rotation.x) * ease
+    const ease = 0.06
+    g.rotation.z += (-x * 0.75 - g.rotation.z) * ease
+    g.rotation.y += (x * 0.45 - g.rotation.y) * ease
+    g.rotation.x += (y * 0.35 - g.rotation.x) * ease
     g.position.x += (8 + x * reachX - g.position.x) * ease
     g.position.y += (-3 - y * reachY - g.position.y) * ease
   })
@@ -209,7 +209,7 @@ function useTilt() {
       if (angle === 90) [side, forward] = [e.beta, -e.gamma]
       else if (angle === 270 || angle === -90) [side, forward] = [-e.beta, e.gamma]
       rest ??= forward
-      const clamp = (v: number) => THREE.MathUtils.clamp(v / 60, -1, 1)
+      const clamp = (v: number) => THREE.MathUtils.clamp(v / 40, -1, 1)
       // Smooth out the sensor's jitter.
       const t = tilt.current
       t.x += (clamp(side) - t.x) * 0.1
