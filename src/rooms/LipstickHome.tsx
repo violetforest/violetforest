@@ -130,7 +130,7 @@ function XYZGroup({
 // Each is a standalone page under public/. Only `home` reacts to the
 // scroll/camera messages below; the others just ignore them.
 const HERO_SKETCHES = [
-  'home',
+  'home-scene',
   'lipstick-hallway',
   'tones',
   'sludge-flower',
@@ -354,7 +354,7 @@ export function LipstickHome() {
         className="lipstick-feed"
         style={{
           backgroundColor: '#000',
-          backgroundImage: `url(${import.meta.env.BASE_URL}home/stars.webp)`,
+          backgroundImage: `url(${import.meta.env.BASE_URL}home-scene/stars.webp)`,
           backgroundRepeat: 'repeat',
           backgroundSize: 'auto',
           color: 'rgb(136, 68, 255)',
