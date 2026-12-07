@@ -4,6 +4,7 @@ import * as THREE from 'three'
 import { SceneReady } from './ready'
 import { OBJLoader } from 'three/examples/jsm/loaders/OBJLoader.js'
 import { applyLegacyLighting, legacyIntensity, LEGACY_DECAY, rawColor } from './legacyLights'
+import { IS_MOBILE } from './mobile'
 
 // React port of public/sludge-flower (2018): a hand holding a bouquet, lit
 // by four orbiting coloured point lights, in front of a flowing noise
@@ -25,7 +26,6 @@ void main() {
 // On phones and tablets the sludge flows like a thick liquid and pours
 // toward whichever way the device is tilted; the hand sways with the tilt
 // too. On computers the piece is unchanged.
-const IS_MOBILE = typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches
 
 const uniformsGLSL = `
 uniform sampler2D baseTexture;

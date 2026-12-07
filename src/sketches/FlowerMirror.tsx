@@ -6,6 +6,7 @@ import { SceneReady } from './ready'
 import { OBJLoader } from 'three/examples/jsm/loaders/OBJLoader.js'
 import { Reflector } from 'three/examples/jsm/objects/Reflector.js'
 import { rawColor } from './legacyLights'
+import { IS_MOBILE } from './mobile'
 
 // React port of fL♡ա㉹r ɱĨᖆᖆōᖆ (flower mirror, 2017), from the original
 // three.js r87 page (violetforest.github.io @ 13abd63). A bouquet and the
@@ -303,9 +304,9 @@ export function FlowerMirrorSketch() {
         flat
         // The original starts at (267, 0, 500); its orbit controls clamp the
         // distance to 500 on the first update.
-        // fov 72 rather than the original 40: twice the view, so everything
-        // shows at half size while the camera stays inside the room.
-        camera={{ fov: 72, near: 5, far: 2000, position: [236, 0, 441] }}
+        // On phones, fov 72 rather than the original 40: twice the view, so
+        // everything shows at half size while the camera stays in the room.
+        camera={{ fov: IS_MOBILE ? 72 : 40, near: 5, far: 2000, position: [236, 0, 441] }}
         gl={{ alpha: true }}
         style={{ position: 'absolute', inset: 0, touchAction: 'none' }}
       >

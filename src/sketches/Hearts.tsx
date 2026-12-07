@@ -4,6 +4,7 @@ import * as THREE from 'three'
 import { OBJLoader } from 'three/examples/jsm/loaders/OBJLoader.js'
 import { makeFxrand, randomFxhash } from './fxhash'
 import { SceneReady } from './ready'
+import { IS_MOBILE } from './mobile'
 
 // React port of ｡ₓˑ༺ʚ♡ɞ༻ˑₓ｡ by Violet Forest (fxhash). A plasma shader
 // whose palette and motion come from fxhash's seeded random generator,
@@ -351,9 +352,9 @@ export function HeartsSketch({ fxhash }: { fxhash?: string } = {}) {
         legacy
         linear
         flat
-        // 50 back from the original (z 0), so the tribal heart, 50 in front of
-        // it before, is twice as far and shows at half size.
-        camera={{ fov: 90, near: 1, far: 300, position: [0, 0, 50] }}
+        // On phones, 50 back from the original (z 0), so the tribal heart, 50
+        // in front of it before, is twice as far and shows at half size.
+        camera={{ fov: 90, near: 1, far: 300, position: [0, 0, IS_MOBILE ? 50 : 0] }}
         style={{ position: 'absolute', inset: 0, touchAction: 'none' }}
       >
         <Scene fxhash={hash} />
