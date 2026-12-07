@@ -32,13 +32,17 @@
       uniform float alpha;
       uniform float time;
       uniform vec2 resolution;
+      // Crop the texture to cover the screen instead of stretching it.
+      uniform vec2 uvScale;
+      uniform vec2 uvOffset;
 
       varying vec2 vUv;
       void main()
       {
-        vec2 uvTimeShift = vUv + vec2( -0.3, 1.5 ) * time * baseSpeed;
+        vec2 uv = vUv * uvScale + uvOffset;
+        vec2 uvTimeShift = uv + vec2( -0.3, 1.5 ) * time * baseSpeed;
         vec4 noiseGeneratorTimeShift = texture2D( noiseTexture, uvTimeShift );
-        vec2 uvNoiseTimeShift = vUv + noiseScale * vec2( noiseGeneratorTimeShift.r, noiseGeneratorTimeShift.b );
+        vec2 uvNoiseTimeShift = uv + noiseScale * vec2( noiseGeneratorTimeShift.r, noiseGeneratorTimeShift.b );
         vec4 baseColor = texture2D( baseTexture, uvNoiseTimeShift );
 
         baseColor.a = alpha;
@@ -55,6 +59,13 @@
         var visHeight = 2 * distance * Math.tan( camera.fov * Math.PI / 360 );
         var visWidth = visHeight * camera.aspect;
         meshWall.scale.set( visWidth, visHeight, 1 );
+        // Background image is 1885x1060; keep that aspect and crop to cover.
+        var planeAspect = visWidth / visHeight;
+        var texAspect = 1885 / 1060;
+        var u = meshWall.material.uniforms;
+        if ( planeAspect > texAspect ) u.uvScale.value.set( 1, texAspect / planeAspect );
+        else u.uvScale.value.set( planeAspect / texAspect, 1 );
+        u.uvOffset.value.set( ( 1 - u.uvScale.value.x ) / 2, ( 1 - u.uvScale.value.y ) / 2 );
       }
       var canvas = document.getElementById(canvas);
       var mouseX = 0, mouseY = 0;
@@ -93,6 +104,8 @@
         camera = new THREE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 1, 2000 );
         camera.position.set(0, 0, 275);
         this.customUniforms2 = {
+          uvScale:      { type: "v2", value: new THREE.Vector2( 1, 1 ) },
+          uvOffset:     { type: "v2", value: new THREE.Vector2( 0, 0 ) },
           baseSpeed:    { type: "f", value: 0.05 },
           noiseTexture:   { type: "t", value: noiseTexture },
           noiseScale:   { type: "f", value: 0.5337 },
@@ -101,6 +114,8 @@
         };
 
         this.customUniforms3 = {
+          uvScale:      { type: "v2", value: new THREE.Vector2( 1, 1 ) },
+          uvOffset:     { type: "v2", value: new THREE.Vector2( 0, 0 ) },
           baseSpeed:    { type: "f", value: 0.05 },
           noiseTexture:   { type: "t", value: noiseTexture2 },
           noiseScale:   { type: "f", value: 0.5337 },

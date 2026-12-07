@@ -126,16 +126,7 @@ function XYZGroup({
   )
 }
 
-// Net art sketches the home hero picks from at random on each load.
-// Each is a standalone page under public/. Only `home` reacts to the
-// scroll/camera messages below; the others just ignore them.
-const HERO_SKETCHES = [
-  'home-scene',
-  'sludge-flower',
-]
-
 function LipstickTunnel({ scrollProgress }: { scrollProgress: number }) {
-  const [sketch] = useState(() => HERO_SKETCHES[Math.floor(Math.random() * HERO_SKETCHES.length)])
   const iframeRef = useRef<HTMLIFrameElement>(null)
   const readyRef = useRef(false)
   const [camera, setCamera] = useState<XYZ>(CAMERA_DEFAULTS)
@@ -193,8 +184,8 @@ function LipstickTunnel({ scrollProgress }: { scrollProgress: number }) {
     <div style={{ position: 'sticky', top: 0, height: '100vh', width: '100%', zIndex: 2, background: '#000' }}>
       <iframe
         ref={iframeRef}
-        src={`${import.meta.env.BASE_URL}${sketch}/index.html`}
-        title={sketch}
+        src={`${import.meta.env.BASE_URL}home-scene/index.html`}
+        title="home"
         style={{ width: '100%', height: '100%', border: 'none', pointerEvents: 'none' }}
       />
       <style>{`
