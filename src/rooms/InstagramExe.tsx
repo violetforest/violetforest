@@ -184,7 +184,7 @@ const STYLES = `
 
   .igexe-tabs {
     display: flex;
-    height: 26px;
+    height: 22px;
     flex-shrink: 0;
   }
   .igexe-tab {
@@ -196,16 +196,13 @@ const STYLES = `
     background: #0a0418;
     color: #d4c1ff;
     border: 0;
-    height: 26px;
+    height: 22px;
     margin-right: 1px;
-    padding: 0 2px 1px;
-    white-space: nowrap;
-    overflow: hidden;
     box-shadow:
       inset -1px -1px 0 0 #8844ff,
       inset 1px 1px 0 0 #8844ff;
     font-family: inherit;
-    font-size: 15px;
+    font-size: 11px;
     cursor: pointer;
   }
   .igexe-tab:last-child { margin-right: 0; }
