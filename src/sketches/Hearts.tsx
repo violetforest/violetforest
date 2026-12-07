@@ -5,6 +5,7 @@ import { OBJLoader } from 'three/examples/jsm/loaders/OBJLoader.js'
 import { makeFxrand, randomFxhash } from './fxhash'
 import { SceneReady } from './ready'
 import { IS_MOBILE } from './mobile'
+import { useTilt } from './tilt'
 
 // React port of ｡ₓˑ༺ʚ♡ɞ༻ˑₓ｡ by Violet Forest (fxhash). A plasma shader
 // whose palette and motion come from fxhash's seeded random generator,
@@ -33,8 +34,9 @@ const vertexShader = /* glsl */ `
   }
 `
 
-// Fragment shader verbatim from the piece: 'Plasma' by Viktor Korsun (2011),
-// with the hsv palette (shadertoy 4s3Xz8) bent by the fx uniforms.
+// Fragment shader from the piece: 'Plasma' by Viktor Korsun (2011), with
+// the hsv palette (shadertoy 4s3Xz8) bent by the fx uniforms. One addition:
+// `flow` shifts the plasma as a phone is tilted (always 0 on computers).
 const fragmentShader = /* glsl */ `
   uniform vec2 iResolution;
   uniform float iGlobalTime;
@@ -51,6 +53,7 @@ const fragmentShader = /* glsl */ `
   uniform float fx11;
   uniform float fx12;
   uniform float fx13;
+  uniform vec2 flow;
 
   vec3 hsv2rgb(vec3 c) {
     vec4 K = vec4(fx2, fx3 / 2.640, 1.0 / 3.0, 3.0);
@@ -63,7 +66,7 @@ const fragmentShader = /* glsl */ `
   }
 
   void main(void) {
-    vec2 p = -1.0 + 2.0 * gl_FragCoord.xy / iResolution.xy;
+    vec2 p = -1.0 + 2.0 * gl_FragCoord.xy / iResolution.xy - flow;
     float t = iGlobalTime / 5.;
 
     float x = p.x;
@@ -105,6 +108,7 @@ function plasmaUniforms(fxhash: string) {
     fx11: { value: between(0, 50) },
     fx12: { value: between(0, 50) },
     fx13: { value: between(0, 50) },
+    flow: { value: new THREE.Vector2() },
   }
 }
 
@@ -152,8 +156,17 @@ function Plasma({ fxhash }: { fxhash: string }) {
     gl.getDrawingBufferSize(uniforms.iResolution.value)
   }, [gl, size, uniforms])
 
-  useFrame(() => {
+  // On phones, tilting makes the plasma flow toward the low side, easing
+  // in like the sludge in sludge flower.
+  const tilt = useTilt()
+  const pour = useRef(new THREE.Vector2())
+  useFrame((_, delta) => {
     uniforms.iGlobalTime.value = (Date.now() - start) * 0.001
+    const { x, y } = tilt.current
+    const v = pour.current
+    v.x += (x - v.x) * 0.03
+    v.y += (-y - v.y) * 0.03
+    uniforms.flow.value.addScaledVector(v, delta * 0.3)
   })
 
   return (
