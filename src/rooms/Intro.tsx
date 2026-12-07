@@ -12,6 +12,7 @@ const SludgeFlowerSketch = lazy(() => import('../sketches/SludgeFlower').then((m
 const LipstickHallwaySketch = lazy(() => import('../sketches/LipstickHallway').then((m) => ({ default: m.LipstickHallwaySketch })))
 const Y2KFlowerSketch = lazy(() => import('../sketches/Y2KFlower').then((m) => ({ default: m.Y2KFlowerSketch })))
 const FlowerMirrorSketch = lazy(() => import('../sketches/FlowerMirror').then((m) => ({ default: m.FlowerMirrorSketch })))
+const HeartsSketch = lazy(() => import('../sketches/Hearts').then((m) => ({ default: m.HeartsSketch })))
 const EmbeddedListening = lazy(() =>
   import('./Listening').then((m) => ({ default: () => <m.Listening embedded /> }))
 )
@@ -40,6 +41,7 @@ const INTRO_PAGES: IntroPage[] = [
   { title: 'sludge-flower', bg: '#000', Component: SludgeFlowerSketch },
   { title: 'listening', bg: '#fff', Component: EmbeddedListening },
   { title: 'y2k-flower', bg: '#000', Component: Y2KFlowerSketch },
+  { title: 'hearts', bg: '#000', Component: HeartsSketch },
   { title: 'flower-mirror', bg: '#000', Component: FlowerMirrorSketch, lightPage: true },
 ]
 

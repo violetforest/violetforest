@@ -8,11 +8,11 @@ import { makeFxrand, randomFxhash } from './fxhash'
 // whose palette and motion come from fxhash's seeded random generator,
 // behind spinning chrome hearts that mirror an environment cube. A fresh
 // random hash is made on every load, so every visit is a new plasma; the
-// hearts' placement was always random per load in the original.
+// hearts' placement was always random per load in the original. Models and
+// cube map are the piece's own, from its objkt mint (443750).
 
 const BASE = `${import.meta.env.BASE_URL}hearts/`
-// The same heart model every other room on the site uses.
-const HEART_OBJ = `${import.meta.env.BASE_URL}lipstick-hallway/obj/heart.obj`
+const HEART_OBJ = `${BASE}models/heart.obj`
 const TRIBAL_HEART_OBJ = `${BASE}models/tribalheart.obj`
 const CUBE_FACES = ['px', 'nx', 'py', 'ny', 'pz', 'nz'].map((f) => `${BASE}textures/cube/${f}.png`)
 
@@ -82,9 +82,9 @@ const fragmentShader = /* glsl */ `
 
 const randomBetween = (min: number, max: number) => Math.random() * (max - min) + min
 
-/** The plasma uniforms, drawn from a fresh fxhash like on a new mint. */
-function plasmaUniforms() {
-  const fxrand = makeFxrand(randomFxhash())
+/** The plasma uniforms, drawn from the fxhash like on a mint. */
+function plasmaUniforms(fxhash: string) {
+  const fxrand = makeFxrand(fxhash)
   const between = (min: number, max: number) => min + (max - min) * fxrand()
   return {
     iGlobalTime: { value: 5.0 },
@@ -114,7 +114,7 @@ function loadImage(url: string) {
   })
 }
 
-/** Neutral studio-style stand-in for the piece's cube map, if it's missing. */
+/** Neutral stand-in for the piece's cube map, if it can't load. */
 function fallbackFace() {
   const canvas = document.createElement('canvas')
   canvas.width = canvas.height = 256
@@ -152,9 +152,9 @@ function useEnvCube() {
   return cube
 }
 
-function Plasma() {
+function Plasma({ fxhash }: { fxhash: string }) {
   const { gl, size } = useThree()
-  const uniforms = useMemo(plasmaUniforms, [])
+  const uniforms = useMemo(() => plasmaUniforms(fxhash), [fxhash])
   const start = useMemo(() => Date.now(), [])
   // Full-window box 100 units in front of the camera, as in the piece.
   const [box] = useState(() => [window.innerWidth, window.innerHeight] as const)
@@ -217,7 +217,7 @@ function Hearts({ envMap }: { envMap: THREE.CubeTexture }) {
         return obj
       })
     )
-    // The big tribal heart, if its model is on the site.
+    // The big tribal heart (4 MB, so it may appear a moment later).
     const tribal = loader
       .loadAsync(TRIBAL_HEART_OBJ)
       .then((obj) => {
@@ -251,7 +251,7 @@ function Hearts({ envMap }: { envMap: THREE.CubeTexture }) {
   )
 }
 
-function Scene() {
+function Scene({ fxhash }: { fxhash: string }) {
   const envMap = useEnvCube()
   const scene = useThree((s) => s.scene)
   useEffect(() => {
@@ -261,13 +261,18 @@ function Scene() {
 
   return (
     <>
-      <Plasma />
+      <Plasma fxhash={fxhash} />
       {envMap && <Hearts envMap={envMap} />}
     </>
   )
 }
 
-export function HeartsSketch() {
+/** `fxhash` pins a specific plasma (e.g. a minted one); omit for a random
+ *  one. The preview page also takes ?fxhash=... */
+export function HeartsSketch({ fxhash }: { fxhash?: string } = {}) {
+  const [hash] = useState(
+    () => fxhash ?? new URLSearchParams(window.location.search).get('fxhash') ?? randomFxhash()
+  )
   return (
     <div style={{ position: 'fixed', inset: 0, background: '#000' }}>
       <Canvas
@@ -277,7 +282,7 @@ export function HeartsSketch() {
         camera={{ fov: 90, near: 1, far: 200, position: [0, 0, 0] }}
         style={{ position: 'absolute', inset: 0 }}
       >
-        <Scene />
+        <Scene fxhash={hash} />
       </Canvas>
     </div>
   )
