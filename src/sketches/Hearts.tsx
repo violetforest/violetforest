@@ -35,8 +35,9 @@ const vertexShader = /* glsl */ `
 `
 
 // Fragment shader from the piece: 'Plasma' by Viktor Korsun (2011), with
-// the hsv palette (shadertoy 4s3Xz8) bent by the fx uniforms. One addition:
-// `flow` shifts the plasma as a phone is tilted (always 0 on computers).
+// the hsv palette (shadertoy 4s3Xz8) bent by the fx uniforms. Two additions,
+// both 0 on computers: on phones `flow` shifts the plasma and `hueShift`
+// turns its colours as the phone is tilted.
 const fragmentShader = /* glsl */ `
   uniform vec2 iResolution;
   uniform float iGlobalTime;
@@ -54,6 +55,7 @@ const fragmentShader = /* glsl */ `
   uniform float fx12;
   uniform float fx13;
   uniform vec2 flow;
+  uniform float hueShift;
 
   vec3 hsv2rgb(vec3 c) {
     vec4 K = vec4(fx2, fx3 / 2.640, 1.0 / 3.0, 3.0);
@@ -80,7 +82,7 @@ const fragmentShader = /* glsl */ `
     float c2 = abs(sin(c1+sin(mov0/fx11+t)+sin(y/40.+t)+sin((x+y)/fx9)*3.));
     float c3 = abs(sin(c2+cos(mov1+mov2+c2)+cos(mov2)+sin(x/fx13)));
 
-    vec3 col = hsv2rgb(vec3(range(c2, fx4, 0.95), range(c3, 0.5, fx), range(c3, fx8, fx7)));
+    vec3 col = hsv2rgb(vec3(range(c2, fx4, 0.95) + hueShift, range(c3, 0.5, fx), range(c3, fx8, fx7)));
 
     gl_FragColor = vec4(col, 1.);
   }
@@ -88,27 +90,100 @@ const fragmentShader = /* glsl */ `
 
 const randomBetween = (min: number, max: number) => Math.random() * (max - min) + min
 
-/** The plasma uniforms, drawn from the fxhash like on a mint. */
-function plasmaUniforms(fxhash: string) {
+type FxValues = Record<'fx' | 'fx2' | 'fx3' | 'fx4' | 'fx5' | 'fx6' | 'fx7' | 'fx8' | 'fx9' | 'fx10' | 'fx11' | 'fx12' | 'fx13', number>
+
+/** The plasma's settings, drawn from the fxhash like on a mint. */
+function fxValues(fxhash: string): FxValues {
   const fxrand = makeFxrand(fxhash)
   const between = (min: number, max: number) => min + (max - min) * fxrand()
   return {
+    fx: between(-0.5, 1.1),
+    fx2: between(0.6, 1.3),
+    fx3: between(1.8, 2.3),
+    fx4: between(0.15, 1.5),
+    fx5: between(0.5, 3.5),
+    fx6: between(-0.2, -0.25),
+    fx7: between(-0.9, 3.2),
+    fx8: between(0.5, 1),
+    fx9: between(0, 50),
+    fx10: between(0, 50),
+    fx11: between(0, 50),
+    fx12: between(0, 50),
+    fx13: between(0, 50),
+  }
+}
+
+/** The fragment shader's colour at screen point (x, y), each -1..1, in JS. */
+function plasmaColor(u: FxValues, x: number, y: number, time: number): [number, number, number] {
+  const fract = (v: number) => v - Math.floor(v)
+  const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v))
+  const range = (v: number, mi: number, ma: number) => v * (ma - mi) + mi
+  const t = time / 5
+  const mov0 = x + y + Math.cos(Math.sin(t) * 2) * u.fx10 + Math.sin(x / 100) * 1000
+  const mov1 = y / 0.3 + t
+  const mov2 = x / u.fx6
+  const c1 = Math.abs(Math.sin(mov1 + t) / 2 + mov2 / 2 - mov1 - mov2 + t)
+  const c2 = Math.abs(Math.sin(c1 + Math.sin(mov0 / u.fx11 + t) + Math.sin(y / 40 + t) + Math.sin((x + y) / u.fx9) * 3))
+  const c3 = Math.abs(Math.sin(c2 + Math.cos(mov1 + mov2 + c2) + Math.cos(mov2) + Math.sin(x / u.fx13)))
+  const h = range(c2, u.fx4, 0.95)
+  const sat = range(c3, 0.5, u.fx)
+  const val = range(c3, u.fx8, u.fx7)
+  const K = [u.fx2, u.fx3 / 2.64, 1 / 3]
+  const channel = (k: number) => {
+    const p = Math.abs(fract(h + k) * 6 - 3)
+    return clamp(val * (K[0] + (clamp(p - K[0], 0, u.fx5) - K[0]) * sat), 0, 1)
+  }
+  return [channel(K[0]), channel(K[1]), channel(K[2])]
+}
+
+/** Whether a plasma is high contrast: its bright parts strongly coloured,
+ *  and either vivid colour across mid brightness or bright lines on black.
+ *  Pale, washed-out white, grey and muddy plasmas fail. */
+function isHighContrast(u: FxValues) {
+  const lum: number[] = []
+  let sat = 0
+  let bright = 0
+  for (const time of [5, 20, 45])
+    for (let j = 0; j < 18; j++)
+      for (let i = 0; i < 32; i++) {
+        const [r, g, b] = plasmaColor(u, -1 + (2 * (i + 0.5)) / 32, -1 + (2 * (j + 0.5)) / 18, time)
+        const max = Math.max(r, g, b)
+        const min = Math.min(r, g, b)
+        if (max > 0.3) {
+          sat += (max - min) / max
+          bright++
+        }
+        lum.push(0.299 * r + 0.587 * g + 0.114 * b)
+      }
+  const mean = lum.reduce((a, b) => a + b) / lum.length
+  const std = Math.sqrt(lum.reduce((a, b) => a + (b - mean) ** 2, 0) / lum.length)
+  const vivid = bright ? sat / bright : 0
+  return vivid >= 0.6 && std >= 0.16 && ((mean >= 0.3 && mean <= 0.62) || (std >= 0.18 && mean < 0.3))
+}
+
+/** A random fxhash whose plasma is high contrast (about 1 in 34 are;
+ *  checking one takes a fraction of a millisecond). */
+function highContrastFxhash() {
+  for (let tries = 0; tries < 1000; tries++) {
+    const hash = randomFxhash()
+    if (isHighContrast(fxValues(hash))) return hash
+  }
+  return randomFxhash()
+}
+
+function plasmaUniforms(fxhash: string) {
+  const fx = fxValues(fxhash)
+  return {
     iGlobalTime: { value: 5.0 },
     iResolution: { value: new THREE.Vector2() },
-    fx: { value: between(-0.5, 1.1) },
-    fx2: { value: between(0.6, 1.3) },
-    fx3: { value: between(1.8, 2.3) },
-    fx4: { value: between(0.15, 1.5) },
-    fx5: { value: between(0.5, 3.5) },
-    fx6: { value: between(-0.2, -0.25) },
-    fx7: { value: between(-0.9, 3.2) },
-    fx8: { value: between(0.5, 1) },
-    fx9: { value: between(0, 50) },
-    fx10: { value: between(0, 50) },
-    fx11: { value: between(0, 50) },
-    fx12: { value: between(0, 50) },
-    fx13: { value: between(0, 50) },
+    ...Object.fromEntries(Object.entries(fx).map(([k, v]) => [k, { value: v }])),
     flow: { value: new THREE.Vector2() },
+    hueShift: { value: 0 },
+  } as Record<string, THREE.IUniform> & {
+    iGlobalTime: THREE.IUniform<number>
+    iResolution: THREE.IUniform<THREE.Vector2>
+    flow: THREE.IUniform<THREE.Vector2>
+    hueShift: THREE.IUniform<number>
   }
 }
 
@@ -157,7 +232,8 @@ function Plasma({ fxhash }: { fxhash: string }) {
   }, [gl, size, uniforms])
 
   // On phones, tilting makes the plasma flow toward the low side, easing
-  // in like the sludge in sludge flower.
+  // in like the sludge in sludge flower, and turns its colours: tilt left
+  // or right to go round the colour wheel; level, they ease back.
   const tilt = useTilt()
   const pour = useRef(new THREE.Vector2())
   useFrame((_, delta) => {
@@ -167,6 +243,8 @@ function Plasma({ fxhash }: { fxhash: string }) {
     v.x += (x - v.x) * 0.03
     v.y += (-y - v.y) * 0.03
     uniforms.flow.value.addScaledVector(v, delta * 0.3)
+    // ±0.3 of the colour wheel, so left and right give different colours.
+    uniforms.hueShift.value += (x * 0.3 - uniforms.hueShift.value) * 0.05
   })
 
   return (
@@ -379,10 +457,10 @@ function Scene({ fxhash }: { fxhash: string }) {
 export const PRELOAD = [HEART_OBJ, TRIBAL_HEART_OBJ, ...CUBE_FACES]
 
 /** `fxhash` pins a specific plasma (e.g. a minted one); omit for a random
- *  one. The preview page also takes ?fxhash=... */
+ *  high-contrast one. The preview page also takes ?fxhash=... */
 export function HeartsSketch({ fxhash }: { fxhash?: string } = {}) {
   const [hash] = useState(
-    () => fxhash ?? new URLSearchParams(window.location.search).get('fxhash') ?? randomFxhash()
+    () => fxhash || new URLSearchParams(window.location.search).get('fxhash') || highContrastFxhash()
   )
   return (
     <div style={{ position: 'fixed', inset: 0, background: '#000' }}>
