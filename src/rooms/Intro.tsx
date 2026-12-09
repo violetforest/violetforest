@@ -21,6 +21,8 @@ type IntroPage = {
   Component: ComponentType
   /** The page itself is pale, so Next is drawn in black. */
   lightPage?: boolean
+  /** Where Next sits from the top, if the page has its own button there. */
+  nextTop?: string
 }
 
 function page(
@@ -48,6 +50,8 @@ const INTRO_PAGES: IntroPage[] = [
   )),
   page('y2k-flower', '#000', () => import('../sketches/Y2KFlower'), (m) => m.Y2KFlowerSketch as ComponentType),
   page('hearts', '#000', () => import('../sketches/Hearts'), (m) => m.HeartsSketch as ComponentType),
+  // Next goes below webcore's own "about" button in the corner.
+  page('webcore', '#000', () => import('./WebcorePage'), (m) => m.WebcorePage as ComponentType, { nextTop: 'calc(3vh + 64px)' }),
   page('flower-mirror', '#000', () => import('../sketches/FlowerMirror'), (m) => m.FlowerMirrorSketch as ComponentType, { lightPage: true }),
 ]
 
@@ -135,6 +139,7 @@ export function Intro() {
         to="/home"
         topRight
         dark={page.bg === '#fff' || !!page.lightPage}
+        top={page.nextTop}
         onNext={
           isLast
             ? undefined

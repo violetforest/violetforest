@@ -13,7 +13,8 @@ export function NextRandomLink({
   topRight = false,
   onNext,
   dark = false,
-}: { to?: string; topRight?: boolean; onNext?: () => void; dark?: boolean } = {}) {
+  top = '3vh',
+}: { to?: string; topRight?: boolean; onNext?: () => void; dark?: boolean; top?: string } = {}) {
   // Light text for dark pages; dark text (dark = true) for light pages.
   const rgb = dark ? '0, 0, 0' : '255, 255, 255'
 
@@ -30,7 +31,7 @@ export function NextRandomLink({
       style={{
         position: 'fixed',
         ...(topRight
-          ? { top: '3vh', right: '4vw', textAlign: 'right' as const }
+          ? { top, right: '4vw', textAlign: 'right' as const }
           : { bottom: '3vh', left: 0, right: 0, textAlign: 'center' as const }),
         pointerEvents: 'none',
         zIndex: 10,

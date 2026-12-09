@@ -242,14 +242,26 @@ async function loadScene(): Promise<Loaded> {
   }
 }
 
-const SPIN = 0.03 // the piece's spin per frame
+const SPIN = 0.03 // the piece's own spin per frame (at 60 fps)
 const DRAG_SPEED = 0.01 // radians per pixel dragged
+const MAX_FLICK = 0.6 // fastest a flick can spin it, per frame
+const FRICTION = 0.985 // a flicked spin slows by this much each frame
+const IDLE_MS = 5000 // untouched this long, it goes back to spinning itself
 
-/** Drag (or swipe) sideways to spin the tribal heart; let go and it keeps
- *  spinning, then eases back to its normal speed. */
+/** The tribal heart spins by itself only while nobody is touching it. Drag
+ *  (or swipe) sideways to turn it; let go and it carries on at the speed of
+ *  the flick, slowing to a stop. Left alone for a few seconds, its own slow
+ *  spin eases back in. */
 function useSpinnable(target: THREE.Object3D | null) {
   const gl = useThree((s) => s.gl)
-  const spin = useRef({ dragging: false, lastX: 0, velocity: 0 })
+  const spin = useRef({
+    dragging: false,
+    lastX: 0,
+    velocity: SPIN,
+    lastTouch: -Infinity,
+    // Recent pointer positions, to measure how fast it was flicked.
+    samples: [] as { t: number; x: number }[],
+  })
 
   useEffect(() => {
     if (!target) return
@@ -260,19 +272,32 @@ function useSpinnable(target: THREE.Object3D | null) {
       s.dragging = true
       s.lastX = e.clientX
       s.velocity = 0
+      s.samples = [{ t: performance.now(), x: e.clientX }]
+      s.lastTouch = performance.now()
       el.setPointerCapture(e.pointerId)
       el.style.cursor = 'grabbing'
     }
     const move = (e: PointerEvent) => {
       if (!s.dragging) return
-      const turn = (e.clientX - s.lastX) * DRAG_SPEED
+      target.rotation.y += (e.clientX - s.lastX) * DRAG_SPEED
       s.lastX = e.clientX
-      target.rotation.y += turn
-      s.velocity = turn
+      const now = performance.now()
+      s.lastTouch = now
+      s.samples.push({ t: now, x: e.clientX })
+      while (s.samples.length > 2 && now - s.samples[0].t > 100) s.samples.shift()
     }
     const up = () => {
+      if (!s.dragging) return
       s.dragging = false
       el.style.cursor = 'grab'
+      const now = performance.now()
+      s.lastTouch = now
+      // Speed of the last ~100 ms of the drag, as radians per frame; a
+      // drag that stopped before letting go doesn't flick at all.
+      const first = s.samples[0]
+      const ms = now - first.t
+      const perFrame = ms > 0 ? ((s.lastX - first.x) * DRAG_SPEED * 16.7) / ms : 0
+      s.velocity = THREE.MathUtils.clamp(perFrame, -MAX_FLICK, MAX_FLICK)
     }
     el.addEventListener('pointerdown', down)
     el.addEventListener('pointermove', move)
@@ -297,8 +322,8 @@ function Hearts({ models, tribal }: { models: THREE.Object3D[]; tribal: THREE.Ob
     for (const m of models) {
       if (m !== tribal) m.rotation.y += SPIN
       else if (!s.dragging) {
-        // Momentum from a flick, easing back to the piece's own spin.
-        s.velocity += (SPIN - s.velocity) * 0.03
+        if (performance.now() - s.lastTouch > IDLE_MS) s.velocity += (SPIN - s.velocity) * 0.02
+        else s.velocity *= FRICTION
         m.rotation.y += s.velocity
       }
     }
