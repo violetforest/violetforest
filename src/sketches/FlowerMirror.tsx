@@ -165,53 +165,6 @@ function Bouquet({ material, pointer }: { material: THREE.Material; pointer: Rea
   return <primitive object={bouquet} />
 }
 
-// The original only used device orientation on touch devices that aren't
-// Safari (iOS Safari needs a permission prompt it never asked for).
-function wantsDeviceOrientation() {
-  const touch = 'ontouchstart' in window
-  const safari = /version\/[\d.]+.*Safari/.test(navigator.userAgent)
-  return touch && !safari
-}
-
-function useDeviceOrientation(object: THREE.Object3D) {
-  useEffect(() => {
-    if (!wantsDeviceOrientation()) return
-    let device: DeviceOrientationEvent | null = null
-    let screen = 0
-    const onDevice = (e: DeviceOrientationEvent) => { device = e }
-    const onScreen = () => { screen = (window.screen.orientation?.angle ?? 0) }
-    onScreen()
-    window.addEventListener('deviceorientation', onDevice)
-    window.addEventListener('orientationchange', onScreen)
-    object.rotation.reorder('YXZ')
-
-    const zee = new THREE.Vector3(0, 0, 1)
-    const euler = new THREE.Euler()
-    const q0 = new THREE.Quaternion()
-    const q1 = new THREE.Quaternion(-Math.sqrt(0.5), 0, 0, Math.sqrt(0.5)) // -PI/2 around x
-    let frame = 0
-    const tick = () => {
-      frame = requestAnimationFrame(tick)
-      if (!device) return
-      const d = THREE.MathUtils.degToRad
-      const alpha = device.alpha ? d(device.alpha) : 0
-      const beta = device.beta ? d(device.beta) : 0
-      const gamma = device.gamma ? d(device.gamma) : 0
-      const orient = screen ? d(screen) : 0
-      euler.set(beta, alpha, -gamma, 'YXZ')
-      object.quaternion.setFromEuler(euler)
-      object.quaternion.multiply(q1)
-      object.quaternion.multiply(q0.setFromAxisAngle(zee, -orient))
-    }
-    tick()
-    return () => {
-      cancelAnimationFrame(frame)
-      window.removeEventListener('deviceorientation', onDevice)
-      window.removeEventListener('orientationchange', onScreen)
-    }
-  }, [object])
-}
-
 function Mirror() {
   const mirror = useMemo(() => {
     const dpr = window.devicePixelRatio
@@ -225,7 +178,6 @@ function Mirror() {
     return m
   }, [])
   useEffect(() => () => mirror.dispose(), [mirror])
-  useDeviceOrientation(mirror)
   return <primitive object={mirror} />
 }
 
